@@ -141,23 +141,23 @@ export default function TransactionPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100 flex">
+    <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex">
       <DashboardSidebar />
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-slate-800/80 bg-[#080d1e]/80 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+              <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
                 LEDGER
               </span>
-              <span className="text-xs text-slate-400">• Financial Transactions</span>
+              <span className="text-xs text-[#4B5563]">• Financial Transactions</span>
             </div>
-            <h1 className="text-2xl font-black tracking-tight text-white mt-1">
+            <h1 className="text-2xl font-black tracking-tight text-[#111827] mt-1">
               Transactions
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#4B5563]">
               Manage, search, filter, and inspect all cash flows with anomaly flags
             </p>
           </div>
@@ -165,14 +165,14 @@ export default function TransactionPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={exportCSV}
-              className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-all"
+              className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F9FAFB] text-[#111827] text-xs font-semibold flex items-center gap-1.5 transition-all"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
             </button>
             <button
               onClick={() => setModalOpen(true)}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] transition-all"
+              className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-[#2563EB]/25 hover:shadow-[#2563EB]/35 hover:scale-[1.02] transition-all"
             >
               <Plus className="w-4 h-4" />
               <span>+ Add Transaction</span>
@@ -182,17 +182,17 @@ export default function TransactionPage() {
 
         {/* Filter Controls Bar */}
         <div className="p-6 lg:p-10 space-y-6">
-          <div className="p-4 rounded-2xl bg-[#0c1222] border border-slate-800 shadow-lg space-y-4">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               {/* Search input */}
               <div className="relative md:col-span-2">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
                 <input
                   type="text"
                   placeholder="Search description or category (e.g. Swiggy, Food, Uber)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-900/80 border border-slate-700/80 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                  className="w-full pl-10 pr-4 py-2.5 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl text-xs text-[#111827] placeholder-[#6B7280] focus:outline-none focus:border-[#2563EB] focus:bg-[#FFFFFF]"
                 />
               </div>
 
@@ -201,7 +201,7 @@ export default function TransactionPage() {
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full px-3 py-2.5 bg-slate-900/80 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full px-3 py-2.5 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-xs text-[#111827] focus:outline-none focus:border-[#2563EB]"
                 >
                   <option value="all">All Categories</option>
                   {CATEGORIES.map((c) => (
@@ -217,7 +217,7 @@ export default function TransactionPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="w-full px-3 py-2.5 bg-slate-900/80 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full px-3 py-2.5 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-xs text-[#111827] focus:outline-none focus:border-[#2563EB]"
                 >
                   <option value="newest">Sort: Newest First</option>
                   <option value="oldest">Sort: Oldest First</option>
@@ -228,14 +228,14 @@ export default function TransactionPage() {
             </div>
 
             {/* Type Filter Pills */}
-            <div className="flex items-center gap-2 pt-2 border-t border-slate-800">
-              <span className="text-xs text-slate-400 font-medium mr-2">Type:</span>
+            <div className="flex items-center gap-2 pt-2 border-t border-[#E5E7EB]">
+              <span className="text-xs text-[#4B5563] font-medium mr-2">Type:</span>
               <button
                 onClick={() => setSelectedType('all')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                   selectedType === 'all'
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]'
+                    : 'text-[#4B5563] hover:text-[#111827]'
                 }`}
               >
                 All ({transactions.length})
@@ -244,8 +244,8 @@ export default function TransactionPage() {
                 onClick={() => setSelectedType('income')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                   selectedType === 'income'
-                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
+                    : 'text-[#4B5563] hover:text-[#111827]'
                 }`}
               >
                 Income ({transactions.filter((t) => t.transaction_type === 'income').length})
@@ -254,8 +254,8 @@ export default function TransactionPage() {
                 onClick={() => setSelectedType('expense')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                   selectedType === 'expense'
-                    ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]'
+                    : 'text-[#4B5563] hover:text-[#111827]'
                 }`}
               >
                 Expenses ({transactions.filter((t) => t.transaction_type === 'expense').length})
@@ -264,9 +264,9 @@ export default function TransactionPage() {
           </div>
 
           {/* Transactions Ledger Table */}
-          <div className="bg-[#0c1222] border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden">
             {filteredTransactions.length === 0 ? (
-              <div className="py-16 text-center text-slate-400">
+              <div className="py-16 text-center text-[#4B5563]">
                 <p className="text-sm">No transactions matched your filters.</p>
                 <button
                   onClick={() => {
@@ -274,7 +274,7 @@ export default function TransactionPage() {
                     setSelectedType('all');
                     setSelectedCategory('all');
                   }}
-                  className="mt-3 text-xs text-cyan-400 hover:underline"
+                  className="mt-3 text-xs text-[#2563EB] hover:underline"
                 >
                   Clear all filters
                 </button>
@@ -282,7 +282,7 @@ export default function TransactionPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#080d1e] border-b border-slate-800 text-slate-400 font-mono uppercase tracking-wider">
+                  <thead className="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[#4B5563] font-mono uppercase tracking-wider">
                     <tr>
                       <th className="px-6 py-3.5">Transaction</th>
                       <th className="px-6 py-3.5">Category</th>
@@ -291,11 +291,11 @@ export default function TransactionPage() {
                       <th className="px-6 py-3.5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60">
+                  <tbody className="divide-y divide-[#E5E7EB]">
                     {filteredTransactions.map((tx) => (
                       <tr
                         key={tx.id}
-                        className="hover:bg-slate-900/50 transition-colors group"
+                        className="hover:bg-[#F5F6F8] transition-colors group"
                       >
                         {/* Description & Type Icon */}
                         <td className="px-6 py-4">
@@ -303,8 +303,8 @@ export default function TransactionPage() {
                             <div
                               className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                                 tx.transaction_type === 'income'
-                                  ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                                  : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                                  ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
+                                  : 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]'
                               }`}
                             >
                               {tx.transaction_type === 'income' ? (
@@ -315,18 +315,18 @@ export default function TransactionPage() {
                             </div>
                             <div>
                               <div className="flex items-center gap-2">
-                                <span className="font-semibold text-white text-sm">
+                                <span className="font-semibold text-[#111827] text-sm">
                                   {tx.description}
                                 </span>
                                 {tx.is_unusual && (
-                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-[10px] font-semibold text-amber-300">
-                                    <AlertTriangle className="w-3 h-3 text-amber-400" />
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[10px] font-semibold text-[#D97706]">
+                                    <AlertTriangle className="w-3 h-3 text-[#D97706]" />
                                     Unusual Spike
                                   </span>
                                 )}
                               </div>
                               {tx.anomaly_reason && (
-                                <p className="text-[11px] text-amber-400/90 mt-0.5 font-sans">
+                                <p className="text-[11px] text-[#D97706] mt-0.5 font-sans">
                                   {tx.anomaly_reason}
                                 </p>
                               )}
@@ -336,13 +336,13 @@ export default function TransactionPage() {
 
                         {/* Category */}
                         <td className="px-6 py-4">
-                          <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300 font-medium">
+                          <span className="px-2.5 py-1 rounded-md bg-[#F9FAFB] border border-[#E5E7EB] text-[#4B5563] font-medium">
                             {tx.category}
                           </span>
                         </td>
 
                         {/* Date */}
-                        <td className="px-6 py-4 text-slate-400 font-mono">
+                        <td className="px-6 py-4 text-[#4B5563] font-mono">
                           {formatDate(tx.transaction_date)}
                         </td>
 
@@ -351,8 +351,8 @@ export default function TransactionPage() {
                           <span
                             className={
                               tx.transaction_type === 'income'
-                                ? 'text-emerald-400'
-                                : 'text-rose-400'
+                                ? 'text-[#059669]'
+                                : 'text-[#DC2626]'
                             }
                           >
                             {tx.transaction_type === 'income' ? '+' : '-'}
@@ -364,18 +364,18 @@ export default function TransactionPage() {
                         <td className="px-6 py-4 text-right">
                           {deleteConfirmId === tx.id ? (
                             <div className="inline-flex items-center gap-2">
-                              <span className="text-[11px] text-rose-400 font-medium">
+                              <span className="text-[11px] text-[#DC2626] font-medium">
                                 Confirm?
                               </span>
                               <button
                                 onClick={() => handleDelete(tx.id)}
-                                className="px-2 py-1 rounded bg-rose-500 text-white font-bold text-[10px] hover:bg-rose-600"
+                                className="px-2 py-1 rounded bg-[#DC2626] text-white font-bold text-[10px] hover:bg-[#B91C1C]"
                               >
                                 Delete
                               </button>
                               <button
                                 onClick={() => setDeleteConfirmId(null)}
-                                className="p-1 rounded text-slate-400 hover:text-white"
+                                className="p-1 rounded text-[#6B7280] hover:text-[#111827]"
                               >
                                 <X className="w-3.5 h-3.5" />
                               </button>
@@ -387,14 +387,14 @@ export default function TransactionPage() {
                                   setEditingTx(tx);
                                   setModalOpen(true);
                                 }}
-                                className="p-1.5 rounded-lg text-slate-500 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors"
+                                className="p-1.5 rounded-lg text-[#6B7280] hover:text-[#2563EB] hover:bg-[#EFF6FF] transition-colors"
                                 title="Edit Transaction"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 onClick={() => setDeleteConfirmId(tx.id)}
-                                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                                className="p-1.5 rounded-lg text-[#6B7280] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition-colors"
                                 title="Delete Transaction"
                               >
                                 <Trash2 className="w-4 h-4" />

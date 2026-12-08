@@ -74,8 +74,8 @@ export default function InteractiveCreditCard({
         }}
         className={`relative w-full rounded-3xl p-6 sm:p-8 transition-shadow duration-300 overflow-hidden cursor-pointer ${
           isFinora
-            ? 'bg-gradient-to-br from-[#0c142b] via-[#0f1d44] to-[#091124] border border-cyan-400/40 shadow-2xl hover:shadow-[0_20px_50px_rgba(6,182,212,0.25)]'
-            : 'bg-gradient-to-br from-[#131118] via-[#1a141c] to-[#0e0c12] border border-rose-500/25 shadow-2xl hover:shadow-[0_20px_50px_rgba(244,63,94,0.15)]'
+            ? 'bg-gradient-to-br from-[#FFFFFF] via-[#F9FAFB] to-[#EFF6FF] border border-[#BFDBFE] shadow-[0_4px_16px_rgba(17,24,39,0.06)] hover:shadow-[0_12px_32px_rgba(37,99,235,0.14)]'
+            : 'bg-gradient-to-br from-[#FFFFFF] via-[#F9FAFB] to-[#FEF2F2] border border-[#FECACA] shadow-[0_4px_16px_rgba(17,24,39,0.06)] hover:shadow-[0_12px_32px_rgba(220,38,38,0.1)]'
         }`}
       >
         {/* Dynamic Specular Holographic Glare Overlay */}
@@ -83,7 +83,7 @@ export default function InteractiveCreditCard({
           className="absolute inset-0 pointer-events-none transition-opacity duration-300 z-30"
           style={{
             background: `radial-gradient(circle 350px at ${glare.x}% ${glare.y}%, ${
-              isFinora ? 'rgba(56, 189, 248, 0.35)' : 'rgba(251, 113, 133, 0.28)'
+              isFinora ? 'rgba(37, 99, 235, 0.12)' : 'rgba(220, 38, 38, 0.08)'
             }, transparent 70%)`,
             opacity: glare.opacity,
           }}
@@ -92,7 +92,7 @@ export default function InteractiveCreditCard({
         {/* Ambient Corner Radial Mesh */}
         <div
           className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl pointer-events-none ${
-            isFinora ? 'bg-cyan-500/15' : 'bg-rose-500/10'
+            isFinora ? 'bg-[#2563EB]/10' : 'bg-[#DC2626]/5'
           }`}
         />
 
@@ -104,22 +104,22 @@ export default function InteractiveCreditCard({
             <div
               className={`w-11 h-8 rounded-md p-0.5 border shadow-inner flex flex-col justify-between ${
                 isFinora
-                  ? 'bg-gradient-to-br from-cyan-200 via-sky-400 to-indigo-600 border-cyan-300/50 shadow-cyan-500/40'
-                  : 'bg-gradient-to-br from-amber-200 via-yellow-500 to-amber-700 border-amber-400/60 shadow-amber-900/50'
+                  ? 'bg-gradient-to-br from-[#DBEAFE] via-[#93C5FD] to-[#2563EB] border-[#93C5FD] shadow-[#2563EB]/20'
+                  : 'bg-gradient-to-br from-[#FEF3C7] via-[#FBBF24] to-[#D97706] border-[#F59E0B]/60 shadow-[#D97706]/20'
               }`}
             >
-              <div className="w-full h-1 border-b border-black/30 opacity-70" />
+              <div className="w-full h-1 border-b border-black/20 opacity-70" />
               <div className="flex justify-between h-2 px-1">
-                <div className="w-2 h-full border border-black/30 rounded-xs" />
-                <div className="w-2 h-full border border-black/30 rounded-xs" />
+                <div className="w-2 h-full border border-black/20 rounded-xs" />
+                <div className="w-2 h-full border border-black/20 rounded-xs" />
               </div>
-              <div className="w-full h-1 border-t border-black/30 opacity-70" />
+              <div className="w-full h-1 border-t border-black/20 opacity-70" />
             </div>
 
             {/* Contactless Signal */}
             <div
               className={`rotate-90 ${
-                isFinora ? 'text-cyan-300' : 'text-slate-500'
+                isFinora ? 'text-[#2563EB]' : 'text-[#6B7280]'
               }`}
             >
               <Wifi className="w-5 h-5" />
@@ -130,46 +130,46 @@ export default function InteractiveCreditCard({
           <div
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold border ${
               isFinora
-                ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.3)]'
-                : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+                ? 'bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]'
+                : 'bg-[#FEF2F2] text-[#DC2626] border-[#FECACA]'
             }`}
           >
-            {isFinora ? <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" /> : <AlertCircle className="w-3.5 h-3.5 text-rose-400" />}
+            {isFinora ? <Sparkles className="w-3.5 h-3.5 text-[#2563EB] animate-pulse" /> : <AlertCircle className="w-3.5 h-3.5 text-[#DC2626]" />}
             <span>{badge}</span>
           </div>
         </div>
 
         {/* Card Title & Subtitle */}
         <div className="relative z-10 mb-4">
-          <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+          <h3 className="text-xl sm:text-2xl font-black text-[#111827] tracking-tight">
             {title}
           </h3>
-          <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>
+          <p className="text-xs text-[#4B5563] mt-0.5">{subtitle}</p>
         </div>
 
         {/* Card Body / Telemetry Content */}
         <div className="relative z-10 my-4">{children}</div>
 
         {/* Embossed Card Number & Footer */}
-        <div className="relative z-10 pt-4 mt-2 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="font-mono tracking-widest text-slate-400 text-sm font-semibold">
+        <div className="relative z-10 pt-4 mt-2 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="font-mono tracking-widest text-[#4B5563] text-sm font-semibold">
             {cardNumber}
           </div>
 
-          <div className="flex items-center gap-4 text-[11px] font-mono text-slate-400">
+          <div className="flex items-center gap-4 text-[11px] font-mono text-[#4B5563]">
             <div>
-              <span className="text-[9px] uppercase tracking-wider text-slate-500 block">
+              <span className="text-[9px] uppercase tracking-wider text-[#6B7280] block">
                 CARDHOLDER
               </span>
-              <span className="font-bold text-slate-200">
+              <span className="font-bold text-[#111827]">
                 {holderName || (isFinora ? 'DHILIKESH // FINORA OS' : 'LEGACY BANK USER')}
               </span>
             </div>
             <div>
-              <span className="text-[9px] uppercase tracking-wider text-slate-500 block">
+              <span className="text-[9px] uppercase tracking-wider text-[#6B7280] block">
                 EXPIRES
               </span>
-              <span className="font-bold text-slate-200">{expiry}</span>
+              <span className="font-bold text-[#111827]">{expiry}</span>
             </div>
           </div>
         </div>
@@ -177,7 +177,7 @@ export default function InteractiveCreditCard({
         {/* Final Takeaway Note */}
         <p
           className={`relative z-10 mt-3 text-xs leading-relaxed ${
-            isFinora ? 'text-cyan-200/90' : 'text-slate-400'
+            isFinora ? 'text-[#2563EB]' : 'text-[#4B5563]'
           }`}
         >
           {footerNote}

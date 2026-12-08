@@ -20,12 +20,12 @@ import {
 import Preloader from '@/components/ui/Preloader';
 
 const INV_COLORS: Record<string, string> = {
-  'Mutual Funds': '#06b6d4',     // Cyber Cyan
-  Stocks: '#8b5cf6',             // Electric Violet
-  Gold: '#f59e0b',               // Imperial Amber
-  'Fixed Deposits': '#10b981',    // Emerald Green
-  Crypto: '#ec4899',             // Rose
-  Other: '#38bdf8',              // Sky Blue
+  'Mutual Funds': '#2563EB',     // Brand Blue
+  Stocks: '#4F46E5',             // Indigo
+  Gold: '#D97706',               // Warm Amber
+  'Fixed Deposits': '#059669',    // Emerald Green
+  Crypto: '#DB2777',             // Rose
+  Other: '#0284C7',              // Sky Blue
 };
 
 export default function InvestmentsPage() {
@@ -73,16 +73,16 @@ export default function InvestmentsPage() {
   // 360° 3D Donut Chart Investment Asset Allocation Data
   const investment3DData: ExpenseCategory[] = useMemo(() => {
     const glowMap: Record<string, string> = {
-      'Mutual Funds': '#22d3ee',
-      Stocks: '#c084fc',
-      Gold: '#fbbf24',
-      'Fixed Deposits': '#34d399',
-      Crypto: '#f472b6',
-      Other: '#7dd3fc',
+      'Mutual Funds': '#1D4ED8',
+      Stocks: '#4338CA',
+      Gold: '#B45309',
+      'Fixed Deposits': '#047857',
+      Crypto: '#BE185D',
+      Other: '#0369A1',
     };
 
     return pieData.map((item) => {
-      const glowColor = glowMap[item.name] || '#c084fc';
+      const glowColor = glowMap[item.name] || '#4338CA';
       const count = investments.filter((i) => i.category === item.name).length;
       return {
         id: item.name.toLowerCase().replace(/\s+/g, '-'),
@@ -123,7 +123,7 @@ export default function InvestmentsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100 flex relative">
+    <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex relative">
       {/* React Bits Style Preloader */}
       {showPreloader && (
         <Preloader
@@ -142,25 +142,25 @@ export default function InvestmentsPage() {
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-slate-800/80 bg-[#080d1e]/80 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-violet-500/10 text-violet-400 border border-violet-500/30">
+              <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE]">
                 PORTFOLIO
               </span>
-              <span className="text-xs text-slate-400">• Assets & Wealth Tracking</span>
+              <span className="text-xs text-[#4B5563]">• Assets & Wealth Tracking</span>
             </div>
-            <h1 className="text-2xl font-black tracking-tight text-white mt-1">
+            <h1 className="text-2xl font-black tracking-tight text-[#111827] mt-1">
               Investment Tracker
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#4B5563]">
               Manual portfolio tracking across Mutual Funds, Stocks, SGB Gold, and Fixed Deposits
             </p>
           </div>
 
           <button
             onClick={() => setModalOpen(true)}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] transition-all"
+            className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-[#2563EB]/25 hover:shadow-[#2563EB]/35 hover:scale-[1.02] transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Add Asset Holding</span>
@@ -171,61 +171,61 @@ export default function InvestmentsPage() {
         <div className="p-6 lg:p-10 space-y-8">
           {/* Portfolio Metrics */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-[#0c1222] border border-slate-800">
-              <span className="text-xs text-slate-400 font-medium">Total Invested</span>
-              <div className="text-2xl font-black text-white mt-1">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+              <span className="text-xs text-[#4B5563] font-medium">Total Invested</span>
+              <div className="text-2xl font-black text-[#111827] mt-1">
                 {formatINR(totalInvested)}
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">Book value</p>
+              <p className="text-[11px] text-[#6B7280] mt-1">Book value</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#0c1222] border border-slate-800">
-              <span className="text-xs text-slate-400 font-medium">Current Portfolio Value</span>
-              <div className="text-2xl font-black text-cyan-300 mt-1">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+              <span className="text-xs text-[#4B5563] font-medium">Current Portfolio Value</span>
+              <div className="text-2xl font-black text-[#2563EB] mt-1">
                 {formatINR(totalValue)}
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">Live market valuation</p>
+              <p className="text-[11px] text-[#6B7280] mt-1">Live market valuation</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#0c1222] border border-slate-800">
-              <span className="text-xs text-slate-400 font-medium">Unrealized Gain</span>
-              <div className="text-2xl font-black text-emerald-400 mt-1">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+              <span className="text-xs text-[#4B5563] font-medium">Unrealized Gain</span>
+              <div className="text-2xl font-black text-[#059669] mt-1">
                 +{formatINR(totalGain)}
               </div>
-              <p className="text-[11px] text-emerald-400 font-semibold mt-1">
+              <p className="text-[11px] text-[#059669] font-semibold mt-1">
                 +{gainPct}% Cumulative Return
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#0c1222] border border-slate-800">
-              <span className="text-xs text-slate-400 font-medium">Asset Allocation</span>
-              <div className="text-2xl font-black text-violet-300 mt-1">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+              <span className="text-xs text-[#4B5563] font-medium">Asset Allocation</span>
+              <div className="text-2xl font-black text-[#4F46E5] mt-1">
                 {investments.length} Instruments
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">Across 4 diverse asset classes</p>
+              <p className="text-[11px] text-[#6B7280] mt-1">Across 4 diverse asset classes</p>
             </div>
           </div>
 
           {/* Allocation Breakdown and Holdings List */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* 360° 3D Donut Chart: Asset Class Allocation */}
-            <div className="lg:col-span-5 p-6 rounded-2xl bg-[#0c1222] border border-slate-800 flex flex-col justify-between shadow-xl">
+            <div className="lg:col-span-5 p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
               <div className="flex items-center justify-between mb-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
-                    <h3 className="text-base font-bold text-white">Asset Class Allocation</h3>
+                    <span className="w-2 h-2 rounded-full bg-[#4F46E5] animate-pulse" />
+                    <h3 className="text-base font-bold text-[#111827]">Asset Class Allocation</h3>
                   </div>
-                  <p className="text-xs text-slate-400">360° 3D distribution by current valuation</p>
+                  <p className="text-xs text-[#4B5563]">360° 3D distribution by current valuation</p>
                 </div>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-violet-500/10 text-violet-300 border border-violet-500/30">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE]">
                   {investment3DData.length} Classes
                 </span>
               </div>
 
-              <div className="h-80 w-full relative flex items-center justify-center my-1 rounded-xl overflow-hidden bg-[#070b18]/60 border border-slate-800/60">
+              <div className="h-80 w-full relative flex items-center justify-center my-1 rounded-xl overflow-hidden bg-[#F9FAFB] border border-[#E5E7EB]">
                 {investment3DData.length === 0 ? (
-                  <p className="text-xs text-slate-500">No investment holdings to show</p>
+                  <p className="text-xs text-[#6B7280]">No investment holdings to show</p>
                 ) : (
                   <DonutChart3D
                     data={investment3DData}
@@ -242,21 +242,21 @@ export default function InvestmentsPage() {
               </div>
 
               {/* Legend Pills with Percentages & Glowing Dots */}
-              <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800">
+              <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#E5E7EB]">
                 {investment3DData.map((item) => {
                   const pct = totalValue > 0 ? ((item.amount / totalValue) * 100).toFixed(1) : '0';
                   return (
                     <div
                       key={item.id}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-slate-700 text-[11px] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F9FAFB] border border-[#E5E7EB] hover:border-[#D1D5DB] text-[11px] transition-colors"
                     >
                       <span
-                        className="w-2 h-2 rounded-full shadow-[0_0_6px_currentColor]"
+                        className="w-2 h-2 rounded-full"
                         style={{ backgroundColor: item.color, color: item.color }}
                       />
-                      <span className="text-slate-300 font-medium">{item.name}:</span>
-                      <span className="font-bold text-white font-mono">{formatINR(item.amount)}</span>
-                      <span className="text-[10px] text-violet-400 font-mono">({pct}%)</span>
+                      <span className="text-[#4B5563] font-medium">{item.name}:</span>
+                      <span className="font-bold text-[#111827] font-mono">{formatINR(item.amount)}</span>
+                      <span className="text-[10px] text-[#4F46E5] font-mono">({pct}%)</span>
                     </div>
                   );
                 })}
@@ -264,11 +264,11 @@ export default function InvestmentsPage() {
             </div>
 
             {/* Holdings Table */}
-            <div className="lg:col-span-7 p-6 rounded-2xl bg-[#0c1222] border border-slate-800">
-              <h3 className="text-base font-bold text-white mb-1">Asset Holdings</h3>
-              <p className="text-xs text-slate-400 mb-4">Detailed records of tracked assets</p>
+            <div className="lg:col-span-7 p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+              <h3 className="text-base font-bold text-[#111827] mb-1">Asset Holdings</h3>
+              <p className="text-xs text-[#4B5563] mb-4">Detailed records of tracked assets</p>
 
-              <div className="divide-y divide-slate-800">
+              <div className="divide-y divide-[#E5E7EB]">
                 {investments.map((inv) => {
                   const gain = inv.current_value - inv.invested_amount;
                   const pct = ((gain / inv.invested_amount) * 100).toFixed(1);
@@ -276,26 +276,26 @@ export default function InvestmentsPage() {
                   return (
                     <div
                       key={inv.id}
-                      className="py-3.5 flex items-center justify-between hover:bg-slate-900/40 px-2 rounded-xl transition-colors"
+                      className="py-3.5 flex items-center justify-between hover:bg-[#F5F6F8] px-2 rounded-xl transition-colors"
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-white">{inv.name}</span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">
+                          <span className="text-sm font-bold text-[#111827]">{inv.name}</span>
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F9FAFB] border border-[#E5E7EB] text-[#4B5563]">
                             {inv.category}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-400 mt-0.5">
+                        <p className="text-xs text-[#4B5563] mt-0.5">
                           Invested: {formatINR(inv.invested_amount)}
                           {inv.notes && ` • ${inv.notes}`}
                         </p>
                       </div>
 
                       <div className="text-right">
-                        <div className="text-sm font-bold font-mono text-cyan-300">
+                        <div className="text-sm font-bold font-mono text-[#2563EB]">
                           {formatINR(inv.current_value)}
                         </div>
-                        <div className="text-xs font-semibold text-emerald-400 mt-0.5">
+                        <div className="text-xs font-semibold text-[#059669] mt-0.5">
                           +{formatINR(gain)} (+{pct}%)
                         </div>
                       </div>
@@ -307,8 +307,8 @@ export default function InvestmentsPage() {
           </div>
 
           {/* Regulatory & Safety Disclaimer (Section 18) */}
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-[11px] text-slate-400 flex items-center gap-3">
-            <ShieldCheck className="w-5 h-5 text-violet-400 shrink-0" />
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] text-[11px] text-[#4B5563] flex items-center gap-3 shadow-sm">
+            <ShieldCheck className="w-5 h-5 text-[#2563EB] shrink-0" />
             <span>
               <strong>Finora Portfolio Disclaimer:</strong> This section is strictly an educational tracking and bookkeeping interface. Finora does not provide stock recommendations, investment advice, or guaranteed returns.
             </span>
@@ -318,34 +318,34 @@ export default function InvestmentsPage() {
 
       {/* Add Holding Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-          <div className="w-full max-w-sm bg-[#0c1222] border border-slate-700/80 rounded-2xl p-6 shadow-2xl">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 className="font-bold text-white text-base">Add Asset Holding</h3>
-              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/40 backdrop-blur-md">
+          <div className="w-full max-w-sm bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-6 shadow-[0_8px_28px_rgba(17,24,39,0.14)]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
+              <h3 className="font-bold text-[#111827] text-base">Add Asset Holding</h3>
+              <button onClick={() => setModalOpen(false)} className="text-[#6B7280] hover:text-[#111827]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleAddInvestment} className="mt-4 space-y-4 text-xs">
               <div>
-                <label className="block text-slate-400 mb-1 font-medium">Asset Name</label>
+                <label className="block text-[#4B5563] mb-1 font-medium">Asset Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. UTI Nifty 50, TCS Shares, SGB Gold"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1 font-medium">Category</label>
+                <label className="block text-[#4B5563] mb-1 font-medium">Category</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as any)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] focus:outline-none focus:border-[#2563EB]"
                 >
                   <option value="Mutual Funds">Mutual Funds</option>
                   <option value="Stocks">Stocks</option>
@@ -358,43 +358,43 @@ export default function InvestmentsPage() {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-slate-400 mb-1 font-medium">Invested (₹)</label>
+                  <label className="block text-[#4B5563] mb-1 font-medium">Invested (₹)</label>
                   <input
                     type="number"
                     required
                     placeholder="50000"
                     value={investedAmount}
                     onChange={(e) => setInvestedAmount(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-cyan-500 font-bold"
+                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB] font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1 font-medium">Current Value (₹)</label>
+                  <label className="block text-[#4B5563] mb-1 font-medium">Current Value (₹)</label>
                   <input
                     type="number"
                     required
                     placeholder="62000"
                     value={currentValue}
                     onChange={(e) => setCurrentValue(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-cyan-500 font-bold"
+                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB] font-bold"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1 font-medium">Notes (optional)</label>
+                <label className="block text-[#4B5563] mb-1 font-medium">Notes (optional)</label>
                 <input
                   type="text"
                   placeholder="e.g. Monthly SIP ₹10,000"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 text-white font-semibold shadow-lg shadow-violet-500/25 mt-2"
+                className="w-full py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold shadow-lg shadow-[#2563EB]/25 mt-2"
               >
                 Save Holding
               </button>

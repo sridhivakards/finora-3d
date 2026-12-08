@@ -43,16 +43,16 @@ import {
 } from 'recharts';
 
 const CATEGORY_COLORS: Record<string, string> = {
-  Food: '#06b6d4',          // Cyber Cyan
-  Shopping: '#8b5cf6',      // Electric Violet
-  Transport: '#38bdf8',     // Sky Blue
-  Bills: '#f59e0b',         // Imperial Amber
-  Health: '#10b981',        // Emerald Green
-  Entertainment: '#c084fc', // Neon Lavender
-  Education: '#0ea5e9',     // Deep Aqua
-  Salary: '#34d399',        // Mint Green
-  Investment: '#2dd4bf',    // Teal
-  Other: '#64748b'          // Slate
+  Food: '#2563EB',          // Primary Brand Blue
+  Shopping: '#4F46E5',      // Indigo
+  Transport: '#0284C7',     // Sky Blue
+  Bills: '#D97706',         // Warm Amber
+  Health: '#059669',        // Emerald Green
+  Entertainment: '#7C3AED', // Violet
+  Education: '#0369A1',     // Deep Ocean Blue
+  Salary: '#10B981',        // Emerald
+  Investment: '#0D9488',    // Teal
+  Other: '#4B5563'          // Slate
 };
 
 export default function DashboardPage() {
@@ -149,21 +149,21 @@ export default function DashboardPage() {
     if (entries.length === 0) return [];
 
     const glowMap: Record<string, string> = {
-      Food: '#22d3ee',
-      Shopping: '#c084fc',
-      Transport: '#7dd3fc',
-      Bills: '#fbbf24',
-      Health: '#34d399',
-      Entertainment: '#e879f9',
-      Education: '#38bdf8',
-      Salary: '#6ee7b7',
-      Investment: '#5eead4',
-      Other: '#94a3b8',
+      Food: '#1D4ED8',
+      Shopping: '#4338CA',
+      Transport: '#0369A1',
+      Bills: '#B45309',
+      Health: '#047857',
+      Entertainment: '#6D28D9',
+      Education: '#075985',
+      Salary: '#059669',
+      Investment: '#0F766E',
+      Other: '#374151',
     };
 
     return entries.map(([name, value]) => {
-      const color = CATEGORY_COLORS[name] || '#06b6d4';
-      const glowColor = glowMap[name] || '#22d3ee';
+      const color = CATEGORY_COLORS[name] || '#2563EB';
+      const glowColor = glowMap[name] || '#1D4ED8';
       const count = transactions.filter((t) => t.category === name).length;
       return {
         id: name.toLowerCase().replace(/\s+/g, '-'),
@@ -191,9 +191,9 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#060913] flex items-center justify-center">
-        <div className="flex items-center gap-3 text-cyan-400 font-mono text-sm">
-          <span className="w-3 h-3 rounded-full bg-cyan-400 animate-ping" />
+      <div className="min-h-screen bg-[#F5F6F8] flex items-center justify-center">
+        <div className="flex items-center gap-3 text-[#2563EB] font-mono text-sm">
+          <span className="w-3 h-3 rounded-full bg-[#2563EB] animate-ping" />
           Loading your financial data...
         </div>
       </div>
@@ -202,11 +202,11 @@ export default function DashboardPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#060913] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F5F6F8] flex items-center justify-center">
         <div className="text-center">
-          <p className="text-rose-400 font-semibold mb-2">Failed to load dashboard</p>
-          <p className="text-slate-400 text-sm mb-4">{error}</p>
-          <button onClick={loadData} className="px-4 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-sm">Retry</button>
+          <p className="text-[#DC2626] font-semibold mb-2">Failed to load dashboard</p>
+          <p className="text-[#4B5563] text-sm mb-4">{error}</p>
+          <button onClick={loadData} className="px-4 py-2 rounded-xl bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] text-sm">Retry</button>
         </div>
       </div>
     );
@@ -215,7 +215,7 @@ export default function DashboardPage() {
   const isEmpty = transactions.length === 0;
 
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100 flex relative overflow-hidden selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex relative overflow-hidden selection:bg-[#DBEAFE] selection:text-[#1D4ED8]">
       {/* GLOBAL FULL WEBSITE BACKGROUND MOTION (GLITTER WARP) */}
       {isClient && (
         <GlitterWarp
@@ -223,14 +223,14 @@ export default function DashboardPage() {
           speed={0.6}
           particleCount={200}
           warpFactor={1.1}
-          colors={['#06b6d4', '#22d3ee', '#6366f1', '#8b5cf6', '#f59e0b', '#38bdf8']}
+          colors={['#2563EB', '#0284C7', '#059669', '#D97706', '#4F46E5', '#1D4ED8']}
         />
       )}
 
-      {/* Ambient atmospheric glows matching Landing Page */}
-      <div className="fixed top-1/4 -left-48 w-96 h-96 bg-cyan-600/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="fixed top-1/3 -right-48 w-96 h-96 bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="fixed bottom-10 left-1/3 w-80 h-80 bg-violet-600/10 rounded-full blur-[140px] pointer-events-none" />
+      {/* Ambient atmospheric glows */}
+      <div className="fixed top-1/4 -left-48 w-96 h-96 bg-[#2563EB]/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="fixed top-1/3 -right-48 w-96 h-96 bg-[#0284C7]/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="fixed bottom-10 left-1/3 w-80 h-80 bg-[#D97706]/5 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Sidebar */}
       <DashboardSidebar />
@@ -238,34 +238,34 @@ export default function DashboardPage() {
       {/* Main Content Area */}
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col relative z-10">
         {/* Top Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-slate-800/80 bg-[#060913]/85 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] text-xs font-semibold backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-[#059669] animate-ping" />
                 <span>Finora OS • Financial Intelligence</span>
               </div>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white mt-1">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111827] mt-1">
               Financial{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] via-[#0284C7] to-[#1D4ED8]">
                 Dashboard
               </span>
             </h1>
-            <p className="text-xs text-slate-400">Your personal financial overview</p>
+            <p className="text-xs text-[#4B5563]">Your personal financial overview</p>
           </div>
 
           <div className="flex items-center gap-3">
             <Link
               href="/universe"
-              className="px-3.5 py-2 rounded-xl bg-violet-600/20 border border-violet-500/40 text-violet-300 hover:bg-violet-600/30 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm"
+              className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] text-[#2563EB] hover:bg-[#F9FAFB] hover:border-[#D1D5DB] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm"
             >
-              <Orbit className="w-3.5 h-3.5 text-violet-400 animate-spin-slow" />
+              <Orbit className="w-3.5 h-3.5 text-[#2563EB] animate-spin-slow" />
               <span>3D Universe</span>
             </Link>
             <button
               onClick={() => setModalOpen(true)}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all"
+              className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-[#2563EB]/25 hover:shadow-[#2563EB]/35 hover:scale-[1.02] active:scale-[0.98] transition-all"
             >
               <Plus className="w-4 h-4" />
               <span>+ Add Transaction</span>
@@ -277,20 +277,20 @@ export default function DashboardPage() {
         <div className="p-6 lg:p-10 space-y-8 flex-1">
           {isEmpty ? (
             /* Section 32: Empty Dashboard State */
-            <div className="py-20 flex flex-col items-center justify-center text-center max-w-lg mx-auto bg-[#0c1222] border border-slate-800 rounded-2xl p-8 shadow-2xl">
-              <div className="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+            <div className="py-20 flex flex-col items-center justify-center text-center max-w-lg mx-auto bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-8 shadow-[0_1px_3px_rgba(0,0,0,0.05),0_4px_12px_rgba(0,0,0,0.03)]">
+              <div className="w-16 h-16 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#2563EB] mb-4">
                 <Inbox className="w-8 h-8" />
               </div>
-              <h2 className="text-xl font-bold text-white mb-2">
+              <h2 className="text-xl font-bold text-[#111827] mb-2">
                 Your financial picture starts here.
               </h2>
-              <p className="text-sm text-slate-400 mb-6">
+              <p className="text-sm text-[#4B5563] mb-6">
                 Add your first transaction to unlock real-time financial insights, AI analysis, and machine learning expense predictions.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={() => setModalOpen(true)}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20"
+                  className="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm shadow-lg shadow-[#2563EB]/20"
                 >
                   + Add First Transaction
                 </button>
@@ -301,84 +301,84 @@ export default function DashboardPage() {
               {/* 5 Main Financial Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 {/* 1. Total Income */}
-                <div className="p-5 rounded-2xl bg-[#0c1222]/85 border border-slate-800/80 hover:border-emerald-500/50 backdrop-blur-xl transition-all shadow-xl hover:shadow-emerald-500/10 group">
+                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#A7F3D0] backdrop-blur-xl transition-all shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(5,150,105,0.08)] group">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-slate-400">Total Income</span>
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span className="text-xs font-medium text-[#4B5563]">Total Income</span>
+                    <div className="w-8 h-8 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] flex items-center justify-center group-hover:scale-110 transition-transform">
                       <TrendingUp className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="text-2xl font-black tracking-tight text-white font-mono">
+                  <div className="text-2xl font-black tracking-tight text-[#111827] font-mono">
                     {formatINR(summary.totalIncome)}
                   </div>
-                  <div className="mt-2 flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+                  <div className="mt-2 flex items-center gap-1.5 text-xs text-[#059669] font-medium">
                     <ArrowUpRight className="w-3.5 h-3.5" />
                     <span>Monthly Inflow</span>
                   </div>
                 </div>
 
                 {/* 2. Total Expenses */}
-                <div className="p-5 rounded-2xl bg-[#0c1222]/85 border border-slate-800/80 hover:border-rose-500/50 backdrop-blur-xl transition-all shadow-xl hover:shadow-rose-500/10 group">
+                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#FECACA] backdrop-blur-xl transition-all shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(220,38,38,0.08)] group">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-slate-400">Total Expenses</span>
-                    <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span className="text-xs font-medium text-[#4B5563]">Total Expenses</span>
+                    <div className="w-8 h-8 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] flex items-center justify-center group-hover:scale-110 transition-transform">
                       <TrendingDown className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="text-2xl font-black tracking-tight text-white font-mono">
+                  <div className="text-2xl font-black tracking-tight text-[#111827] font-mono">
                     {formatINR(summary.totalExpenses)}
                   </div>
-                  <div className="mt-2 flex items-center gap-1.5 text-xs text-rose-400 font-medium">
+                  <div className="mt-2 flex items-center gap-1.5 text-xs text-[#DC2626] font-medium">
                     <ArrowDownRight className="w-3.5 h-3.5" />
                     <span>Total Outflow</span>
                   </div>
                 </div>
 
                 {/* 3. Current Balance */}
-                <div className="p-5 rounded-2xl bg-[#0c1222]/85 border border-slate-800/80 hover:border-cyan-500/50 backdrop-blur-xl transition-all shadow-xl hover:shadow-cyan-500/10 group">
+                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#BFDBFE] backdrop-blur-xl transition-all shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(37,99,235,0.08)] group">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-slate-400">Current Balance</span>
-                    <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span className="text-xs font-medium text-[#4B5563]">Current Balance</span>
+                    <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center group-hover:scale-110 transition-transform">
                       <Wallet className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="text-2xl font-black tracking-tight text-cyan-300 font-mono">
+                  <div className="text-2xl font-black tracking-tight text-[#2563EB] font-mono">
                     {formatINR(summary.currentBalance)}
                   </div>
-                  <div className="mt-2 flex items-center gap-1.5 text-xs text-cyan-400 font-medium">
+                  <div className="mt-2 flex items-center gap-1.5 text-xs text-[#2563EB] font-medium">
                     <span>Net Available Liquidity</span>
                   </div>
                 </div>
 
                 {/* 4. Savings Rate */}
-                <div className="p-5 rounded-2xl bg-[#0c1222]/85 border border-slate-800/80 hover:border-indigo-500/50 backdrop-blur-xl transition-all shadow-xl hover:shadow-indigo-500/10 group">
+                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#C7D2FE] backdrop-blur-xl transition-all shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(79,70,229,0.08)] group">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-slate-400">Savings Rate</span>
-                    <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span className="text-xs font-medium text-[#4B5563]">Savings Rate</span>
+                    <div className="w-8 h-8 rounded-lg bg-[#EEF2FF] border border-[#C7D2FE] text-[#4F46E5] flex items-center justify-center group-hover:scale-110 transition-transform">
                       <PiggyBank className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="text-2xl font-black tracking-tight text-indigo-300 font-mono">
+                  <div className="text-2xl font-black tracking-tight text-[#4F46E5] font-mono">
                     {summary.savingsRate}%
                   </div>
-                  <div className="mt-2 flex items-center gap-1.5 text-xs text-indigo-400 font-medium">
+                  <div className="mt-2 flex items-center gap-1.5 text-xs text-[#4F46E5] font-medium">
                     <span>Above 20% Goal</span>
                   </div>
                 </div>
 
                 {/* 5. Next Month Prediction */}
-                <div className="p-5 rounded-2xl bg-[#0c1222]/85 border border-slate-800/80 hover:border-amber-500/50 backdrop-blur-xl transition-all shadow-xl hover:shadow-amber-500/10 group relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none" />
+                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#FDE68A] backdrop-blur-xl transition-all shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(217,119,6,0.08)] group relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-[#D97706]/5 rounded-full blur-xl pointer-events-none" />
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-slate-400">ML Forecast</span>
-                    <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span className="text-xs font-medium text-[#4B5563]">ML Forecast</span>
+                    <div className="w-8 h-8 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] text-[#D97706] flex items-center justify-center group-hover:scale-110 transition-transform">
                       <Brain className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="text-2xl font-black tracking-tight text-amber-300 font-mono">
+                  <div className="text-2xl font-black tracking-tight text-[#D97706] font-mono">
                     {nextMonthPrediction > 0 ? formatINR(nextMonthPrediction) : '—'}
                   </div>
-                  <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-400 font-medium">
+                  <div className="mt-2 flex items-center gap-1.5 text-xs text-[#D97706] font-medium">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>{nextMonthPrediction > 0 ? 'Gradient Boosting Est.' : 'Add data for forecast'}</span>
                   </div>
@@ -388,23 +388,23 @@ export default function DashboardPage() {
               {/* Charts Section: Income vs Expenses & Category Breakdown */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Income vs Expenses Chart (7 cols) - Line & Bar with zero white cursor background */}
-                <div className="lg:col-span-7 p-6 rounded-3xl bg-[#0c1222]/85 border border-slate-800/80 backdrop-blur-xl shadow-2xl">
+                <div className="lg:col-span-7 p-6 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                      <h3 className="text-base font-bold text-white">Income vs Expenses</h3>
-                      <p className="text-xs text-slate-400">Cashflow trajectory & spending variance</p>
+                      <h3 className="text-base font-bold text-[#111827]">Income vs Expenses</h3>
+                      <p className="text-xs text-[#4B5563]">Cashflow trajectory & spending variance</p>
                     </div>
 
                     <div className="flex items-center gap-3">
                       {/* View Switcher: Line Trend vs Bar Total */}
-                      <div className="flex items-center p-0.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-medium">
+                      <div className="flex items-center p-0.5 rounded-lg bg-[#F9FAFB] border border-[#E5E7EB] text-[11px] font-medium">
                         <button
                           type="button"
                           onClick={() => setChartMode('line')}
                           className={`px-2.5 py-1 rounded-md transition-all ${
                             chartMode === 'line'
-                              ? 'bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/40'
-                              : 'text-slate-400 hover:text-white'
+                              ? 'bg-[#EFF6FF] text-[#2563EB] font-bold border border-[#BFDBFE]'
+                              : 'text-[#4B5563] hover:text-[#111827]'
                           }`}
                         >
                           Line Trend
@@ -414,8 +414,8 @@ export default function DashboardPage() {
                           onClick={() => setChartMode('bar')}
                           className={`px-2.5 py-1 rounded-md transition-all ${
                             chartMode === 'bar'
-                              ? 'bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/40'
-                              : 'text-slate-400 hover:text-white'
+                              ? 'bg-[#EFF6FF] text-[#2563EB] font-bold border border-[#BFDBFE]'
+                              : 'text-[#4B5563] hover:text-[#111827]'
                           }`}
                         >
                           Bar Total
@@ -423,12 +423,12 @@ export default function DashboardPage() {
                       </div>
 
                       <div className="flex items-center gap-3 text-xs font-medium">
-                        <span className="flex items-center gap-1.5 text-emerald-400">
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                        <span className="flex items-center gap-1.5 text-[#059669]">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#059669]" />
                           Income
                         </span>
-                        <span className="flex items-center gap-1.5 text-rose-400">
-                          <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                        <span className="flex items-center gap-1.5 text-[#DC2626]">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" />
                           Expenses
                         </span>
                       </div>
@@ -441,33 +441,33 @@ export default function DashboardPage() {
                         <AreaChart data={cashflowTrend} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
                           <defs>
                             <linearGradient id="incomeGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
-                              <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                              <stop offset="5%" stopColor="#059669" stopOpacity={0.22} />
+                              <stop offset="95%" stopColor="#059669" stopOpacity={0} />
                             </linearGradient>
                             <linearGradient id="expenseGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#f43f5e" stopOpacity={0.3} />
-                              <stop offset="95%" stopColor="#f43f5e" stopOpacity={0} />
+                              <stop offset="5%" stopColor="#DC2626" stopOpacity={0.2} />
+                              <stop offset="95%" stopColor="#DC2626" stopOpacity={0} />
                             </linearGradient>
                           </defs>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.6} />
-                          <XAxis dataKey="month" stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 12 }} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+                          <XAxis dataKey="month" stroke="#D1D5DB" tick={{ fill: '#6B7280', fontSize: 12 }} />
                           <YAxis
-                            stroke="#64748b"
-                            tick={{ fill: '#94a3b8', fontSize: 11 }}
+                            stroke="#D1D5DB"
+                            tick={{ fill: '#6B7280', fontSize: 11 }}
                             tickFormatter={(val) => `₹${(val / 1000).toFixed(0)}k`}
                           />
                           <Tooltip
-                            cursor={{ stroke: 'rgba(56, 189, 248, 0.4)', strokeWidth: 1.5, strokeDasharray: '4 4' }}
+                            cursor={{ stroke: 'rgba(37, 99, 235, 0.35)', strokeWidth: 1.5, strokeDasharray: '4 4' }}
                             contentStyle={{
-                              backgroundColor: '#090e1f',
-                              borderColor: '#38bdf8',
+                              backgroundColor: '#FFFFFF',
+                              borderColor: '#E5E7EB',
                               borderRadius: '12px',
-                              color: '#ffffff',
+                              color: '#111827',
                               fontSize: '12px',
-                              boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(6, 182, 212, 0.25)',
+                              boxShadow: '0 4px 16px rgba(17, 24, 39, 0.08)',
                             }}
                             itemStyle={{ fontWeight: 600 }}
-                            labelStyle={{ color: '#ffffff', fontWeight: 700 }}
+                            labelStyle={{ color: '#111827', fontWeight: 700 }}
                             formatter={(value: any, name: any) => [
                               formatINR(Number(value)),
                               name === 'Income' ? 'Monthly Income' : 'Monthly Expenses',
@@ -476,62 +476,62 @@ export default function DashboardPage() {
                           <Area
                             type="monotone"
                             dataKey="Income"
-                            stroke="#10b981"
+                            stroke="#059669"
                             strokeWidth={2.5}
                             fillOpacity={1}
                             fill="url(#incomeGrad)"
-                            activeDot={{ r: 6, fill: '#34d399', stroke: '#060913', strokeWidth: 2 }}
+                            activeDot={{ r: 6, fill: '#059669', stroke: '#FFFFFF', strokeWidth: 2 }}
                           />
                           <Area
                             type="monotone"
                             dataKey="Expenses"
-                            stroke="#f43f5e"
+                            stroke="#DC2626"
                             strokeWidth={2.5}
                             fillOpacity={1}
                             fill="url(#expenseGrad)"
-                            activeDot={{ r: 6, fill: '#fb7185', stroke: '#060913', strokeWidth: 2 }}
+                            activeDot={{ r: 6, fill: '#DC2626', stroke: '#FFFFFF', strokeWidth: 2 }}
                           />
                         </AreaChart>
                       ) : (
                         <BarChart data={barData} margin={{ top: 10, right: 30, left: 20, bottom: 5 }}>
-                          <XAxis dataKey="name" stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 12 }} />
+                          <XAxis dataKey="name" stroke="#D1D5DB" tick={{ fill: '#6B7280', fontSize: 12 }} />
                           <YAxis
-                            stroke="#64748b"
-                            tick={{ fill: '#94a3b8', fontSize: 11 }}
+                            stroke="#D1D5DB"
+                            tick={{ fill: '#6B7280', fontSize: 11 }}
                             tickFormatter={(val) => `₹${(val / 1000).toFixed(0)}k`}
                           />
                           <Tooltip
                             cursor={{
-                              fill: 'rgba(6, 182, 212, 0.04)',
-                              stroke: 'rgba(56, 189, 248, 0.2)',
+                              fill: 'rgba(37, 99, 235, 0.04)',
+                              stroke: 'rgba(37, 99, 235, 0.2)',
                               strokeWidth: 1,
                               rx: 8,
                             }}
                             contentStyle={{
-                              backgroundColor: '#090e1f',
-                              borderColor: '#38bdf8',
+                              backgroundColor: '#FFFFFF',
+                              borderColor: '#E5E7EB',
                               borderRadius: '12px',
-                              color: '#ffffff',
+                              color: '#111827',
                               fontSize: '12px',
-                              boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(6, 182, 212, 0.25)',
+                              boxShadow: '0 4px 16px rgba(17, 24, 39, 0.08)',
                             }}
-                            itemStyle={{ color: '#38bdf8', fontWeight: 600 }}
-                            labelStyle={{ color: '#ffffff', fontWeight: 700 }}
+                            itemStyle={{ color: '#2563EB', fontWeight: 600 }}
+                            labelStyle={{ color: '#111827', fontWeight: 700 }}
                             formatter={(value: any) => [formatINR(Number(value)), '']}
                           />
                           <Bar
                             dataKey="Income"
-                            fill="#10b981"
+                            fill="#059669"
                             radius={[8, 8, 0, 0]}
                             maxBarSize={60}
-                            activeBar={{ fill: '#34d399', stroke: '#10b981', strokeWidth: 1 }}
+                            activeBar={{ fill: '#047857', stroke: '#059669', strokeWidth: 1 }}
                           />
                           <Bar
                             dataKey="Expenses"
-                            fill="#f43f5e"
+                            fill="#DC2626"
                             radius={[8, 8, 0, 0]}
                             maxBarSize={60}
-                            activeBar={{ fill: '#fb7185', stroke: '#f43f5e', strokeWidth: 1 }}
+                            activeBar={{ fill: '#B91C1C', stroke: '#DC2626', strokeWidth: 1 }}
                           />
                         </BarChart>
                       )}
@@ -540,23 +540,23 @@ export default function DashboardPage() {
                 </div>
 
                 {/* 360° 3D Donut Chart: Spending by Category (5 cols) */}
-                <div className="lg:col-span-5 p-6 rounded-3xl bg-[#0c1222]/85 border border-slate-800/80 backdrop-blur-xl shadow-2xl flex flex-col justify-between">
+                <div className="lg:col-span-5 p-6 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
                   <div className="flex items-center justify-between mb-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                        <h3 className="text-base font-bold text-white">Spending by Category</h3>
+                        <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
+                        <h3 className="text-base font-bold text-[#111827]">Spending by Category</h3>
                       </div>
-                      <p className="text-xs text-slate-400">360° 3D monthly expense allocation</p>
+                      <p className="text-xs text-[#4B5563]">360° 3D monthly expense allocation</p>
                     </div>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
                       {expense3DData.length} Categories
                     </span>
                   </div>
 
-                  <div className="h-80 w-full relative flex items-center justify-center my-1 rounded-xl overflow-hidden bg-[#070b18]/60 border border-slate-800/60">
+                  <div className="h-80 w-full relative flex items-center justify-center my-1 rounded-xl overflow-hidden bg-[#F9FAFB] border border-[#E5E7EB]">
                     {expense3DData.length === 0 ? (
-                      <p className="text-xs text-slate-500">No expense categories to show</p>
+                      <p className="text-xs text-[#6B7280]">No expense categories to show</p>
                     ) : (
                       <DonutChart3D
                         data={expense3DData}
@@ -573,22 +573,22 @@ export default function DashboardPage() {
                   </div>
 
                   {/* Category Legend Pills with Percentages & Glowing Dots */}
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800/80">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#E5E7EB]">
                     {expense3DData.map((item) => {
                       const totalExp = summary.totalExpenses || 1;
                       const pct = ((item.amount / totalExp) * 100).toFixed(1);
                       return (
                         <div
                           key={item.id}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-slate-700 text-[11px] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F9FAFB] border border-[#E5E7EB] hover:border-[#D1D5DB] text-[11px] transition-colors"
                         >
                           <span
-                            className="w-2 h-2 rounded-full shadow-[0_0_6px_currentColor]"
+                            className="w-2 h-2 rounded-full"
                             style={{ backgroundColor: item.color, color: item.color }}
                           />
-                          <span className="text-slate-300 font-medium">{item.name}:</span>
-                          <span className="font-bold text-white font-mono">{formatINR(item.amount)}</span>
-                          <span className="text-[10px] text-cyan-400 font-mono">({pct}%)</span>
+                          <span className="text-[#4B5563] font-medium">{item.name}:</span>
+                          <span className="font-bold text-[#111827] font-mono">{formatINR(item.amount)}</span>
+                          <span className="text-[10px] text-[#2563EB] font-mono">({pct}%)</span>
                         </div>
                       );
                     })}
@@ -597,25 +597,25 @@ export default function DashboardPage() {
               </div>
 
               {/* Financial Health Section (Section 7) */}
-              <div className="p-6 lg:p-8 rounded-3xl bg-gradient-to-br from-[#0c1222]/90 via-[#0e162e]/90 to-[#0c1222]/90 border border-cyan-500/30 backdrop-blur-xl shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
+              <div className="p-6 lg:p-8 rounded-3xl bg-[#FFFFFF] border border-[#BFDBFE] backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-80 h-80 bg-[#2563EB]/5 rounded-full blur-3xl pointer-events-none" />
 
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-800">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E5E7EB]">
                   <div className="flex items-start sm:items-center gap-4">
-                    <div className="w-16 h-16 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300 font-black text-2xl shadow-lg shadow-cyan-500/10">
+                    <div className="w-16 h-16 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#2563EB] font-black text-2xl shadow-sm">
                       {health.score}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
                           {health.rating}
                         </span>
-                        <span className="text-xs text-slate-400">Deterministic Health Diagnostic</span>
+                        <span className="text-xs text-[#4B5563]">Deterministic Health Diagnostic</span>
                       </div>
-                      <h3 className="text-xl font-black text-white mt-1">
+                      <h3 className="text-xl font-black text-[#111827] mt-1">
                         Financial Health Indicator: {health.score} / 100
                       </h3>
-                      <p className="text-sm text-cyan-200/90 mt-1 max-w-2xl">
+                      <p className="text-sm text-[#4B5563] mt-1 max-w-2xl">
                         &quot;{health.explanation}&quot;
                       </p>
                     </div>
@@ -623,7 +623,7 @@ export default function DashboardPage() {
 
                   <Link
                     href="/ai"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-bold transition-colors w-fit"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#2563EB] text-xs font-bold transition-colors w-fit"
                   >
                     <Sparkles className="w-4 h-4" />
                     <span>Ask Finora AI to Improve Score</span>
@@ -635,56 +635,56 @@ export default function DashboardPage() {
                   {health.factors.map((factor, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 flex flex-col justify-between"
+                      className="p-4 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] flex flex-col justify-between"
                     >
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-semibold text-slate-300">{factor.name}</span>
+                        <span className="text-xs font-semibold text-[#111827]">{factor.name}</span>
                         <span
                           className={`text-xs font-bold font-mono px-2 py-0.5 rounded ${
                             factor.impact === 'positive'
-                              ? 'bg-emerald-500/15 text-emerald-400'
+                              ? 'bg-[#ECFDF5] text-[#059669]'
                               : factor.impact === 'warning'
-                              ? 'bg-rose-500/15 text-rose-400'
-                              : 'bg-amber-500/15 text-amber-400'
+                              ? 'bg-[#FEF2F2] text-[#DC2626]'
+                              : 'bg-[#FFFBEB] text-[#D97706]'
                           }`}
                         >
                           {factor.score}/100
                         </span>
                       </div>
-                      <p className="text-xs text-slate-400 leading-relaxed">{factor.detail}</p>
+                      <p className="text-xs text-[#4B5563] leading-relaxed">{factor.detail}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Recent Transactions List with Outlier Warnings */}
-              <div className="p-6 lg:p-8 rounded-3xl bg-[#0c1222]/85 border border-slate-800/80 backdrop-blur-xl shadow-2xl">
+              <div className="p-6 lg:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-base font-bold text-white">Recent Transactions</h3>
-                    <p className="text-xs text-slate-400">Real-time ledger entries</p>
+                    <h3 className="text-base font-bold text-[#111827]">Recent Transactions</h3>
+                    <p className="text-xs text-[#4B5563]">Real-time ledger entries</p>
                   </div>
                   <Link
                     href="/transaction"
-                    className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1"
+                    className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] flex items-center gap-1"
                   >
                     <span>View All Transactions</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
 
-                <div className="divide-y divide-slate-800/80">
+                <div className="divide-y divide-[#E5E7EB]">
                   {transactions.slice(0, 6).map((tx) => (
                     <div
                       key={tx.id}
-                      className="py-3.5 flex items-center justify-between hover:bg-slate-900/40 px-2 rounded-xl transition-colors"
+                      className="py-3.5 flex items-center justify-between hover:bg-[#F5F6F8] px-2 rounded-xl transition-colors"
                     >
                       <div className="flex items-center gap-3">
                         <div
                           className={`w-9 h-9 rounded-xl flex items-center justify-center ${
                             tx.transaction_type === 'income'
-                              ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                              : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                              ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
+                              : 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]'
                           }`}
                         >
                           {tx.transaction_type === 'income' ? (
@@ -695,17 +695,17 @@ export default function DashboardPage() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-semibold text-white">
+                            <span className="text-sm font-semibold text-[#111827]">
                               {tx.description}
                             </span>
                             {tx.is_unusual && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-[10px] font-semibold text-amber-300">
-                                <AlertTriangle className="w-3 h-3 text-amber-400" />
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[10px] font-semibold text-[#D97706]">
+                                <AlertTriangle className="w-3 h-3 text-[#D97706]" />
                                 Unusual
                               </span>
                             )}
                           </div>
-                          <div className="flex items-center gap-2 mt-0.5 text-xs text-slate-400">
+                          <div className="flex items-center gap-2 mt-0.5 text-xs text-[#6B7280]">
                             <span>{tx.category}</span>
                             <span>•</span>
                             <span>{formatDate(tx.transaction_date)}</span>
@@ -717,15 +717,15 @@ export default function DashboardPage() {
                         <div
                           className={`text-sm font-bold font-mono ${
                             tx.transaction_type === 'income'
-                              ? 'text-emerald-400'
-                              : 'text-rose-400'
+                              ? 'text-[#059669]'
+                              : 'text-[#DC2626]'
                           }`}
                         >
                           {tx.transaction_type === 'income' ? '+' : '-'}
                           {formatINR(tx.amount)}
                         </div>
                         {tx.anomaly_reason && (
-                          <div className="text-[10px] text-amber-400/80 max-w-xs truncate">
+                          <div className="text-[10px] text-[#D97706] max-w-xs truncate">
                             {tx.anomaly_reason}
                           </div>
                         )}

@@ -75,20 +75,20 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100 flex">
+    <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex">
       <DashboardSidebar />
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-slate-800/80 bg-[#080d1e]/80 backdrop-blur-md sticky top-0 z-20">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-md sticky top-0 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#F3F4F6] text-[#4B5563] border border-[#E5E7EB]">
               CONFIG
             </span>
-            <span className="text-xs text-slate-400">• System & Integrations</span>
+            <span className="text-xs text-[#4B5563]">• System & Integrations</span>
           </div>
-          <h1 className="text-2xl font-black tracking-tight text-white mt-1">Settings</h1>
-          <p className="text-xs text-slate-400">
+          <h1 className="text-2xl font-black tracking-tight text-[#111827] mt-1">Settings</h1>
+          <p className="text-xs text-[#4B5563]">
             Manage your currency formatting, Supabase PostgreSQL sync, and local data persistence
           </p>
         </header>
@@ -96,78 +96,78 @@ export default function SettingsPage() {
         {/* Content */}
         <div className="p-6 lg:p-10 space-y-8 max-w-4xl">
           {/* Currency Configuration (Section 34) */}
-          <div className="p-6 rounded-2xl bg-[#0c1222] border border-slate-800 shadow-xl space-y-3">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-3">
+            <h3 className="text-base font-bold text-[#111827] flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
               Currency Localization (Section 34)
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#4B5563]">
               Finora defaults to Indian Numbering System (₹ Lakhs & Crores format) across all ledgers,
               graphs, predictions, and conversational AI responses.
             </p>
-            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
+            <div className="p-3.5 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] flex items-center justify-between text-xs">
               <div>
-                <span className="font-semibold text-white">Active Currency:</span>
-                <span className="ml-2 font-mono text-cyan-300 font-bold">Indian Rupee (INR - ₹)</span>
+                <span className="font-semibold text-[#111827]">Active Currency:</span>
+                <span className="ml-2 font-mono text-[#2563EB] font-bold">Indian Rupee (INR - ₹)</span>
               </div>
-              <span className="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 text-[10px] font-mono border border-cyan-500/30">
+              <span className="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] text-[10px] font-mono border border-[#BFDBFE]">
                 ACTIVE
               </span>
             </div>
           </div>
 
           {/* Database & Supabase Status (Section 4 & 35) */}
-          <div className="p-6 rounded-2xl bg-[#0c1222] border border-slate-800 shadow-xl space-y-4">
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Database className="w-4 h-4 text-cyan-400" />
+              <h3 className="text-base font-bold text-[#111827] flex items-center gap-2">
+                <Database className="w-4 h-4 text-[#2563EB]" />
                 <span>Supabase PostgreSQL & RLS Integration</span>
               </h3>
               <span
                 className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
                   isSupabaseConfigured
-                    ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
-                    : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                    ? 'bg-[#ECFDF5] text-[#059669] border-[#A7F3D0]'
+                    : 'bg-[#FFFBEB] text-[#D97706] border-[#FDE68A]'
                 }`}
               >
                 {isSupabaseConfigured ? 'CONNECTED' : 'STANDALONE / DEMO MODE'}
               </span>
             </div>
 
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-[#4B5563] leading-relaxed">
               Finora includes the complete PostgreSQL schema with Row-Level Security (`auth.uid() = user_id`) in `supabase/schema.sql`. In Standalone/Demo mode, all actions reactively persist in your browser session with zero friction.
             </p>
 
-            <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-slate-300 space-y-1">
+            <div className="p-3.5 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] font-mono text-[11px] text-[#4B5563] space-y-1">
               <div>NEXT_PUBLIC_SUPABASE_URL = {isSupabaseConfigured ? '••••••••••••' : 'Not configured'}</div>
               <div>NEXT_PUBLIC_SUPABASE_ANON_KEY = {isSupabaseConfigured ? '••••••••••••••••' : 'Not configured'}</div>
-              {userEmail && <div className="text-cyan-400 mt-1">Signed in as: {userEmail}</div>}
+              {userEmail && <div className="text-[#2563EB] mt-1">Signed in as: {userEmail}</div>}
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#0c1222] border border-slate-800 shadow-xl space-y-4">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Layers className="w-4 h-4 text-cyan-400" />
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
+            <h3 className="text-base font-bold text-[#111827] flex items-center gap-2">
+              <Layers className="w-4 h-4 text-[#2563EB]" />
               <span>Data Management</span>
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#4B5563]">
               Export a full JSON backup of all your Finora financial records from Supabase.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <button
                 onClick={handleExportBackup}
-                className="p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500 text-xs font-semibold text-slate-200 hover:text-white flex items-center justify-center gap-2 transition-all"
+                className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#2563EB] hover:bg-[#F9FAFB] text-xs font-semibold text-[#111827] flex items-center justify-center gap-2 transition-all"
               >
-                {exportDone ? <Check className="w-4 h-4 text-emerald-400" /> : <Download className="w-4 h-4 text-indigo-400" />}
+                {exportDone ? <Check className="w-4 h-4 text-[#059669]" /> : <Download className="w-4 h-4 text-[#2563EB]" />}
                 <span>{exportDone ? 'Download started!' : 'Export All Data (JSON)'}</span>
               </button>
 
               <button
                 onClick={handleSignOut}
-                className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 text-xs font-semibold text-rose-300 flex items-center justify-center gap-2 transition-all"
+                className="p-3 rounded-xl bg-[#FEF2F2] border border-[#FECACA] hover:bg-[#FEE2E2] text-xs font-semibold text-[#DC2626] flex items-center justify-center gap-2 transition-all"
               >
-                <LogOut className="w-4 h-4 text-rose-400" />
+                <LogOut className="w-4 h-4 text-[#DC2626]" />
                 <span>Sign Out</span>
               </button>
             </div>

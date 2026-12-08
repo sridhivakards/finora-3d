@@ -14,7 +14,7 @@ interface GlitterWarpProps {
 }
 
 export default function GlitterWarp({
-  colors = ['#06b6d4', '#22d3ee', '#6366f1', '#8b5cf6', '#f59e0b', '#38bdf8'],
+  colors = ['#2563EB', '#0284C7', '#059669', '#D97706', '#4F46E5', '#1D4ED8'],
   speed = 1.0,
   particleCount = 280,
   glitterFrequency = 0.04,
@@ -95,11 +95,11 @@ export default function GlitterWarp({
       const centerX = width * (0.5 + (mouseRef.current.x - 0.5) * 0.25);
       const centerY = height * (0.5 + (mouseRef.current.y - 0.5) * 0.25);
 
-      // Deep space background with subtle trail blur
-      ctx.fillStyle = 'rgba(6, 9, 19, 0.22)';
+      // Light off-white canvas background with subtle trail blur
+      ctx.fillStyle = 'rgba(245, 246, 248, 0.28)';
       ctx.fillRect(0, 0, width, height);
 
-      // Radial warp glow at center
+      // Subtle ambient radial tint at center
       const radialGlow = ctx.createRadialGradient(
         centerX,
         centerY,
@@ -108,9 +108,9 @@ export default function GlitterWarp({
         centerY,
         Math.max(width, height) * 0.6
       );
-      radialGlow.addColorStop(0, 'rgba(6, 182, 212, 0.09)');
-      radialGlow.addColorStop(0.35, 'rgba(99, 102, 241, 0.06)');
-      radialGlow.addColorStop(0.75, 'rgba(139, 92, 246, 0.025)');
+      radialGlow.addColorStop(0, 'rgba(37, 99, 235, 0.04)');
+      radialGlow.addColorStop(0.35, 'rgba(2, 132, 199, 0.03)');
+      radialGlow.addColorStop(0.75, 'rgba(217, 119, 6, 0.015)');
       radialGlow.addColorStop(1, 'transparent');
       ctx.fillStyle = radialGlow;
       ctx.fillRect(0, 0, width, height);
@@ -151,17 +151,17 @@ export default function GlitterWarp({
           ctx.moveTo(prevPx, prevPy);
           ctx.lineTo(px, py);
           ctx.strokeStyle = p.color;
-          ctx.globalAlpha = alpha * 0.65;
+          ctx.globalAlpha = alpha * 0.35;
           ctx.lineWidth = Math.max(0.6, currentSize * 0.85);
           ctx.stroke();
 
           // Draw Glitter Core Star with Cross Shimmer on peak twinkle
           ctx.beginPath();
           ctx.arc(px, py, currentSize, 0, Math.PI * 2);
-          ctx.fillStyle = '#ffffff';
-          ctx.globalAlpha = alpha;
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = alpha * 0.45;
           ctx.shadowColor = p.color;
-          ctx.shadowBlur = twinkle > 0.7 ? 12 : 4;
+          ctx.shadowBlur = twinkle > 0.7 ? 6 : 2;
           ctx.fill();
 
           // Diamond shimmer flare on high glitter

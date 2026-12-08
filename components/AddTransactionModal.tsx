@@ -101,7 +101,7 @@ export default function AddTransactionModal({ isOpen, onClose, onSuccess, transa
             particleCount: 50,
             spread: 60,
             origin: { y: 0.8 },
-            colors: ['#10b981', '#06b6d4', '#6366f1'],
+            colors: ['#059669', '#2563EB', '#0284C7'],
           });
         }
       }
@@ -117,24 +117,24 @@ export default function AddTransactionModal({ isOpen, onClose, onSuccess, transa
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-      <div className="relative w-full max-w-md bg-[#0c1222] border border-slate-700/80 rounded-2xl p-6 shadow-2xl text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/40 backdrop-blur-md">
+      <div className="relative w-full max-w-md bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-6 shadow-[0_4px_16px_rgba(17,24,39,0.08)] text-[#111827]">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div className="flex items-center justify-between pb-4 border-b border-[#E5E7EB]">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+            <div className="w-9 h-9 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#2563EB]">
               {isEditing ? <Pencil className="w-5 h-5" /> : <PlusCircle className="w-5 h-5" />}
             </div>
             <div>
-              <h2 className="text-lg font-bold">{isEditing ? 'Edit Transaction' : 'Add Transaction'}</h2>
-              <p className="text-xs text-slate-400">
+              <h2 className="text-lg font-bold text-[#111827]">{isEditing ? 'Edit Transaction' : 'Add Transaction'}</h2>
+              <p className="text-xs text-[#4B5563]">
                 {isEditing ? 'Update transaction details' : 'Record a new income or expenditure'}
               </p>
             </div>
           </div>
           <button
             onClick={handleClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
+            className="p-1 rounded-lg text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -142,7 +142,7 @@ export default function AddTransactionModal({ isOpen, onClose, onSuccess, transa
 
         {/* Error */}
         {errorMsg && (
-          <div className="mt-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2">
+          <div className="mt-4 p-3 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs flex items-start gap-2">
             <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
@@ -151,14 +151,14 @@ export default function AddTransactionModal({ isOpen, onClose, onSuccess, transa
         {/* Form */}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {/* Income vs Expense Toggle */}
-          <div className="grid grid-cols-2 gap-2 p-1 bg-slate-900/90 rounded-xl border border-slate-800">
+          <div className="grid grid-cols-2 gap-2 p-1 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB]">
             <button
               type="button"
               onClick={() => { setType('expense'); if (category === 'Salary') setCategory('Food'); }}
               className={`flex items-center justify-center gap-2 py-2 text-sm font-semibold rounded-lg transition-all ${
                 type === 'expense'
-                  ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] shadow-sm'
+                  : 'text-[#4B5563] hover:text-[#111827]'
               }`}
             >
               <ArrowDownRight className="w-4 h-4" />
@@ -169,8 +169,8 @@ export default function AddTransactionModal({ isOpen, onClose, onSuccess, transa
               onClick={() => { setType('income'); setCategory('Salary'); }}
               className={`flex items-center justify-center gap-2 py-2 text-sm font-semibold rounded-lg transition-all ${
                 type === 'income'
-                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] shadow-sm'
+                  : 'text-[#4B5563] hover:text-[#111827]'
               }`}
             >
               <ArrowUpRight className="w-4 h-4" />
@@ -180,9 +180,9 @@ export default function AddTransactionModal({ isOpen, onClose, onSuccess, transa
 
           {/* Amount */}
           <div>
-            <label className="block text-xs font-medium text-slate-400 mb-1">Amount (₹ INR)</label>
+            <label className="block text-xs font-medium text-[#4B5563] mb-1">Amount (₹ INR)</label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg font-bold text-slate-400">₹</span>
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg font-bold text-[#6B7280]">₹</span>
               <input
                 type="number"
                 step="any"
@@ -191,16 +191,16 @@ export default function AddTransactionModal({ isOpen, onClose, onSuccess, transa
                 placeholder="0.00"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 bg-slate-900/80 border border-slate-700/80 rounded-xl text-lg font-semibold text-white focus:outline-none focus:border-cyan-500 transition-colors"
+                className="w-full pl-9 pr-4 py-2.5 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-lg font-semibold text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB] transition-colors"
               />
             </div>
           </div>
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-medium text-slate-400 mb-1">Description</label>
+            <label className="block text-xs font-medium text-[#4B5563] mb-1">Description</label>
             <div className="relative">
-              <FileText className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <FileText className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
               <input
                 type="text"
                 required
@@ -208,7 +208,7 @@ export default function AddTransactionModal({ isOpen, onClose, onSuccess, transa
                 placeholder="e.g. Swiggy Gourmet, Uber to Office, Monthly Salary"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-slate-900/80 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors"
+                className="w-full pl-10 pr-4 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB] transition-colors"
               />
             </div>
           </div>
@@ -216,27 +216,27 @@ export default function AddTransactionModal({ isOpen, onClose, onSuccess, transa
           {/* Category & Date */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-400 mb-1">Category</label>
+              <label className="block text-xs font-medium text-[#4B5563] mb-1">Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as TransactionCategory)}
-                className="w-full px-3 py-2 bg-slate-900/80 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors"
+                className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-sm text-[#111827] focus:outline-none focus:border-[#2563EB] transition-colors"
               >
                 {CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat} className="bg-slate-900 text-white">
+                  <option key={cat} value={cat} className="bg-[#FFFFFF] text-[#111827]">
                     {cat}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-400 mb-1">Date</label>
+              <label className="block text-xs font-medium text-[#4B5563] mb-1">Date</label>
               <input
                 type="date"
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-900/80 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors"
+                className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-sm text-[#111827] focus:outline-none focus:border-[#2563EB] transition-colors"
               />
             </div>
           </div>
@@ -246,7 +246,7 @@ export default function AddTransactionModal({ isOpen, onClose, onSuccess, transa
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-violet-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm shadow-lg shadow-[#2563EB]/20 hover:shadow-[#2563EB]/30 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
             >
               {isSubmitting ? (
                 <>

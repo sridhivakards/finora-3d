@@ -294,36 +294,36 @@ export default function AIPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100 flex">
+    <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex">
       <DashboardSidebar />
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col h-screen overflow-hidden">
         {/* React Bits Pro AI Chat 4 Header */}
-        <header className="px-6 lg:px-8 py-4 border-b border-slate-800/80 bg-[#080d1e]/85 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3 z-20 shrink-0">
+        <header className="px-6 lg:px-8 py-4 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3 z-20 shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/20">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] flex items-center justify-center text-white shadow-lg shadow-[#2563EB]/20">
               <Bot className="w-5 h-5" />
             </div>
 
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg font-black tracking-tight text-white flex items-center gap-1.5">
+                <h1 className="text-lg font-black tracking-tight text-[#111827] flex items-center gap-1.5">
                   <span>Finora AI Copilot</span>
-                  <Sparkles className="w-4 h-4 text-cyan-400" />
+                  <Sparkles className="w-4 h-4 text-[#2563EB]" />
                 </h1>
 
                 {/* Grounded Engine Status Tag */}
-                <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-[10px] font-mono font-semibold text-cyan-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[10px] font-mono font-semibold text-[#2563EB]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#059669] animate-pulse" />
                   <span>v2.4 Grounded</span>
                 </div>
               </div>
 
-              <div className="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5">
+              <div className="text-[11px] text-[#4B5563] flex items-center gap-1.5 mt-0.5">
                 <span>Active Ledger:</span>
-                <span className="text-emerald-400 font-semibold font-mono">{stats.txCount} Transactions</span>
-                <span className="text-slate-600">•</span>
-                <span className="text-indigo-300 font-mono">{stats.budgetCount} Budget Caps</span>
+                <span className="text-[#059669] font-semibold font-mono">{stats.txCount} Transactions</span>
+                <span className="text-[#D1D5DB]">•</span>
+                <span className="text-[#2563EB] font-mono">{stats.budgetCount} Budget Caps</span>
               </div>
             </div>
           </div>
@@ -334,8 +334,8 @@ export default function AIPage() {
               onClick={() => setLedgerAttached(!ledgerAttached)}
               className={`px-3 py-1.5 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-all ${
                 ledgerAttached
-                  ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-300'
-                  : 'bg-slate-900 border-slate-800 text-slate-400'
+                  ? 'bg-[#EFF6FF] border-[#BFDBFE] text-[#2563EB]'
+                  : 'bg-[#FFFFFF] border-[#E5E7EB] text-[#4B5563]'
               }`}
               title="Toggle Ledger Context Attachment"
             >
@@ -355,7 +355,7 @@ export default function AIPage() {
                   },
                 ])
               }
-              className="p-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-white text-xs flex items-center gap-1"
+              className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] text-[#4B5563] hover:text-[#111827] text-xs flex items-center gap-1"
               title="Reset Chat Session"
             >
               <RotateCcw className="w-4 h-4" />
@@ -367,15 +367,15 @@ export default function AIPage() {
         {/* Chat Message Scrollport */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
           {/* Grounding Safety Banner */}
-          <div className="p-3 rounded-2xl bg-gradient-to-r from-slate-900/80 via-[#0a1226]/80 to-slate-900/80 border border-slate-800/80 flex items-center justify-between text-xs text-slate-400 shadow-sm">
+          <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] flex items-center justify-between text-xs text-[#4B5563] shadow-sm">
             <div className="flex items-center gap-2.5">
-              <ShieldAlert className="w-4 h-4 text-cyan-400 shrink-0" />
+              <ShieldAlert className="w-4 h-4 text-[#2563EB] shrink-0" />
               <span>
                 <strong>Finora Factual Grounding:</strong> AI responses strictly cite your local ledger.
                 Predictions use ARIMA/Prophet models and are for budgeting guidance only.
               </span>
             </div>
-            <span className="hidden md:inline font-mono text-[10px] text-cyan-400/80">SECURE_SANDBOX</span>
+            <span className="hidden md:inline font-mono text-[10px] text-[#2563EB]">SECURE_SANDBOX</span>
           </div>
 
           {/* Messages */}
@@ -392,7 +392,7 @@ export default function AIPage() {
               >
                 {/* Bot Avatar */}
                 {msg.sender === 'finora' && (
-                  <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-cyan-500/20 border border-cyan-400/30">
+                  <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#2563EB]/20 border border-[#BFDBFE]">
                     <Bot className="w-5 h-5" />
                   </div>
                 )}
@@ -401,23 +401,23 @@ export default function AIPage() {
                 <div
                   className={`group relative max-w-[85%] sm:max-w-2xl rounded-3xl p-5 text-xs sm:text-sm leading-relaxed transition-all ${
                     msg.sender === 'user'
-                      ? 'bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 text-white rounded-tr-none shadow-lg shadow-indigo-600/20'
-                      : 'bg-gradient-to-b from-[#0c1428] to-[#080d1b] border border-cyan-500/20 text-slate-200 rounded-tl-none shadow-2xl'
+                      ? 'bg-[#2563EB] text-white rounded-tr-none shadow-md shadow-[#2563EB]/20'
+                      : 'bg-[#FFFFFF] border border-[#E5E7EB] text-[#111827] rounded-tl-none shadow-[0_1px_3px_rgba(0,0,0,0.04)]'
                   }`}
                 >
                   {/* Assistant Meta Tag */}
                   {msg.sender === 'finora' && (
-                    <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-800/80 text-[10px] text-slate-400">
-                      <div className="flex items-center gap-1.5 font-mono text-cyan-400">
+                    <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#E5E7EB] text-[10px] text-[#6B7280]">
+                      <div className="flex items-center gap-1.5 font-mono text-[#2563EB]">
                         <Cpu className="w-3 h-3" />
                         <span>{msg.source || 'Finora Grounded Intelligence'}</span>
                       </div>
-                      <span className="font-mono text-slate-500">{msg.timestamp}</span>
+                      <span className="font-mono text-[#6B7280]">{msg.timestamp}</span>
                     </div>
                   )}
 
                   {/* Body Content */}
-                  <div className="whitespace-pre-wrap selection:bg-cyan-500/30 font-normal space-y-2">
+                  <div className="whitespace-pre-wrap selection:bg-[#DBEAFE] font-normal space-y-2">
                     {msg.text.split('\n\n').map((paragraph, idx) => {
                       // Format bold tokens
                       const parts = paragraph.split(/(\*\*.*?\*\*)/g);
@@ -426,7 +426,7 @@ export default function AIPage() {
                           {parts.map((p, pIdx) => {
                             if (p.startsWith('**') && p.endsWith('**')) {
                               return (
-                                <strong key={pIdx} className="text-white font-bold">
+                                <strong key={pIdx} className={msg.sender === 'user' ? 'text-white font-bold' : 'text-[#111827] font-bold'}>
                                   {p.slice(2, -2)}
                                 </strong>
                               );
@@ -440,22 +440,22 @@ export default function AIPage() {
 
                   {/* User Timestamp */}
                   {msg.sender === 'user' && (
-                    <div className="mt-2 text-right text-[10px] text-indigo-200/80 font-mono">
+                    <div className="mt-2 text-right text-[10px] text-white/80 font-mono">
                       {msg.timestamp}
                     </div>
                   )}
 
                   {/* Assistant Interactive Toolbar */}
                   {msg.sender === 'finora' && (
-                    <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-slate-400 text-xs">
+                    <div className="mt-4 pt-3 border-t border-[#E5E7EB] flex items-center justify-between text-[#6B7280] text-xs">
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => handleCopy(msg.text, msg.id)}
-                          className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827] transition-colors"
                           title="Copy response"
                         >
                           {copiedId === msg.id ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-400" />
+                            <Check className="w-3.5 h-3.5 text-[#059669]" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
@@ -463,8 +463,8 @@ export default function AIPage() {
 
                         <button
                           onClick={() => handleSpeak(msg.text, msg.id)}
-                          className={`p-1.5 rounded-lg hover:bg-slate-800 transition-colors ${
-                            speakingId === msg.id ? 'text-cyan-400 bg-cyan-500/10' : 'text-slate-400 hover:text-white'
+                          className={`p-1.5 rounded-lg hover:bg-[#F3F4F6] transition-colors ${
+                            speakingId === msg.id ? 'text-[#2563EB] bg-[#EFF6FF]' : 'text-[#6B7280] hover:text-[#111827]'
                           }`}
                           title="Read aloud"
                         >
@@ -479,8 +479,8 @@ export default function AIPage() {
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => handleFeedback(msg.id, true)}
-                          className={`p-1.5 rounded-lg hover:bg-slate-800 transition-colors ${
-                            msg.liked === true ? 'text-emerald-400' : 'text-slate-400 hover:text-white'
+                          className={`p-1.5 rounded-lg hover:bg-[#F3F4F6] transition-colors ${
+                            msg.liked === true ? 'text-[#059669]' : 'text-[#6B7280] hover:text-[#111827]'
                           }`}
                           title="Helpful response"
                         >
@@ -488,8 +488,8 @@ export default function AIPage() {
                         </button>
                         <button
                           onClick={() => handleFeedback(msg.id, false)}
-                          className={`p-1.5 rounded-lg hover:bg-slate-800 transition-colors ${
-                            msg.liked === false ? 'text-rose-400' : 'text-slate-400 hover:text-white'
+                          className={`p-1.5 rounded-lg hover:bg-[#F3F4F6] transition-colors ${
+                            msg.liked === false ? 'text-[#DC2626]' : 'text-[#6B7280] hover:text-[#111827]'
                           }`}
                           title="Unhelpful response"
                         >
@@ -502,7 +502,7 @@ export default function AIPage() {
 
                 {/* User Avatar */}
                 {msg.sender === 'user' && (
-                  <div className="w-9 h-9 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-600/20">
+                  <div className="w-9 h-9 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#2563EB]/20">
                     <User className="w-5 h-5" />
                   </div>
                 )}
@@ -516,11 +516,11 @@ export default function AIPage() {
                 animate={{ opacity: 1, y: 0 }}
                 className="flex gap-3 sm:gap-4 max-w-2xl"
               >
-                <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center shrink-0 shadow-md">
                   <Bot className="w-5 h-5 animate-pulse" />
                 </div>
-                <div className="p-4 rounded-3xl bg-[#0c1428] border border-cyan-500/30 text-cyan-300 rounded-tl-none shadow-xl flex items-center gap-3 text-xs">
-                  <div className="w-3 h-3 rounded-full bg-cyan-400 animate-ping shrink-0" />
+                <div className="p-4 rounded-3xl bg-[#FFFFFF] border border-[#BFDBFE] text-[#2563EB] rounded-tl-none shadow-sm flex items-center gap-3 text-xs">
+                  <div className="w-3 h-3 rounded-full bg-[#2563EB] animate-ping shrink-0" />
                   <span className="font-mono">{thinkingStepsText[thinkingStep]}</span>
                 </div>
               </motion.div>
@@ -531,7 +531,7 @@ export default function AIPage() {
         </div>
 
         {/* React Bits Pro AI Chat 4 Dock & Prompt Chips */}
-        <div className="p-4 lg:p-6 border-t border-slate-800/80 bg-[#080d1e]/95 backdrop-blur-xl space-y-3 shrink-0 z-10">
+        <div className="p-4 lg:p-6 border-t border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-xl space-y-3 shrink-0 z-10">
           {/* Categorized Chips Carousel */}
           <div className="max-w-4xl mx-auto space-y-2">
             <div className="flex items-center justify-between">
@@ -542,8 +542,8 @@ export default function AIPage() {
                     onClick={() => setSelectedCategory(cat)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${
                       selectedCategory === cat
-                        ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                        : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-white'
+                        ? 'bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]'
+                        : 'bg-[#F9FAFB] text-[#4B5563] border border-[#E5E7EB] hover:text-[#111827]'
                     }`}
                   >
                     {cat}
@@ -559,7 +559,7 @@ export default function AIPage() {
                   key={idx}
                   onClick={() => handleSend(item.prompt)}
                   disabled={loading}
-                  className="px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 text-xs whitespace-nowrap transition-all flex items-center gap-1.5 shadow-sm hover:scale-[1.01]"
+                  className="px-3 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#2563EB] text-[#4B5563] hover:text-[#2563EB] text-xs whitespace-nowrap transition-all flex items-center gap-1.5 shadow-sm hover:scale-[1.01]"
                 >
                   <span>{item.icon}</span>
                   <span>{item.prompt}</span>
@@ -575,7 +575,7 @@ export default function AIPage() {
                 e.preventDefault();
                 handleSend();
               }}
-              className="relative flex items-center rounded-2xl bg-gradient-to-r from-[#0c1428] via-[#0e172e] to-[#0c1428] border border-cyan-500/30 p-2 shadow-2xl focus-within:border-cyan-400 focus-within:shadow-cyan-500/20 transition-all"
+              className="relative flex items-center rounded-2xl bg-[#FFFFFF] border border-[#D1D5DB] p-2 shadow-sm focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB]/20 transition-all"
             >
               {/* Mic / Voice Dictation Button */}
               <button
@@ -583,8 +583,8 @@ export default function AIPage() {
                 onClick={toggleRecording}
                 className={`p-2.5 rounded-xl transition-all ${
                   isRecording
-                    ? 'bg-rose-500 text-white animate-pulse'
-                    : 'text-slate-400 hover:text-cyan-300 hover:bg-slate-800/80'
+                    ? 'bg-[#DC2626] text-white animate-pulse'
+                    : 'text-[#6B7280] hover:text-[#2563EB] hover:bg-[#F3F4F6]'
                 }`}
                 title={isRecording ? 'Listening... click to stop' : 'Voice input'}
               >
@@ -602,21 +602,21 @@ export default function AIPage() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 disabled={loading}
-                className="flex-1 px-3 py-2 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
+                className="flex-1 px-3 py-2 bg-transparent text-sm text-[#111827] placeholder-[#6B7280] focus:outline-none"
               />
 
               {/* Send Button */}
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
-                className="p-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 disabled:opacity-40 disabled:hover:scale-100 hover:scale-105 active:scale-95 transition-all"
+                className="p-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold shadow-md shadow-[#2563EB]/25 hover:shadow-[#2563EB]/35 disabled:opacity-40 disabled:hover:scale-100 hover:scale-105 active:scale-95 transition-all"
                 title="Send query (Enter)"
               >
                 <Send className="w-4 h-4" />
               </button>
             </form>
 
-            <div className="flex items-center justify-between text-[10px] text-slate-500 px-2 mt-1.5">
+            <div className="flex items-center justify-between text-[10px] text-[#6B7280] px-2 mt-1.5">
               <span>Press <strong>Enter ↵</strong> to submit</span>
               <span>Grounded on 100% real ledger metrics</span>
             </div>
