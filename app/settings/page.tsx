@@ -102,7 +102,7 @@ export default function SettingsPage() {
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-md sticky top-0 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl sticky top-0 z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
           <div className="flex items-center gap-2">
             <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#F3F4F6] text-[#4B5563] border border-[#E5E7EB]">
               CONFIG
@@ -118,7 +118,7 @@ export default function SettingsPage() {
         {/* Content */}
         <div className="p-6 lg:p-10 space-y-8 max-w-4xl">
           {/* Currency Configuration (Section 34) */}
-          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-3">
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] space-y-3">
             <h3 className="text-base font-bold text-[#111827] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
               Currency Localization (Section 34)
@@ -139,7 +139,7 @@ export default function SettingsPage() {
           </div>
 
           {/* Database & Supabase Status (Section 4 & 35) */}
-          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-[#111827] flex items-center gap-2">
                 <Database className="w-4 h-4 text-[#2563EB]" />
@@ -167,7 +167,7 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] space-y-4">
             <h3 className="text-base font-bold text-[#111827] flex items-center gap-2">
               <Layers className="w-4 h-4 text-[#2563EB]" />
               <span>Data Management</span>

@@ -138,7 +138,7 @@ export default function PredictionsPage() {
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#FFFBEB] text-[#D97706] border border-[#FDE68A]">
@@ -178,7 +178,7 @@ export default function PredictionsPage() {
         {/* Content */}
         <div className="p-6 lg:p-10 space-y-8">
           {/* Main Prediction Banner Card */}
-          <div className="p-6 lg:p-8 rounded-2xl bg-[#FFFFFF] border border-[#FDE68A] shadow-[0_1px_3px_rgba(0,0,0,0.05)] relative overflow-hidden">
+          <div className="p-6 lg:p-8 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#FFFBEB]/75 backdrop-blur-xl border border-[#FDE68A]/80 shadow-[0_8px_28px_rgba(217,119,6,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] relative overflow-hidden">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#D97706] text-xs font-bold font-mono">
@@ -224,7 +224,7 @@ export default function PredictionsPage() {
           </div>
 
           {/* Forecast Trend Chart */}
-          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h3 className="text-base font-bold text-[#111827]">Historical Velocity vs Forecast</h3>
@@ -285,7 +285,7 @@ export default function PredictionsPage() {
           </div>
 
           {/* Model Comparison Table (Section 13) */}
-          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
             <h3 className="text-base font-bold text-[#111827] mb-1">
               Machine Learning Model Evaluation Benchmarks
             </h3>
@@ -374,7 +374,7 @@ export default function PredictionsPage() {
           </div>
 
           {/* Section 14: Unusual Transaction Detection (Isolation Forest) */}
-          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#FEF2F2]/55 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-9 h-9 rounded-xl bg-[#FEF2F2] border border-[#FECACA] flex items-center justify-center text-[#DC2626]">
                 <ShieldAlert className="w-5 h-5" />

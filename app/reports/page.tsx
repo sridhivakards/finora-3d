@@ -84,7 +84,7 @@ export default function ReportsPage() {
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
@@ -110,7 +110,7 @@ export default function ReportsPage() {
         <div className="p-6 lg:p-10 space-y-6">
           {/* Top Monthly Summary Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#ECFDF5]/65 backdrop-blur-xl border border-[#A7F3D0]/70 shadow-[0_8px_24px_rgba(5,150,105,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
               <span className="text-xs text-[#4B5563] font-medium">Total Income</span>
               <div className="text-2xl font-black text-[#059669] mt-1">
                 {formatINR(summary.totalIncome)}
@@ -118,7 +118,7 @@ export default function ReportsPage() {
               <p className="text-[11px] text-[#6B7280] mt-1">Primary salary credits</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#FEF2F2]/65 backdrop-blur-xl border border-[#FECACA]/70 shadow-[0_8px_24px_rgba(220,38,38,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
               <span className="text-xs text-[#4B5563] font-medium">Total Expenses</span>
               <div className="text-2xl font-black text-[#DC2626] mt-1">
                 {formatINR(summary.totalExpenses)}
@@ -126,7 +126,7 @@ export default function ReportsPage() {
               <p className="text-[11px] text-[#6B7280] mt-1">10 logged transactions</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/75 backdrop-blur-xl border border-[#BFDBFE]/80 shadow-[0_8px_24px_rgba(37,99,235,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]">
               <span className="text-xs text-[#4B5563] font-medium">Net Savings</span>
               <div className="text-2xl font-black text-[#2563EB] mt-1">
                 {formatINR(summary.currentBalance)}
@@ -134,7 +134,7 @@ export default function ReportsPage() {
               <p className="text-[11px] text-[#6B7280] mt-1">Retained liquid capital</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EEF2FF]/75 backdrop-blur-xl border border-[#C7D2FE]/80 shadow-[0_8px_24px_rgba(79,70,229,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
               <span className="text-xs text-[#4B5563] font-medium">Savings Rate</span>
               <div className="text-2xl font-black text-[#4F46E5] mt-1">
                 {summary.savingsRate}%
@@ -169,7 +169,7 @@ export default function ReportsPage() {
           </div>
 
           {/* Cashflow & Expense Distribution Histogram */}
-          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-6">
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">

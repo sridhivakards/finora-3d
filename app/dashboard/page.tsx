@@ -238,7 +238,7 @@ export default function DashboardPage() {
       {/* Main Content Area */}
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col relative z-10">
         {/* Top Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] text-xs font-semibold backdrop-blur-md">
@@ -258,7 +258,7 @@ export default function DashboardPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/universe"
-              className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] text-[#2563EB] hover:bg-[#F9FAFB] hover:border-[#D1D5DB] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm"
+              className="px-3.5 py-2 rounded-xl bg-white/80 backdrop-blur-md border border-[#DCE6F7] text-[#2563EB] hover:bg-white hover:border-[#BFDBFE] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm"
             >
               <Orbit className="w-3.5 h-3.5 text-[#2563EB] animate-spin-slow" />
               <span>3D Universe</span>
@@ -277,7 +277,7 @@ export default function DashboardPage() {
         <div className="p-6 lg:p-10 space-y-8 flex-1">
           {isEmpty ? (
             /* Section 32: Empty Dashboard State */
-            <div className="py-20 flex flex-col items-center justify-center text-center max-w-lg mx-auto bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-8 shadow-[0_1px_3px_rgba(0,0,0,0.05),0_4px_12px_rgba(0,0,0,0.03)]">
+            <div className="py-20 flex flex-col items-center justify-center text-center max-w-lg mx-auto bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/65 backdrop-blur-xl border border-[#DCE6F7] rounded-2xl p-8 shadow-[0_8px_30px_rgba(37,99,235,0.07),inset_0_1px_0_rgba(255,255,255,0.9)]">
               <div className="w-16 h-16 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#2563EB] mb-4">
                 <Inbox className="w-8 h-8" />
               </div>
@@ -301,7 +301,7 @@ export default function DashboardPage() {
               {/* 5 Main Financial Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 {/* 1. Total Income */}
-                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#A7F3D0] backdrop-blur-xl transition-all shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(5,150,105,0.08)] group">
+                <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#ECFDF5]/65 border border-[#A7F3D0]/70 hover:border-[#059669]/50 backdrop-blur-xl transition-all shadow-[0_8px_24px_rgba(5,150,105,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_10px_28px_rgba(5,150,105,0.12)] group">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-medium text-[#4B5563]">Total Income</span>
                     <div className="w-8 h-8 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -318,7 +318,7 @@ export default function DashboardPage() {
                 </div>
 
                 {/* 2. Total Expenses */}
-                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#FECACA] backdrop-blur-xl transition-all shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(220,38,38,0.08)] group">
+                <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#FEF2F2]/65 border border-[#FECACA]/70 hover:border-[#DC2626]/50 backdrop-blur-xl transition-all shadow-[0_8px_24px_rgba(220,38,38,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_10px_28px_rgba(220,38,38,0.12)] group">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-medium text-[#4B5563]">Total Expenses</span>
                     <div className="w-8 h-8 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -335,7 +335,7 @@ export default function DashboardPage() {
                 </div>
 
                 {/* 3. Current Balance */}
-                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#BFDBFE] backdrop-blur-xl transition-all shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(37,99,235,0.08)] group">
+                <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/75 border border-[#BFDBFE]/80 hover:border-[#2563EB]/50 backdrop-blur-xl transition-all shadow-[0_8px_24px_rgba(37,99,235,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_10px_28px_rgba(37,99,235,0.12)] group">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-medium text-[#4B5563]">Current Balance</span>
                     <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -351,7 +351,7 @@ export default function DashboardPage() {
                 </div>
 
                 {/* 4. Savings Rate */}
-                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#C7D2FE] backdrop-blur-xl transition-all shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(79,70,229,0.08)] group">
+                <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EEF2FF]/75 border border-[#C7D2FE]/80 hover:border-[#4F46E5]/50 backdrop-blur-xl transition-all shadow-[0_8px_24px_rgba(79,70,229,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_10px_28px_rgba(79,70,229,0.12)] group">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-medium text-[#4B5563]">Savings Rate</span>
                     <div className="w-8 h-8 rounded-lg bg-[#EEF2FF] border border-[#C7D2FE] text-[#4F46E5] flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -367,8 +367,8 @@ export default function DashboardPage() {
                 </div>
 
                 {/* 5. Next Month Prediction */}
-                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#FDE68A] backdrop-blur-xl transition-all shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(217,119,6,0.08)] group relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-[#D97706]/5 rounded-full blur-xl pointer-events-none" />
+                <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#FFFBEB]/75 border border-[#FDE68A]/80 hover:border-[#D97706]/50 backdrop-blur-xl transition-all shadow-[0_8px_24px_rgba(217,119,6,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_10px_28px_rgba(217,119,6,0.12)] group relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-[#D97706]/10 rounded-full blur-xl pointer-events-none" />
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-medium text-[#4B5563]">ML Forecast</span>
                     <div className="w-8 h-8 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] text-[#D97706] flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -388,7 +388,7 @@ export default function DashboardPage() {
               {/* Charts Section: Income vs Expenses & Category Breakdown */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Income vs Expenses Chart (7 cols) - Line & Bar with zero white cursor background */}
-                <div className="lg:col-span-7 p-6 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+                <div className="lg:col-span-7 p-6 rounded-3xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 border border-[#DCE6F7] backdrop-blur-xl shadow-[0_8px_28px_rgba(37,99,235,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
                       <h3 className="text-base font-bold text-[#111827]">Income vs Expenses</h3>
@@ -540,7 +540,7 @@ export default function DashboardPage() {
                 </div>
 
                 {/* 360° 3D Donut Chart: Spending by Category (5 cols) */}
-                <div className="lg:col-span-5 p-6 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+                <div className="lg:col-span-5 p-6 rounded-3xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 border border-[#DCE6F7] backdrop-blur-xl shadow-[0_8px_28px_rgba(37,99,235,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] flex flex-col justify-between">
                   <div className="flex items-center justify-between mb-2">
                     <div>
                       <div className="flex items-center gap-2">
@@ -554,7 +554,7 @@ export default function DashboardPage() {
                     </span>
                   </div>
 
-                  <div className="h-80 w-full relative flex items-center justify-center my-1 rounded-xl overflow-hidden bg-[#F9FAFB] border border-[#E5E7EB]">
+                  <div className="h-80 w-full relative flex items-center justify-center my-1 rounded-xl overflow-hidden bg-gradient-to-br from-[#F8FAFF]/80 via-[#EFF6FF]/45 to-white/70 border border-[#DCE6F7]">
                     {expense3DData.length === 0 ? (
                       <p className="text-xs text-[#6B7280]">No expense categories to show</p>
                     ) : (
@@ -573,14 +573,14 @@ export default function DashboardPage() {
                   </div>
 
                   {/* Category Legend Pills with Percentages & Glowing Dots */}
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#E5E7EB]">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#DCE6F7]">
                     {expense3DData.map((item) => {
                       const totalExp = summary.totalExpenses || 1;
                       const pct = ((item.amount / totalExp) * 100).toFixed(1);
                       return (
                         <div
                           key={item.id}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F9FAFB] border border-[#E5E7EB] hover:border-[#D1D5DB] text-[11px] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/75 backdrop-blur-md border border-[#DCE6F7] hover:border-[#BFDBFE] text-[11px] transition-colors"
                         >
                           <span
                             className="w-2 h-2 rounded-full"
@@ -597,7 +597,7 @@ export default function DashboardPage() {
               </div>
 
               {/* Financial Health Section (Section 7) */}
-              <div className="p-6 lg:p-8 rounded-3xl bg-[#FFFFFF] border border-[#BFDBFE] backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] relative overflow-hidden">
+              <div className="p-6 lg:p-8 rounded-3xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/70 border border-[#BFDBFE]/80 backdrop-blur-xl shadow-[0_8px_28px_rgba(37,99,235,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-80 h-80 bg-[#2563EB]/5 rounded-full blur-3xl pointer-events-none" />
 
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E5E7EB]">
@@ -658,7 +658,7 @@ export default function DashboardPage() {
               </div>
 
               {/* Recent Transactions List with Outlier Warnings */}
-              <div className="p-6 lg:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+              <div className="p-6 lg:p-8 rounded-3xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 border border-[#DCE6F7] backdrop-blur-xl shadow-[0_8px_28px_rgba(37,99,235,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h3 className="text-base font-bold text-[#111827]">Recent Transactions</h3>

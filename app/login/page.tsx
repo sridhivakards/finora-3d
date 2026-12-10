@@ -38,7 +38,7 @@ export default function LoginPage() {
       return;
     }
     clearAuthCache();
-    router.push('/dashboard');
+    router.push('/');
     router.refresh();
   };
 
@@ -100,8 +100,8 @@ export default function LoginPage() {
       });
       clearAuthCache();
 
-      // Authenticated — navigate to dashboard
-      router.push('/dashboard');
+      // Authenticated — navigate to hero page
+      router.push('/');
       router.refresh();
     } catch (err: any) {
       if (isNetworkFailure(err?.message)) {
@@ -121,7 +121,7 @@ export default function LoginPage() {
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#2563EB]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-80 h-80 bg-[#0284C7]/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="w-full max-w-md bg-[#FFFFFF] border border-[#E5E7EB] backdrop-blur-xl rounded-3xl p-8 shadow-[0_4px_16px_rgba(17,24,39,0.08)] relative z-10">
+      <div className="w-full max-w-md bg-gradient-to-br from-white/90 via-[#F8FAFF]/80 to-[#EFF6FF]/70 border border-[#DCE6F7] backdrop-blur-xl rounded-3xl p-8 shadow-[0_12px_36px_rgba(37,99,235,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] relative z-10">
         {/* Brand */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 group mb-3">

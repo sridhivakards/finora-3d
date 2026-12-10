@@ -100,7 +100,7 @@ export default function DashboardSidebar() {
   return (
     <>
       {/* Mobile Top Header Bar */}
-      <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-[#FFFFFF] border-b border-[#E5E7EB] text-[#111827] z-40 fixed top-0 left-0 right-0 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+      <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-white/80 backdrop-blur-xl border-b border-[#DCE6F7] text-[#111827] z-40 fixed top-0 left-0 right-0 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
         <Link href="/dashboard" className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] flex items-center justify-center font-bold text-sm text-white">
             F
@@ -126,7 +126,7 @@ export default function DashboardSidebar() {
 
       {/* Main Sidebar Desktop + Mobile Drawer */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-40 w-64 bg-[#FFFFFF] backdrop-blur-2xl border-r border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-40 w-64 bg-white/80 backdrop-blur-2xl border-r border-[#DCE6F7] shadow-[4px_0_24px_rgba(37,99,235,0.04)] flex flex-col transition-transform duration-300 lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -198,7 +198,7 @@ export default function DashboardSidebar() {
         </nav>
 
         {/* Bottom User Profile & Logout */}
-        <div className="p-4 border-t border-[#E5E7EB] bg-[#F9FAFB]">
+        <div className="p-4 border-t border-[#DCE6F7] bg-[#F8FAFF]/70">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center font-bold text-xs text-[#2563EB] uppercase">

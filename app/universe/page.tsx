@@ -98,7 +98,7 @@ export default function UniversePage() {
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col relative">
         {/* Header HUD */}
-        <header className="px-6 lg:px-10 py-5 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-md flex items-center justify-between z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <header className="px-6 lg:px-10 py-5 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex items-center justify-between z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
@@ -164,7 +164,7 @@ export default function UniversePage() {
               ].map((item, i) => (
                 <div
                   key={i}
-                  className={`p-2.5 rounded-xl bg-[#FFFFFF]/95 backdrop-blur-md border ${item.border} text-center shadow-sm`}
+                  className={`p-2.5 rounded-xl bg-white/80 backdrop-blur-md border ${item.border} text-center shadow-[0_4px_16px_rgba(37,99,235,0.06)]`}
                 >
                   <div className="text-[10px] text-[#4B5563] font-medium">{item.label}</div>
                   <div className={`text-xs font-bold font-mono mt-0.5 ${item.color}`}>

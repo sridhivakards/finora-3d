@@ -142,7 +142,7 @@ export default function InvestmentsPage() {
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE]">
@@ -171,7 +171,7 @@ export default function InvestmentsPage() {
         <div className="p-6 lg:p-10 space-y-8">
           {/* Portfolio Metrics */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
               <span className="text-xs text-[#4B5563] font-medium">Total Invested</span>
               <div className="text-2xl font-black text-[#111827] mt-1">
                 {formatINR(totalInvested)}
@@ -179,7 +179,7 @@ export default function InvestmentsPage() {
               <p className="text-[11px] text-[#6B7280] mt-1">Book value</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/75 backdrop-blur-xl border border-[#BFDBFE]/80 shadow-[0_8px_24px_rgba(37,99,235,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]">
               <span className="text-xs text-[#4B5563] font-medium">Current Portfolio Value</span>
               <div className="text-2xl font-black text-[#2563EB] mt-1">
                 {formatINR(totalValue)}
@@ -187,7 +187,7 @@ export default function InvestmentsPage() {
               <p className="text-[11px] text-[#6B7280] mt-1">Live market valuation</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#ECFDF5]/65 backdrop-blur-xl border border-[#A7F3D0]/70 shadow-[0_8px_24px_rgba(5,150,105,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
               <span className="text-xs text-[#4B5563] font-medium">Unrealized Gain</span>
               <div className="text-2xl font-black text-[#059669] mt-1">
                 +{formatINR(totalGain)}
@@ -197,7 +197,7 @@ export default function InvestmentsPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EEF2FF]/75 backdrop-blur-xl border border-[#C7D2FE]/80 shadow-[0_8px_24px_rgba(79,70,229,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
               <span className="text-xs text-[#4B5563] font-medium">Asset Allocation</span>
               <div className="text-2xl font-black text-[#4F46E5] mt-1">
                 {investments.length} Instruments
@@ -209,7 +209,7 @@ export default function InvestmentsPage() {
           {/* Allocation Breakdown and Holdings List */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* 360° 3D Donut Chart: Asset Class Allocation */}
-            <div className="lg:col-span-5 p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="lg:col-span-5 p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] flex flex-col justify-between shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
               <div className="flex items-center justify-between mb-2">
                 <div>
                   <div className="flex items-center gap-2">
@@ -223,7 +223,7 @@ export default function InvestmentsPage() {
                 </span>
               </div>
 
-              <div className="h-80 w-full relative flex items-center justify-center my-1 rounded-xl overflow-hidden bg-[#F9FAFB] border border-[#E5E7EB]">
+              <div className="h-80 w-full relative flex items-center justify-center my-1 rounded-xl overflow-hidden bg-gradient-to-br from-[#F8FAFF]/80 via-[#EFF6FF]/45 to-white/70 border border-[#DCE6F7]">
                 {investment3DData.length === 0 ? (
                   <p className="text-xs text-[#6B7280]">No investment holdings to show</p>
                 ) : (
@@ -264,7 +264,7 @@ export default function InvestmentsPage() {
             </div>
 
             {/* Holdings Table */}
-            <div className="lg:col-span-7 p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="lg:col-span-7 p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
               <h3 className="text-base font-bold text-[#111827] mb-1">Asset Holdings</h3>
               <p className="text-xs text-[#4B5563] mb-4">Detailed records of tracked assets</p>
 
@@ -307,7 +307,7 @@ export default function InvestmentsPage() {
           </div>
 
           {/* Regulatory & Safety Disclaimer (Section 18) */}
-          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] text-[11px] text-[#4B5563] flex items-center gap-3 shadow-sm">
+          <div className="p-4 rounded-xl bg-white/75 backdrop-blur-xl border border-[#DCE6F7] text-[11px] text-[#4B5563] flex items-center gap-3 shadow-sm">
             <ShieldCheck className="w-5 h-5 text-[#2563EB] shrink-0" />
             <span>
               <strong>Finora Portfolio Disclaimer:</strong> This section is strictly an educational tracking and bookkeeping interface. Finora does not provide stock recommendations, investment advice, or guaranteed returns.

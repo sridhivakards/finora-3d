@@ -54,7 +54,7 @@ export default function BendingMarquee() {
 
   return (
     <section
-      className="relative py-10 overflow-hidden border-y border-[#E5E7EB] bg-[#FFFFFF]/90 backdrop-blur-md"
+      className="relative py-10 overflow-hidden border-y border-[#DCE6F7] bg-white/55 backdrop-blur-md"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -110,7 +110,7 @@ export default function BendingMarquee() {
                 key={idx}
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
-                className="group relative flex flex-col justify-between w-[380px] sm:w-[420px] p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#BFDBFE] shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_16px_rgba(17,24,39,0.08)] backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+                className="group relative flex flex-col justify-between w-[380px] sm:w-[420px] p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/65 border border-[#DCE6F7] hover:border-[#BFDBFE] shadow-[0_8px_24px_rgba(37,99,235,0.06)] hover:shadow-[0_12px_30px_rgba(37,99,235,0.1)] backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer"
               >
                 {/* Quote Header */}
                 <div className="flex items-center justify-between mb-3">

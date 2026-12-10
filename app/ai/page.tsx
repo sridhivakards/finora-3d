@@ -299,7 +299,7 @@ export default function AIPage() {
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col h-screen overflow-hidden">
         {/* React Bits Pro AI Chat 4 Header */}
-        <header className="px-6 lg:px-8 py-4 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3 z-20 shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <header className="px-6 lg:px-8 py-4 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3 z-20 shrink-0 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] flex items-center justify-center text-white shadow-lg shadow-[#2563EB]/20">
               <Bot className="w-5 h-5" />
@@ -367,7 +367,7 @@ export default function AIPage() {
         {/* Chat Message Scrollport */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
           {/* Grounding Safety Banner */}
-          <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] flex items-center justify-between text-xs text-[#4B5563] shadow-sm">
+          <div className="p-3 rounded-2xl bg-white/75 backdrop-blur-xl border border-[#DCE6F7] flex items-center justify-between text-xs text-[#4B5563] shadow-sm">
             <div className="flex items-center gap-2.5">
               <ShieldAlert className="w-4 h-4 text-[#2563EB] shrink-0" />
               <span>
@@ -402,7 +402,7 @@ export default function AIPage() {
                   className={`group relative max-w-[85%] sm:max-w-2xl rounded-3xl p-5 text-xs sm:text-sm leading-relaxed transition-all ${
                     msg.sender === 'user'
                       ? 'bg-[#2563EB] text-white rounded-tr-none shadow-md shadow-[#2563EB]/20'
-                      : 'bg-[#FFFFFF] border border-[#E5E7EB] text-[#111827] rounded-tl-none shadow-[0_1px_3px_rgba(0,0,0,0.04)]'
+                      : 'bg-gradient-to-br from-white/85 via-[#F8FAFF]/80 to-[#EFF6FF]/65 backdrop-blur-xl border border-[#DCE6F7] text-[#111827] rounded-tl-none shadow-[0_8px_24px_rgba(37,99,235,0.05)]'
                   }`}
                 >
                   {/* Assistant Meta Tag */}
@@ -531,7 +531,7 @@ export default function AIPage() {
         </div>
 
         {/* React Bits Pro AI Chat 4 Dock & Prompt Chips */}
-        <div className="p-4 lg:p-6 border-t border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-xl space-y-3 shrink-0 z-10">
+        <div className="p-4 lg:p-6 border-t border-[#DCE6F7] bg-white/75 backdrop-blur-xl space-y-3 shrink-0 z-10">
           {/* Categorized Chips Carousel */}
           <div className="max-w-4xl mx-auto space-y-2">
             <div className="flex items-center justify-between">

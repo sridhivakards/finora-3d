@@ -277,10 +277,10 @@ function DonutCenterCore({
         <meshBasicMaterial color="#93C5FD" transparent opacity={0.5} side={THREE.DoubleSide} />
       </mesh>
 
-      {/* Crisp light circular glass backing plate */}
+      {/* Crisp light circular frosted backing plate */}
       <mesh position={[0, 0, -0.05]}>
         <circleGeometry args={[innerRadius - 0.24, 48]} />
-        <meshBasicMaterial color="#FFFFFF" transparent opacity={0.94} />
+        <meshBasicMaterial color="#F8FAFF" transparent opacity={0.86} />
       </mesh>
 
       {/* Center 3D HUD Billboard - Positioned at z=0.4 to float cleanly in front of tilted 3D ring */}
@@ -629,8 +629,8 @@ export default function DonutChart3D({
                   onMouseLeave={() => setHoveredId(null)}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium transition-all flex items-center gap-1.5 backdrop-blur-md border ${
                     isSelected || isHovered
-                      ? 'bg-[#EFF6FF] text-[#111827] border-[#2563EB] shadow-md scale-105'
-                      : 'bg-[#FFFFFF]/95 text-[#4B5563] border-[#E5E7EB] hover:border-[#D1D5DB]'
+                      ? 'bg-[#EFF6FF]/95 text-[#111827] border-[#2563EB] shadow-md scale-105'
+                      : 'bg-white/80 text-[#4B5563] border-[#DCE6F7] hover:border-[#BFDBFE]'
                   }`}
                 >
                   <span
@@ -671,7 +671,7 @@ export default function DonutChart3D({
           } z-30 pointer-events-auto max-w-[210px] sm:max-w-xs animate-in fade-in duration-300`}
         >
           <div
-            className="p-3.5 sm:p-4 rounded-2xl bg-[#FFFFFF]/98 border shadow-[0_4px_16px_rgba(17,24,39,0.08)] backdrop-blur-xl space-y-2.5 relative overflow-hidden"
+            className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-white/95 via-[#F8FAFF]/90 to-[#EFF6FF]/85 border shadow-[0_8px_28px_rgba(37,99,235,0.12)] backdrop-blur-xl space-y-2.5 relative overflow-hidden"
             style={{
               borderColor: `${activeCategory.color}60`,
               boxShadow: `0 8px 24px -4px rgba(17, 24, 39, 0.12), 0 0 12px ${activeCategory.color}18`,
@@ -745,7 +745,7 @@ export default function DonutChart3D({
       {/* Bottom Telemetry HUD */}
       {bottomTag && (
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 pointer-events-none text-center z-10 w-full px-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FFFFFF]/95 border border-[#E5E7EB] backdrop-blur-md text-[10px] sm:text-[11px] font-mono text-[#2563EB] shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-[#DCE6F7] backdrop-blur-md text-[10px] sm:text-[11px] font-mono text-[#2563EB] shadow-sm">
             <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-ping" />
             <span>{bottomTag}</span>
           </div>

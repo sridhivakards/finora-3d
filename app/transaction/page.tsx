@@ -146,7 +146,7 @@ export default function TransactionPage() {
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
@@ -182,7 +182,7 @@ export default function TransactionPage() {
 
         {/* Filter Controls Bar */}
         <div className="p-6 lg:p-10 space-y-6">
-          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
+          <div className="p-4 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               {/* Search input */}
               <div className="relative md:col-span-2">
@@ -264,7 +264,7 @@ export default function TransactionPage() {
           </div>
 
           {/* Transactions Ledger Table */}
-          <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden">
+          <div className="bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/55 backdrop-blur-xl border border-[#DCE6F7] rounded-2xl shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] overflow-hidden">
             {filteredTransactions.length === 0 ? (
               <div className="py-16 text-center text-[#4B5563]">
                 <p className="text-sm">No transactions matched your filters.</p>

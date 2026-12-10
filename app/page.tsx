@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
-import HeroScene from '@/components/3d/HeroScene';
 import MoneyUniverseScene from '@/components/3d/MoneyUniverseScene';
 import GlitterWarp from '@/components/ui/GlitterWarp';
 import BendingMarquee from '@/components/ui/BendingMarquee';
@@ -50,18 +49,17 @@ export default function LandingPage() {
       <div className="relative z-10">
         <Navbar />
 
-        {/* 1. HERO SECTION WITH 3D DONUT EXPENSE RING */}
-        <section className="relative min-h-screen flex items-center justify-center pt-20 pb-16 overflow-hidden">
+        {/* 1. HERO SECTION */}
+        <section className="relative min-h-[88vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
           {/* Ambient atmospheric glows */}
           <div className="absolute top-1/4 -left-48 w-96 h-96 bg-[#2563EB]/10 rounded-full blur-[120px] pointer-events-none" />
           <div className="absolute top-1/3 -right-48 w-96 h-96 bg-[#0284C7]/10 rounded-full blur-[120px] pointer-events-none" />
           <div className="absolute bottom-10 left-1/3 w-80 h-80 bg-[#D97706]/5 rounded-full blur-[140px] pointer-events-none" />
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center z-10 py-10">
-            {/* Left Text Column (6 cols) */}
-            <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 py-10">
+            <div className="max-w-3xl mx-auto space-y-6 text-center">
               {/* Tagline Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] text-xs font-semibold backdrop-blur-md">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-[#BFDBFE] text-[#2563EB] text-xs font-semibold backdrop-blur-md shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-ping" />
                 <span>&ldquo;A bank statement that talks back.&rdquo;</span>
               </div>
@@ -75,14 +73,14 @@ export default function LandingPage() {
               </h1>
 
               {/* Subtitle */}
-              <p className="text-base sm:text-lg text-[#4B5563] max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              <p className="text-base sm:text-lg text-[#4B5563] max-w-2xl mx-auto leading-relaxed font-normal">
                 Finora is an AI-powered financial operating system designed for Indian users. It
                 transforms your raw transactions into clear behavioral insights, machine learning
                 predictions, and intelligent conversational guidance.
               </p>
 
               {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
                 <Link
                   href="/dashboard"
                   className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm shadow-xl shadow-[#2563EB]/25 hover:shadow-[#2563EB]/35 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 group"
@@ -93,7 +91,7 @@ export default function LandingPage() {
 
                 <a
                   href="#universe-demo"
-                  className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#FFFFFF] hover:bg-[#F9FAFB] border border-[#E5E7EB] text-[#111827] font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/80 hover:bg-white border border-[#DCE6F7] text-[#111827] font-semibold text-sm backdrop-blur-md shadow-sm transition-all flex items-center justify-center gap-2"
                 >
                   <Orbit className="w-4 h-4 text-[#2563EB]" />
                   <span>Explore 3D Donut Chart</span>
@@ -101,7 +99,7 @@ export default function LandingPage() {
               </div>
 
               {/* Metric Social Proof */}
-              <div className="pt-6 border-t border-[#E5E7EB] grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+              <div className="pt-6 border-t border-[#DCE6F7] grid grid-cols-3 gap-4 max-w-lg mx-auto">
                 <div>
                   <div className="text-xl sm:text-2xl font-black text-[#111827] font-mono">₹1,03,000</div>
                   <div className="text-[11px] text-[#6B7280]">Indian (INR) Native</div>
@@ -114,19 +112,6 @@ export default function LandingPage() {
                   <div className="text-xl sm:text-2xl font-black text-[#059669] font-mono">100% RLS</div>
                   <div className="text-[11px] text-[#6B7280]">PostgreSQL Privacy</div>
                 </div>
-              </div>
-            </div>
-
-            {/* Right 3D Viewport Column (6 cols) */}
-            <div className="lg:col-span-6 h-[460px] sm:h-[560px] w-full relative">
-              <div className="w-full h-full rounded-3xl overflow-hidden border border-[#E5E7EB] bg-gradient-radial from-[#FFFFFF] via-[#F9FAFB] to-[#EFF6FF] shadow-[0_4px_16px_rgba(17,24,39,0.08)] relative">
-                {isClient ? (
-                  <HeroScene />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[#2563EB] font-mono text-xs">
-                    INITIALIZING 3D ENGINE...
-                  </div>
-                )}
               </div>
             </div>
           </div>
@@ -219,7 +204,7 @@ export default function LandingPage() {
       </section>
 
       {/* 3. 3D DONUT EXPENSE RING INTERACTIVE DEMO */}
-      <section id="universe-demo" className="py-20 bg-[#FFFFFF]/80 border-y border-[#E5E7EB] relative overflow-hidden backdrop-blur-sm">
+      <section id="universe-demo" className="py-20 bg-white/50 border-y border-[#DCE6F7] relative overflow-hidden backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] text-xs font-mono font-bold">
@@ -235,7 +220,7 @@ export default function LandingPage() {
           </div>
 
           {/* 3D Viewport */}
-          <div className="w-full h-[580px] rounded-3xl overflow-hidden border border-[#E5E7EB] bg-[#F5F6F8] shadow-[0_4px_16px_rgba(17,24,39,0.06)] relative">
+          <div className="w-full h-[580px] rounded-3xl overflow-hidden border border-[#DCE6F7] bg-gradient-to-br from-white/80 via-[#F8FAFF]/70 to-[#EFF6FF]/65 backdrop-blur-xl shadow-[0_8px_30px_rgba(37,99,235,0.07)] relative">
             {isClient ? (
               <MoneyUniverseScene />
             ) : (
@@ -334,7 +319,7 @@ export default function LandingPage() {
             return (
               <div
                 key={i}
-                className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] hover:scale-[1.02] transition-all shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] hover:border-[#BFDBFE] hover:scale-[1.02] transition-all shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] flex flex-col justify-between"
               >
                 <div>
                   <div
@@ -352,7 +337,7 @@ export default function LandingPage() {
       </section>
 
       {/* 5. HOW FINORA WORKS (Section 22) */}
-      <section id="how-it-works" className="py-20 bg-[#FFFFFF]/80 border-y border-[#E5E7EB]">
+      <section id="how-it-works" className="py-20 bg-white/50 border-y border-[#DCE6F7] backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
             <span className="text-xs font-mono font-bold text-[#059669] uppercase tracking-widest">
@@ -388,7 +373,7 @@ export default function LandingPage() {
             ].map((step, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] relative group shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+                className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] relative group shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]"
               >
                 <div className="text-3xl font-black font-mono text-[#2563EB]/30 group-hover:text-[#2563EB] transition-colors mb-3">
                   {step.step}
@@ -403,7 +388,7 @@ export default function LandingPage() {
 
       {/* 6. CONVERSATIONAL AI PREVIEW SECTION (Section 22) */}
       <section id="ai-preview" className="py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-8 sm:p-12 rounded-3xl bg-[#FFFFFF] border border-[#BFDBFE] shadow-[0_4px_16px_rgba(17,24,39,0.06)] relative overflow-hidden">
+        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/80 to-[#EFF6FF]/70 backdrop-blur-xl border border-[#BFDBFE] shadow-[0_12px_36px_rgba(37,99,235,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] relative overflow-hidden">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-[#E5E7EB]">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] text-xs font-mono font-bold mb-2">
@@ -487,7 +472,7 @@ export default function LandingPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#E5E7EB] bg-[#FFFFFF] py-12 text-xs text-[#6B7280]">
+      <footer className="border-t border-[#DCE6F7] bg-white/75 backdrop-blur-xl py-12 text-xs text-[#6B7280]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] flex items-center justify-center font-bold text-white text-xs">

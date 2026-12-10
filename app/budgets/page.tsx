@@ -317,7 +317,7 @@ export default function BudgetsPage() {
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
@@ -347,7 +347,7 @@ export default function BudgetsPage() {
         <div className="p-6 lg:p-10 space-y-8 flex-1">
           {/* Top Macro Telemetry Bar */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] relative overflow-hidden">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/65 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-[#2563EB]/5 rounded-full blur-2xl pointer-events-none" />
               <div className="text-xs text-[#4B5563] font-medium">Total Monthly Budget</div>
               <div className="text-2xl font-black text-[#111827] mt-1 font-mono">
@@ -358,7 +358,7 @@ export default function BudgetsPage() {
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] relative overflow-hidden">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EEF2FF]/65 backdrop-blur-xl border border-[#C7D2FE]/80 shadow-[0_8px_24px_rgba(79,70,229,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-[#4F46E5]/5 rounded-full blur-2xl pointer-events-none" />
               <div className="text-xs text-[#4B5563] font-medium">Allocated Spend So Far</div>
               <div className="text-2xl font-black text-[#111827] mt-1 font-mono">
@@ -369,7 +369,7 @@ export default function BudgetsPage() {
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] relative overflow-hidden">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#ECFDF5]/65 backdrop-blur-xl border border-[#A7F3D0]/70 shadow-[0_8px_24px_rgba(5,150,105,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-[#059669]/5 rounded-full blur-2xl pointer-events-none" />
               <div className="text-xs text-[#4B5563] font-medium">Remaining Buffer</div>
               <div className={`text-2xl font-black mt-1 font-mono ${totalRemaining >= 0 ? 'text-[#059669]' : 'text-[#DC2626]'}`}>
@@ -380,7 +380,7 @@ export default function BudgetsPage() {
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)] relative overflow-hidden">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/65 backdrop-blur-xl border border-[#BFDBFE]/80 shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] relative overflow-hidden">
               <div className="text-xs text-[#4B5563] font-medium">Safe Daily Allowance</div>
               <div className="text-2xl font-black text-[#2563EB] mt-1 font-mono">
                 {formatINR(Math.max(0, Math.round(totalRemaining / daysRemaining)))}
@@ -395,7 +395,7 @@ export default function BudgetsPage() {
 
           {/* Unbudgeted Categories Quick-Add Banner (if any) */}
           {unbudgetedCategories.length > 0 && (
-            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 text-xs shadow-sm">
+            <div className="p-4 rounded-xl bg-white/75 backdrop-blur-xl border border-[#DCE6F7] flex flex-wrap items-center justify-between gap-3 text-xs shadow-sm">
               <div className="flex items-center gap-2 text-[#111827]">
                 <Target className="w-4 h-4 text-[#2563EB]" />
                 <span>Quick-Add Unbudgeted Categories:</span>
@@ -460,7 +460,7 @@ export default function BudgetsPage() {
                     onClick={() => setActiveModalBudget(b)}
                     whileHover={{ scale: 1.02, translateY: -3 }}
                     whileTap={{ scale: 0.98 }}
-                    className="group cursor-pointer rounded-2xl bg-[#FFFFFF] hover:bg-[#F9FAFB] border border-[#E5E7EB] hover:border-[#D1D5DB] p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(17,24,39,0.08)] transition-all relative overflow-hidden flex flex-col justify-between"
+                    className="group cursor-pointer rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 hover:to-[#EFF6FF]/85 backdrop-blur-xl border border-[#DCE6F7] hover:border-[#BFDBFE] p-5 shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_12px_32px_rgba(37,99,235,0.1)] transition-all relative overflow-hidden flex flex-col justify-between"
                   >
                     {/* Top ambient colored line */}
                     <div

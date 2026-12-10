@@ -39,7 +39,7 @@ export default function SignupPage() {
       return;
     }
     clearAuthCache();
-    router.push('/dashboard');
+    router.push('/');
     router.refresh();
   };
 
@@ -68,7 +68,7 @@ export default function SignupPage() {
         password,
         options: {
           data: { full_name: name.trim() },
-          emailRedirectTo: `${window.location.origin}/dashboard`,
+          emailRedirectTo: `${window.location.origin}/`,
         },
       });
       const timeoutPromise = new Promise<never>((_, reject) =>
@@ -98,7 +98,7 @@ export default function SignupPage() {
         return;
       }
 
-      // Session present — email confirmation is disabled, go straight to dashboard
+      // Session present — email confirmation is disabled, go straight to hero page
       if (data.session && data.user) {
         FinoraStore.setAuthUser({
           id: data.user.id,
@@ -107,7 +107,7 @@ export default function SignupPage() {
           provider: 'supabase',
         });
         clearAuthCache();
-        router.push('/dashboard');
+        router.push('/');
         router.refresh();
         return;
       }
@@ -134,7 +134,7 @@ export default function SignupPage() {
     <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex flex-col justify-center items-center p-4 relative overflow-hidden">
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#2563EB]/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="w-full max-w-md bg-[#FFFFFF] border border-[#E5E7EB] backdrop-blur-xl rounded-3xl p-8 shadow-[0_4px_16px_rgba(17,24,39,0.08)] relative z-10">
+      <div className="w-full max-w-md bg-gradient-to-br from-white/90 via-[#F8FAFF]/80 to-[#EFF6FF]/70 border border-[#DCE6F7] backdrop-blur-xl rounded-3xl p-8 shadow-[0_12px_36px_rgba(37,99,235,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] relative z-10">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 group mb-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] flex items-center justify-center shadow-lg shadow-[#2563EB]/20 group-hover:scale-105 transition-transform">
