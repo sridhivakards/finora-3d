@@ -5,6 +5,22 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Lock, Mail, User, CheckCircle, AlertCircle } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { FinoraStore } from '@/lib/storage';
+import { clearAuthCache } from '@/lib/db';
+
+function isNetworkFailure(msg?: string) {
+  if (!msg) return false;
+  const lower = msg.toLowerCase();
+  return (
+    lower.includes('failed to fetch') ||
+    lower.includes('fetch failed') ||
+    lower.includes('network') ||
+    lower.includes('load failed') ||
+    lower.includes('timed out') ||
+    lower.includes('enotfound') ||
+    lower.includes('abort')
+  );
+}
 
 export default function SignupPage() {
   const router = useRouter();
@@ -15,20 +31,23 @@ export default function SignupPage() {
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
+  const completeLocalSignup = () => {
+    const res = FinoraStore.signUpLocal(email.trim(), password, name.trim());
+    if (res.error || !res.user) {
+      setErrorMsg(res.error || 'Could not create account.');
+      setLoading(false);
+      return;
+    }
+    clearAuthCache();
+    router.push('/dashboard');
+    router.refresh();
+  };
+
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
-
-    const supabase = createClient();
-    if (!supabase) {
-      setErrorMsg(
-        'Authentication is not configured. Please contact the site administrator to set up Supabase environment variables.'
-      );
-      setLoading(false);
-      return;
-    }
 
     // Password length check (Supabase default minimum is 6)
     if (password.length < 6) {
@@ -37,8 +56,14 @@ export default function SignupPage() {
       return;
     }
 
+    const supabase = createClient();
+    if (!supabase) {
+      completeLocalSignup();
+      return;
+    }
+
     try {
-      const { data, error } = await supabase.auth.signUp({
+      const signupPromise = supabase.auth.signUp({
         email: email.trim(),
         password,
         options: {
@@ -46,8 +71,17 @@ export default function SignupPage() {
           emailRedirectTo: `${window.location.origin}/dashboard`,
         },
       });
+      const timeoutPromise = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('Supabase request timed out')), 2500)
+      );
+
+      const { data, error } = await Promise.race([signupPromise, timeoutPromise]);
 
       if (error) {
+        if (isNetworkFailure(error.message)) {
+          completeLocalSignup();
+          return;
+        }
         // Surface the actual Supabase error to the user
         setErrorMsg(error.message);
         setLoading(false);
@@ -65,8 +99,16 @@ export default function SignupPage() {
       }
 
       // Session present — email confirmation is disabled, go straight to dashboard
-      if (data.session) {
+      if (data.session && data.user) {
+        FinoraStore.setAuthUser({
+          id: data.user.id,
+          email: data.user.email || email.trim().toLowerCase(),
+          full_name: name.trim() || data.user.email?.split('@')[0] || 'User',
+          provider: 'supabase',
+        });
+        clearAuthCache();
         router.push('/dashboard');
+        router.refresh();
         return;
       }
 
@@ -76,6 +118,10 @@ export default function SignupPage() {
       );
       setLoading(false);
     } catch (err: any) {
+      if (isNetworkFailure(err?.message)) {
+        completeLocalSignup();
+        return;
+      }
       // Network error or unexpected exception — show it, do NOT swallow it
       setErrorMsg(
         err?.message || 'An unexpected error occurred. Please check your connection and try again.'

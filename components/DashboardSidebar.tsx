@@ -22,7 +22,9 @@ import {
   Menu,
   X
 } from 'lucide-react';
-import { createBrowserClient } from '@supabase/ssr';
+import { createClient } from '@/lib/supabase/client';
+import { FinoraStore } from '@/lib/storage';
+import { clearAuthCache } from '@/lib/db';
 import AddTransactionModal from './AddTransactionModal';
 
 const NAV_ITEMS = [
@@ -48,27 +50,49 @@ export default function DashboardSidebar() {
   const [displayName, setDisplayName] = useState('User');
 
   useEffect(() => {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
-    if (url && key) {
-      const supabase = createBrowserClient(url, key);
-      supabase.auth.getUser().then(({ data: { user } }) => {
-        if (user) {
-          const email = user.email || '';
-          setUserEmail(email);
-          const name = user.user_metadata?.full_name || email.split('@')[0] || 'User';
-          setDisplayName(name);
-        }
-      });
+    const syncLocal = () => {
+      const localUser = FinoraStore.getAuthUser();
+      if (localUser) {
+        setUserEmail(localUser.email);
+        setDisplayName(localUser.full_name || localUser.email.split('@')[0] || 'User');
+      }
+    };
+    syncLocal();
+
+    const supabase = createClient();
+    if (supabase) {
+      supabase.auth
+        .getUser()
+        .then(({ data }) => {
+          if (data?.user) {
+            const email = data.user.email || '';
+            setUserEmail(email);
+            const name = data.user.user_metadata?.full_name || email.split('@')[0] || 'User';
+            setDisplayName(name);
+          }
+        })
+        .catch(() => {
+          // Offline / Supabase unreachable — keep local user
+        });
     }
+
+    window.addEventListener('finora-auth-updated', syncLocal);
+    return () => window.removeEventListener('finora-auth-updated', syncLocal);
   }, []);
 
   const handleSignOut = async () => {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
-    if (url && key) {
-      const supabase = createBrowserClient(url, key);
-      await supabase.auth.signOut();
+    FinoraStore.signOutLocal();
+    clearAuthCache();
+    try {
+      const supabase = createClient();
+      if (supabase) {
+        await Promise.race([
+          supabase.auth.signOut(),
+          new Promise((resolve) => setTimeout(resolve, 1000)),
+        ]);
+      }
+    } catch {
+      // Ignore network errors when signing out offline
     }
     router.push('/login');
   };

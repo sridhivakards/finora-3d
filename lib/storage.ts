@@ -24,9 +24,149 @@ const STORAGE_KEYS = {
   INVESTMENTS: 'finora_investments_v1',
   USER_PROFILE: 'finora_user_profile_v1',
   AUTH_USER: 'finora_auth_user_v1',
+  LOCAL_ACCOUNTS: 'finora_local_accounts_v1',
+};
+
+export interface FinoraAuthUser {
+  id: string;
+  email: string;
+  full_name: string;
+  provider: 'supabase' | 'local';
+}
+
+interface LocalAccountRecord {
+  id: string;
+  email: string;
+  password: string;
+  full_name: string;
+  created_at: string;
+}
+
+const DEFAULT_DEMO_ACCOUNT: LocalAccountRecord = {
+  id: 'demo-user-finora',
+  email: 'demo@finora.app',
+  password: 'Finora@2026',
+  full_name: 'Finora Demo User',
+  created_at: '2026-09-01T00:00:00Z',
 };
 
 export class FinoraStore {
+  // ─── Local Resilient Auth Helpers ────────────────────────────────────────────
+
+  private static getLocalAccounts(): LocalAccountRecord[] {
+    if (typeof window === 'undefined') return [DEFAULT_DEMO_ACCOUNT];
+    const raw = localStorage.getItem(STORAGE_KEYS.LOCAL_ACCOUNTS);
+    if (!raw) {
+      const initial = [DEFAULT_DEMO_ACCOUNT];
+      localStorage.setItem(STORAGE_KEYS.LOCAL_ACCOUNTS, JSON.stringify(initial));
+      return initial;
+    }
+    try {
+      const parsed = JSON.parse(raw) as LocalAccountRecord[];
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        return [DEFAULT_DEMO_ACCOUNT];
+      }
+      if (!parsed.some((a) => a.email === DEFAULT_DEMO_ACCOUNT.email)) {
+        parsed.push(DEFAULT_DEMO_ACCOUNT);
+      }
+      return parsed;
+    } catch {
+      return [DEFAULT_DEMO_ACCOUNT];
+    }
+  }
+
+  static getAuthUser(): FinoraAuthUser | null {
+    if (typeof window === 'undefined') return null;
+    const raw = localStorage.getItem(STORAGE_KEYS.AUTH_USER);
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw) as FinoraAuthUser;
+    } catch {
+      return null;
+    }
+  }
+
+  static setAuthUser(user: FinoraAuthUser | null): void {
+    if (typeof window === 'undefined') return;
+    if (user) {
+      localStorage.setItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(user));
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.AUTH_USER);
+    }
+    window.dispatchEvent(new Event('finora-auth-updated'));
+  }
+
+  static signUpLocal(email: string, password: string, fullName: string): { user?: FinoraAuthUser; error?: string } {
+    const cleanEmail = email.trim().toLowerCase();
+    const accounts = this.getLocalAccounts();
+    const existing = accounts.find((a) => a.email === cleanEmail);
+    if (existing) {
+      if (existing.password === password) {
+        const authUser: FinoraAuthUser = {
+          id: existing.id,
+          email: existing.email,
+          full_name: existing.full_name,
+          provider: 'local',
+        };
+        this.setAuthUser(authUser);
+        return { user: authUser };
+      }
+      return { error: 'An account with this email already exists. Please sign in instead.' };
+    }
+
+    const newRecord: LocalAccountRecord = {
+      id: 'local-' + Date.now(),
+      email: cleanEmail,
+      password,
+      full_name: fullName.trim() || cleanEmail.split('@')[0] || 'User',
+      created_at: new Date().toISOString(),
+    };
+    accounts.push(newRecord);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(STORAGE_KEYS.LOCAL_ACCOUNTS, JSON.stringify(accounts));
+    }
+    const authUser: FinoraAuthUser = {
+      id: newRecord.id,
+      email: newRecord.email,
+      full_name: newRecord.full_name,
+      provider: 'local',
+    };
+    this.setAuthUser(authUser);
+    return { user: authUser };
+  }
+
+  static signInLocal(email: string, password: string): { user?: FinoraAuthUser; error?: string } {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !password) {
+      return { error: 'Please enter both email and password.' };
+    }
+    const accounts = this.getLocalAccounts();
+    const existing = accounts.find((a) => a.email === cleanEmail);
+    if (existing) {
+      if (existing.password !== password) {
+        return { error: 'Invalid email or password.' };
+      }
+      const authUser: FinoraAuthUser = {
+        id: existing.id,
+        email: existing.email,
+        full_name: existing.full_name,
+        provider: 'local',
+      };
+      this.setAuthUser(authUser);
+      return { user: authUser };
+    }
+
+    // If Supabase was unreachable, allow seamless local workspace creation for new emails (min 6 chars)
+    if (password.length < 6) {
+      return { error: 'Password must be at least 6 characters.' };
+    }
+    return this.signUpLocal(cleanEmail, password, cleanEmail.split('@')[0] || 'User');
+  }
+
+  static signOutLocal(): void {
+    this.setAuthUser(null);
+  }
+
   // Get all transactions
   static getTransactions(): Transaction[] {
     if (typeof window === 'undefined') return INITIAL_TRANSACTIONS;

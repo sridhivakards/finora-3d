@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import DashboardSidebar from '@/components/DashboardSidebar';
-import { db } from '@/lib/db';
-import { createBrowserClient } from '@supabase/ssr';
+import { db, clearAuthCache } from '@/lib/db';
+import { createClient } from '@/lib/supabase/client';
+import { FinoraStore } from '@/lib/storage';
 import {
   Settings as SettingsIcon,
   Database,
@@ -27,6 +28,11 @@ export default function SettingsPage() {
   const [userEmail, setUserEmail] = useState('');
 
   useEffect(() => {
+    const localUser = FinoraStore.getAuthUser();
+    if (localUser?.email) {
+      setUserEmail(localUser.email);
+    }
+
     // Check if Supabase is configured
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
@@ -34,10 +40,19 @@ export default function SettingsPage() {
     setIsSupabaseConfigured(configured);
 
     if (configured) {
-      const supabase = createBrowserClient(url, key);
-      supabase.auth.getUser().then(({ data }) => {
-        setUserEmail(data.user?.email ?? '');
-      });
+      const supabase = createClient();
+      if (supabase) {
+        supabase.auth
+          .getUser()
+          .then(({ data }) => {
+            if (data?.user?.email) {
+              setUserEmail(data.user.email);
+            }
+          })
+          .catch(() => {
+            // Keep local email if offline
+          });
+      }
     }
   }, []);
 
@@ -65,11 +80,18 @@ export default function SettingsPage() {
   };
 
   const handleSignOut = async () => {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
-    if (url && key) {
-      const supabase = createBrowserClient(url, key);
-      await supabase.auth.signOut();
+    FinoraStore.signOutLocal();
+    clearAuthCache();
+    try {
+      const supabase = createClient();
+      if (supabase) {
+        await Promise.race([
+          supabase.auth.signOut(),
+          new Promise((resolve) => setTimeout(resolve, 1000)),
+        ]);
+      }
+    } catch {
+      // Ignore network failure during sign-out
     }
     window.location.href = '/';
   };

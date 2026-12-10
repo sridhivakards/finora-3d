@@ -27,6 +27,11 @@ import type {
 let cachedUser: any = undefined;
 let userCheckPromise: Promise<any> | null = null;
 
+export function clearAuthCache() {
+  cachedUser = undefined;
+  userCheckPromise = null;
+}
+
 function getSupabaseClient() {
   try {
     return createClient();
@@ -546,7 +551,19 @@ export const userProfile = {
       }
     } catch {}
 
-    // Fallback guest profile
+    // Fallback to active local auth session or guest profile
+    const localAuth = FinoraStore.getAuthUser();
+    if (localAuth) {
+      return {
+        id: localAuth.id,
+        email: localAuth.email,
+        full_name: localAuth.full_name,
+        currency: 'INR',
+        currency_symbol: '₹',
+        monthly_income: 92000,
+      };
+    }
+
     return {
       id: 'guest-user',
       email: 'guest@finora.app',
