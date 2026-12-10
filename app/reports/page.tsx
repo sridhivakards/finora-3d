@@ -61,10 +61,10 @@ export default function ReportsPage() {
   // Frequency Binned Histogram Distribution from real data
   const expensesOnly = transactions.filter((t) => t.transaction_type === 'expense');
   const expenseBins = [
-    { range: '< ₹500',       label: 'Micro Purchases',   count: expensesOnly.filter(t => t.amount < 500).length,                      total: expensesOnly.filter(t => t.amount < 500).reduce((s,t) => s+t.amount,0),         color: '#0284C7' },
-    { range: '₹500 - ₹1.5k', label: 'Daily Essentials',  count: expensesOnly.filter(t => t.amount >= 500 && t.amount < 1500).length,   total: expensesOnly.filter(t => t.amount >= 500 && t.amount < 1500).reduce((s,t) => s+t.amount,0), color: '#2563EB' },
-    { range: '₹1.5k - ₹5k',  label: 'Bills & Lifestyle', count: expensesOnly.filter(t => t.amount >= 1500 && t.amount < 5000).length,  total: expensesOnly.filter(t => t.amount >= 1500 && t.amount < 5000).reduce((s,t) => s+t.amount,0), color: '#4F46E5' },
-    { range: '> ₹5k',         label: 'Major Spikes',      count: expensesOnly.filter(t => t.amount >= 5000).length,                     total: expensesOnly.filter(t => t.amount >= 5000).reduce((s,t) => s+t.amount,0),        color: '#DC2626' },
+    { range: '< ₹500',       label: 'Micro Purchases',   count: expensesOnly.filter(t => t.amount < 500).length,                      total: expensesOnly.filter(t => t.amount < 500).reduce((s,t) => s+t.amount,0),         color: '#A0B5A0' },
+    { range: '₹500 - ₹1.5k', label: 'Daily Essentials',  count: expensesOnly.filter(t => t.amount >= 500 && t.amount < 1500).length,   total: expensesOnly.filter(t => t.amount >= 500 && t.amount < 1500).reduce((s,t) => s+t.amount,0), color: '#668F70' },
+    { range: '₹1.5k - ₹5k',  label: 'Bills & Lifestyle', count: expensesOnly.filter(t => t.amount >= 1500 && t.amount < 5000).length,  total: expensesOnly.filter(t => t.amount >= 1500 && t.amount < 5000).reduce((s,t) => s+t.amount,0), color: '#385B46' },
+    { range: '> ₹5k',         label: 'Major Spikes',      count: expensesOnly.filter(t => t.amount >= 5000).length,                     total: expensesOnly.filter(t => t.amount >= 5000).reduce((s,t) => s+t.amount,0),        color: '#C47D68' },
   ];
 
   // Highest spending category
@@ -79,30 +79,30 @@ export default function ReportsPage() {
   const avgExpense = expensesOnly.length > 0 ? Math.round(summary.totalExpenses / expensesOnly.length) : 0;
 
   return (
-    <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex">
+    <div className="min-h-screen bg-[#F3F6F1] text-[#29352D] flex">
       <DashboardSidebar />
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#DFE5DC] bg-[#F3F6F1] flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
+              <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#DCE5D9] text-[#385B46] border border-[#DFE5DC]">
                 ANALYTICS
               </span>
-              <span className="text-xs text-[#4B5563]">• Financial Intelligence Reports</span>
+              <span className="text-xs text-[#5A655C]">• Financial Intelligence Reports</span>
             </div>
-            <h1 className="text-2xl font-black tracking-tight text-[#111827] mt-1">
+            <h1 className="text-2xl font-medium font-display tracking-[-0.02em] text-[#29352D] mt-1">
               Financial Reports & Trends
             </h1>
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs text-[#5A655C]">
               Granular analytics, category velocity, and historical cash flow trends
             </p>
           </div>
 
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] text-xs text-[#4B5563] font-mono shadow-sm">
-            <Calendar className="w-3.5 h-3.5 text-[#2563EB]" />
-            <span>Cycle: September 2026</span>
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAFCF8] border border-[#DFE5DC] text-xs text-[#5A655C] font-mono">
+            <Calendar className="w-3.5 h-3.5 text-[#385B46]" />
+            <span>Cycle: Active</span>
           </div>
         </header>
 
@@ -110,56 +110,56 @@ export default function ReportsPage() {
         <div className="p-6 lg:p-10 space-y-6">
           {/* Top Monthly Summary Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#ECFDF5]/65 backdrop-blur-xl border border-[#A7F3D0]/70 shadow-[0_8px_24px_rgba(5,150,105,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
-              <span className="text-xs text-[#4B5563] font-medium">Total Income</span>
-              <div className="text-2xl font-black text-[#059669] mt-1">
+            <div className="p-5 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC]">
+              <span className="text-xs text-[#5A655C] font-medium">Total Income</span>
+              <div className="text-2xl font-medium font-mono tabular-nums text-[#668F70] mt-1">
                 {formatINR(summary.totalIncome)}
               </div>
-              <p className="text-[11px] text-[#6B7280] mt-1">Primary salary credits</p>
+              <p className="text-[11px] text-[#5A655C] mt-1">Primary salary credits</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#FEF2F2]/65 backdrop-blur-xl border border-[#FECACA]/70 shadow-[0_8px_24px_rgba(220,38,38,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
-              <span className="text-xs text-[#4B5563] font-medium">Total Expenses</span>
-              <div className="text-2xl font-black text-[#DC2626] mt-1">
+            <div className="p-5 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC]">
+              <span className="text-xs text-[#5A655C] font-medium">Total Expenses</span>
+              <div className="text-2xl font-medium font-mono tabular-nums text-[#9B5642] mt-1">
                 {formatINR(summary.totalExpenses)}
               </div>
-              <p className="text-[11px] text-[#6B7280] mt-1">10 logged transactions</p>
+              <p className="text-[11px] text-[#5A655C] mt-1 font-mono tabular-nums">{transactions.length} logged transactions</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/75 backdrop-blur-xl border border-[#BFDBFE]/80 shadow-[0_8px_24px_rgba(37,99,235,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]">
-              <span className="text-xs text-[#4B5563] font-medium">Net Savings</span>
-              <div className="text-2xl font-black text-[#2563EB] mt-1">
+            <div className="p-5 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC]">
+              <span className="text-xs text-[#5A655C] font-medium">Net Savings</span>
+              <div className="text-2xl font-medium font-mono tabular-nums text-[#385B46] mt-1">
                 {formatINR(summary.currentBalance)}
               </div>
-              <p className="text-[11px] text-[#6B7280] mt-1">Retained liquid capital</p>
+              <p className="text-[11px] text-[#5A655C] mt-1">Retained liquid capital</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EEF2FF]/75 backdrop-blur-xl border border-[#C7D2FE]/80 shadow-[0_8px_24px_rgba(79,70,229,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
-              <span className="text-xs text-[#4B5563] font-medium">Savings Rate</span>
-              <div className="text-2xl font-black text-[#4F46E5] mt-1">
+            <div className="p-5 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC]">
+              <span className="text-xs text-[#5A655C] font-medium">Savings Rate</span>
+              <div className="text-2xl font-medium font-mono tabular-nums text-[#788C72] mt-1">
                 {summary.savingsRate}%
               </div>
-              <p className="text-[11px] text-[#059669] font-semibold mt-1">
+              <p className="text-[11px] text-[#668F70] font-semibold mt-1">
                 Surpasses 20% benchmark
               </p>
             </div>
           </div>
 
-          {/* Human Readable Insights Callout (Section 10) */}
-          <div className="p-5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#BFDBFE] flex items-center justify-center text-[#2563EB] shrink-0">
+          {/* Human Readable Insights Callout */}
+          <div className="p-5 rounded-xl bg-[#E5EDE3] border border-[#DFE5DC] flex items-start gap-4">
+            <div className="w-10 h-10 rounded-lg bg-[#FAFCF8] border border-[#DFE5DC] flex items-center justify-center text-[#385B46] shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm font-bold text-[#111827]">Finora Algorithmic Insight</h4>
-              <p className="text-xs text-[#4B5563] mt-1 leading-relaxed">
+              <h4 className="text-sm font-medium font-display text-[#29352D]">Finora Algorithmic Insight</h4>
+              <p className="text-xs text-[#5A655C] mt-1 leading-relaxed">
                 {largestTx ? (
                   <>
                     &ldquo;<strong>{highestCat[0]}</strong> accounts for{' '}
-                    <strong>{highestCatPct}%</strong> of your expenses this month (
-                    {formatINR(Number(highestCat[1]))}). Your largest single expense was{' '}
-                    <strong>{largestTx.description}</strong> ({formatINR(largestTx.amount)}). Average
-                    ticket size per transaction is {formatINR(avgExpense)}.&rdquo;
+                    <strong className="font-mono tabular-nums">{highestCatPct}%</strong> of your expenses this month (
+                    <span className="font-mono tabular-nums">{formatINR(Number(highestCat[1]))}</span>). Your largest single expense was{' '}
+                    <strong>{largestTx.description}</strong> (<span className="font-mono tabular-nums">{formatINR(largestTx.amount)}</span>). Average
+                    ticket size per transaction is <span className="font-mono tabular-nums">{formatINR(avgExpense)}</span>.&rdquo;
                   </>
                 ) : (
                   <>No expenses recorded yet. Once you add transactions, Finora will automatically analyze highest categories, ticket sizes, and spending distributions.</>
@@ -169,36 +169,36 @@ export default function ReportsPage() {
           </div>
 
           {/* Cashflow & Expense Distribution Histogram */}
-          <div className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] space-y-6">
+          <div className="p-6 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <BarChart3 className="w-5 h-5 text-[#2563EB]" />
-                  <h3 className="text-base font-bold text-[#111827]">Financial Distribution Histogram</h3>
+                  <BarChart3 className="w-5 h-5 text-[#385B46]" />
+                  <h3 className="text-base font-medium font-display text-[#29352D]">Financial Distribution Histogram</h3>
                 </div>
-                <p className="text-xs text-[#4B5563] mt-0.5">
+                <p className="text-xs text-[#5A655C] mt-0.5">
                   Clear, easy-to-read vertical frequency distribution of your money
                 </p>
               </div>
 
               {/* Histogram Mode Toggle */}
-              <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] self-start sm:self-auto">
+              <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#E5EDE3] border border-[#DFE5DC] self-start sm:self-auto">
                 <button
                   onClick={() => setHistogramMode('cashflow')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-colors ${
                     histogramMode === 'cashflow'
-                      ? 'bg-[#2563EB] text-white shadow-sm'
-                      : 'text-[#4B5563] hover:text-[#111827]'
+                      ? 'bg-[#385B46] text-white'
+                      : 'text-[#5A655C] hover:text-[#29352D]'
                   }`}
                 >
                   Monthly Cashflow
                 </button>
                 <button
                   onClick={() => setHistogramMode('bins')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-colors ${
                     histogramMode === 'bins'
-                      ? 'bg-[#2563EB] text-white shadow-sm'
-                      : 'text-[#4B5563] hover:text-[#111827]'
+                      ? 'bg-[#385B46] text-white'
+                      : 'text-[#5A655C] hover:text-[#29352D]'
                   }`}
                 >
                   Expense Size Bins
@@ -209,26 +209,26 @@ export default function ReportsPage() {
             {/* Legend Indicators */}
             {histogramMode === 'cashflow' ? (
               <div className="flex flex-wrap items-center gap-4 text-xs font-mono pt-1">
-                <span className="flex items-center gap-1.5 text-[#059669]">
-                  <span className="w-3 h-3 rounded-md bg-[#059669]" />
+                <span className="flex items-center gap-1.5 text-[#668F70]">
+                  <span className="w-3 h-3 rounded-sm bg-[#668F70]" />
                   Income (Inflow)
                 </span>
-                <span className="flex items-center gap-1.5 text-[#DC2626]">
-                  <span className="w-3 h-3 rounded-md bg-[#DC2626]" />
+                <span className="flex items-center gap-1.5 text-[#9B5642]">
+                  <span className="w-3 h-3 rounded-sm bg-[#C47D68]" />
                   Expenses (Outflow)
                 </span>
-                <span className="flex items-center gap-1.5 text-[#2563EB]">
-                  <span className="w-3 h-3 rounded-md bg-[#2563EB]" />
+                <span className="flex items-center gap-1.5 text-[#385B46]">
+                  <span className="w-3 h-3 rounded-sm bg-[#385B46]" />
                   Net Savings Retained
                 </span>
               </div>
             ) : (
               <div className="flex flex-wrap items-center gap-3 text-xs font-mono pt-1">
                 {expenseBins.map((bin) => (
-                  <span key={bin.range} className="flex items-center gap-1.5 text-[#4B5563]">
-                    <span className="w-3 h-3 rounded-md" style={{ backgroundColor: bin.color }} />
+                  <span key={bin.range} className="flex items-center gap-1.5 text-[#5A655C]">
+                    <span className="w-3 h-3 rounded-sm" style={{ backgroundColor: bin.color }} />
                     <span>{bin.label}:</span>
-                    <span className="font-bold text-[#111827]">{bin.count} txns</span>
+                    <span className="font-semibold text-[#29352D] tabular-nums">{bin.count} txns</span>
                   </span>
                 ))}
               </div>
@@ -239,83 +239,81 @@ export default function ReportsPage() {
               <ResponsiveContainer width="100%" height="100%">
                 {histogramMode === 'cashflow' ? (
                   <BarChart data={trendData} margin={{ top: 15, right: 25, left: 10, bottom: 5 }} barGap={6}>
-                    <CartesianGrid stroke="#E5E7EB" strokeDasharray="3 3" vertical={false} />
+                    <CartesianGrid stroke="#DFE5DC" strokeDasharray="3 3" vertical={false} />
                     <XAxis
                       dataKey="month"
-                      stroke="#D1D5DB"
-                      tick={{ fill: '#6B7280', fontSize: 12, fontWeight: 600 }}
+                      stroke="#DFE5DC"
+                      tick={{ fill: '#5A655C', fontSize: 12, fontWeight: 600 }}
                     />
                     <YAxis
-                      stroke="#D1D5DB"
-                      tick={{ fill: '#6B7280', fontSize: 11 }}
+                      stroke="#DFE5DC"
+                      tick={{ fill: '#5A655C', fontSize: 11 }}
                       tickFormatter={(val) => `₹${(val / 1000).toFixed(0)}k`}
                     />
                     <Tooltip
-                      cursor={{ fill: 'rgba(37, 99, 235, 0.05)', stroke: 'rgba(37, 99, 235, 0.2)', strokeWidth: 1, rx: 8 }}
+                      cursor={{ fill: 'rgba(220, 229, 217, 0.45)', stroke: '#DFE5DC', strokeWidth: 1, rx: 8 }}
                       contentStyle={{
-                        backgroundColor: '#FFFFFF',
-                        borderColor: '#E5E7EB',
-                        borderRadius: '12px',
-                        color: '#111827',
+                        backgroundColor: '#FAFCF8',
+                        borderColor: '#DFE5DC',
+                        borderRadius: '10px',
+                        color: '#29352D',
                         fontSize: '12px',
-                        boxShadow: '0 4px 16px rgba(17, 24, 39, 0.08)',
                       }}
-                      itemStyle={{ color: '#111827', fontWeight: 600 }}
-                      labelStyle={{ color: '#111827', fontWeight: 800, marginBottom: '4px' }}
+                      itemStyle={{ color: '#29352D', fontWeight: 600 }}
+                      labelStyle={{ color: '#29352D', fontWeight: 700, marginBottom: '4px' }}
                       formatter={(val: any, name: string) => [
-                        <span key={name} className="font-mono text-[#2563EB] font-bold">{formatINR(Number(val))}</span>,
-                        <span key={`${name}-label`} className="text-[#4B5563] capitalize">{name}</span>
+                        <span key={name} className="font-mono tabular-nums text-[#385B46] font-semibold">{formatINR(Number(val))}</span>,
+                        <span key={`${name}-label`} className="text-[#5A655C] capitalize">{name}</span>
                       ]}
                     />
                     <Bar
                       dataKey="Income"
-                      fill="#059669"
+                      fill="#668F70"
                       radius={[6, 6, 0, 0]}
                       maxBarSize={28}
-                      activeBar={{ fill: '#047857', stroke: '#059669', strokeWidth: 1 }}
+                      activeBar={{ fill: '#385B46', stroke: '#385B46', strokeWidth: 1 }}
                     />
                     <Bar
                       dataKey="Expenses"
-                      fill="#DC2626"
+                      fill="#C47D68"
                       radius={[6, 6, 0, 0]}
                       maxBarSize={28}
-                      activeBar={{ fill: '#B91C1C', stroke: '#DC2626', strokeWidth: 1 }}
+                      activeBar={{ fill: '#9B5642', stroke: '#9B5642', strokeWidth: 1 }}
                     />
                     <Bar
                       dataKey="Savings"
-                      fill="#2563EB"
+                      fill="#385B46"
                       radius={[6, 6, 0, 0]}
                       maxBarSize={28}
-                      activeBar={{ fill: '#1D4ED8', stroke: '#2563EB', strokeWidth: 1 }}
+                      activeBar={{ fill: '#2C4938', stroke: '#2C4938', strokeWidth: 1 }}
                     />
                   </BarChart>
                 ) : (
                   <BarChart data={expenseBins} margin={{ top: 15, right: 25, left: 10, bottom: 5 }}>
-                    <CartesianGrid stroke="#E5E7EB" strokeDasharray="3 3" vertical={false} />
+                    <CartesianGrid stroke="#DFE5DC" strokeDasharray="3 3" vertical={false} />
                     <XAxis
                       dataKey="range"
-                      stroke="#D1D5DB"
-                      tick={{ fill: '#6B7280', fontSize: 12, fontWeight: 600 }}
+                      stroke="#DFE5DC"
+                      tick={{ fill: '#5A655C', fontSize: 12, fontWeight: 600 }}
                     />
                     <YAxis
-                      stroke="#D1D5DB"
-                      tick={{ fill: '#6B7280', fontSize: 11 }}
+                      stroke="#DFE5DC"
+                      tick={{ fill: '#5A655C', fontSize: 11 }}
                       tickFormatter={(val) => `${val} txns`}
                     />
                     <Tooltip
-                      cursor={{ fill: 'rgba(37, 99, 235, 0.05)', stroke: 'rgba(37, 99, 235, 0.2)', strokeWidth: 1, rx: 8 }}
+                      cursor={{ fill: 'rgba(220, 229, 217, 0.45)', stroke: '#DFE5DC', strokeWidth: 1, rx: 8 }}
                       contentStyle={{
-                        backgroundColor: '#FFFFFF',
-                        borderColor: '#E5E7EB',
-                        borderRadius: '12px',
-                        color: '#111827',
+                        backgroundColor: '#FAFCF8',
+                        borderColor: '#DFE5DC',
+                        borderRadius: '10px',
+                        color: '#29352D',
                         fontSize: '12px',
-                        boxShadow: '0 4px 16px rgba(17, 24, 39, 0.08)',
                       }}
-                      itemStyle={{ color: '#111827', fontWeight: 600 }}
-                      labelStyle={{ color: '#111827', fontWeight: 800 }}
+                      itemStyle={{ color: '#29352D', fontWeight: 600 }}
+                      labelStyle={{ color: '#29352D', fontWeight: 700 }}
                       formatter={(val: any, name: string, item: any) => [
-                        <span key="val" className="font-mono text-[#2563EB] font-bold">
+                        <span key="val" className="font-mono tabular-nums text-[#385B46] font-semibold">
                           {item.payload.count} transactions ({formatINR(item.payload.total)})
                         </span>,
                         'Volume'
@@ -337,16 +335,16 @@ export default function ReportsPage() {
             </div>
 
             {/* Beginner-Friendly Explainer Banner */}
-            <div className="p-3.5 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-xs flex items-center justify-between gap-4 text-[#4B5563]">
+            <div className="p-3.5 rounded-xl bg-[#E5EDE3]/60 border border-[#DFE5DC] text-xs flex items-center justify-between gap-4 text-[#5A655C]">
               <div className="flex items-center gap-2">
-                <Info className="w-4 h-4 text-[#2563EB] shrink-0" />
+                <Info className="w-4 h-4 text-[#385B46] shrink-0" />
                 <span>
                   <strong>Why a Histogram?</strong> Clear vertical blocks let you compare income vs expenses at a glance without reading confusing curve lines.
                 </span>
               </div>
-              <div className="hidden md:flex items-center gap-3 font-mono text-[11px] shrink-0 text-[#4B5563]">
-                <span>Avg Income: <strong className="text-[#059669]">₹88.3k</strong></span>
-                <span>Avg Spend: <strong className="text-[#DC2626]">₹16.6k</strong></span>
+              <div className="hidden md:flex items-center gap-3 font-mono tabular-nums text-[11px] shrink-0 text-[#5A655C]">
+                <span>Avg Income: <strong className="text-[#668F70]">{formatINR(summary.totalIncome)}</strong></span>
+                <span>Avg Spend: <strong className="text-[#9B5642]">{formatINR(summary.totalExpenses)}</strong></span>
               </div>
             </div>
           </div>

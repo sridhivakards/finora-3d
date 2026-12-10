@@ -103,30 +103,30 @@ export default function BillsPage() {
     .reduce((s, b) => s + b.amount, 0);
 
   return (
-    <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex">
+    <div className="min-h-screen bg-[#F3F6F1] text-[#29352D] flex">
       <DashboardSidebar />
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#DFE5DC] bg-[#F3F6F1] flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#FFFBEB] text-[#D97706] border border-[#FDE68A]">
+              <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#DCE5D9] text-[#788C72] border border-[#C7B99A]">
                 RECURRING
               </span>
-              <span className="text-xs text-[#4B5563]">• Bills & Subscriptions</span>
+              <span className="text-xs text-[#5A655C]">• Bills & Subscriptions</span>
             </div>
-            <h1 className="text-2xl font-black tracking-tight text-[#111827] mt-1">
+            <h1 className="text-2xl font-medium font-display tracking-[-0.02em] text-[#29352D] mt-1">
               Bills & Subscriptions
             </h1>
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs text-[#5A655C]">
               Track due dates for rent, broadband, OTT platforms, and mobile plans
             </p>
           </div>
 
           <button
             onClick={() => setModalOpen(true)}
-            className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-[#2563EB]/25 hover:shadow-[#2563EB]/35 hover:scale-[1.02] transition-all"
+            className="px-5 py-2 rounded-full bg-[#385B46] hover:bg-[#2C4938] text-white font-semibold text-xs flex items-center gap-2 transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Recurring Bill</span>
@@ -137,24 +137,24 @@ export default function BillsPage() {
         <div className="p-6 lg:p-10 space-y-8">
           {/* Quick Metrics */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#FFFBEB]/70 backdrop-blur-xl border border-[#FDE68A]/80 shadow-[0_8px_24px_rgba(217,119,6,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
-              <span className="text-xs text-[#4B5563] font-medium">Pending Upcoming</span>
-              <div className="text-2xl font-black text-[#D97706] mt-1">
+            <div className="p-5 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC]">
+              <span className="text-xs text-[#5A655C] font-medium">Pending Upcoming</span>
+              <div className="text-2xl font-medium font-mono tabular-nums text-[#9B5642] mt-1">
                 {formatINR(totalUpcoming)}
               </div>
-              <p className="text-[11px] text-[#6B7280] mt-1">Total pending this cycle</p>
+              <p className="text-[11px] text-[#5A655C] mt-1">Total pending this cycle</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/70 backdrop-blur-xl border border-[#BFDBFE]/80 shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
-              <span className="text-xs text-[#4B5563] font-medium">Active Services</span>
-              <div className="text-2xl font-black text-[#2563EB] mt-1">{bills.length}</div>
-              <p className="text-[11px] text-[#6B7280] mt-1">Internet, Netflix, Bescom, Airtel</p>
+            <div className="p-5 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC]">
+              <span className="text-xs text-[#5A655C] font-medium">Active Services</span>
+              <div className="text-2xl font-medium font-mono tabular-nums text-[#385B46] mt-1">{bills.length}</div>
+              <p className="text-[11px] text-[#5A655C] mt-1">Internet, Netflix, Bescom, Airtel</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#ECFDF5]/65 backdrop-blur-xl border border-[#A7F3D0]/70 shadow-[0_8px_24px_rgba(5,150,105,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
-              <span className="text-xs text-[#4B5563] font-medium">Next Due Date</span>
-              <div className="text-2xl font-black text-[#111827] mt-1">In 3 Days</div>
-              <p className="text-[11px] text-[#059669] font-semibold mt-1">ACT Fibernet Bill</p>
+            <div className="p-5 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC]">
+              <span className="text-xs text-[#5A655C] font-medium">Next Due Date</span>
+              <div className="text-2xl font-medium font-display text-[#29352D] mt-1">In 3 Days</div>
+              <p className="text-[11px] text-[#668F70] font-semibold mt-1">ACT Fibernet Bill</p>
             </div>
           </div>
 
@@ -167,41 +167,41 @@ export default function BillsPage() {
               return (
                 <div
                   key={bill.id}
-                  className={`p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] ${
-                    isPaid ? 'border-[#DCE6F7] opacity-70' : 'border-[#DCE6F7] hover:border-[#FDE68A]'
+                  className={`p-5 rounded-xl bg-[#FAFCF8] border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                    isPaid ? 'border-[#DFE5DC] opacity-75' : 'border-[#DFE5DC] hover:border-[#A0B5A0]'
                   }`}
                 >
                   <div className="flex items-center gap-4">
                     <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center ${
+                      className={`w-11 h-11 rounded-lg flex items-center justify-center border border-[#DFE5DC] ${
                         isPaid
-                          ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
+                          ? 'bg-[#DCE5D9] text-[#668F70]'
                           : daysLeft <= 3
-                          ? 'bg-[#FFFBEB] text-[#D97706] border border-[#FDE68A]'
-                          : 'bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]'
+                          ? 'bg-[#E5EDE3] text-[#9B5642]'
+                          : 'bg-[#E5EDE3] text-[#385B46]'
                       }`}
                     >
                       <CreditCard className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-base font-bold text-[#111827]">{bill.title}</h3>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F9FAFB] text-[#4B5563] border border-[#E5E7EB]">
+                        <h3 className="text-base font-medium font-display text-[#29352D]">{bill.title}</h3>
+                        <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#E5EDE3] text-[#5A655C] border border-[#DFE5DC]">
                           {bill.recurring_frequency}
                         </span>
                       </div>
-                      <div className="flex items-center gap-3 mt-1 text-xs text-[#4B5563]">
+                      <div className="flex items-center gap-3 mt-1 text-xs text-[#5A655C]">
                         <span>Due: {formatDate(bill.due_date)}</span>
                         <span>•</span>
                         <span
                           className={
                             isPaid
-                              ? 'text-[#059669] font-medium'
+                              ? 'text-[#668F70] font-medium'
                               : daysLeft < 0
-                              ? 'text-[#DC2626] font-bold'
+                              ? 'text-[#9B5642] font-semibold'
                               : daysLeft <= 3
-                              ? 'text-[#D97706] font-bold'
-                              : 'text-[#4B5563]'
+                              ? 'text-[#C47D68] font-semibold'
+                              : 'text-[#5A655C]'
                           }
                         >
                           {isPaid
@@ -218,18 +218,18 @@ export default function BillsPage() {
 
                   <div className="flex items-center gap-4 justify-between sm:justify-end">
                     <div className="text-right">
-                      <div className="text-lg font-black font-mono text-[#111827]">
+                      <div className="text-lg font-medium font-mono tabular-nums text-[#29352D]">
                         {formatINR(bill.amount)}
                       </div>
-                      <span className="text-[10px] text-[#6B7280]">{bill.category}</span>
+                      <span className="text-[10px] text-[#5A655C]">{bill.category}</span>
                     </div>
 
                     <button
                       onClick={() => handleToggle(bill.id, bill.status)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors border ${
                         isPaid
-                          ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] hover:bg-[#D1FAE5]'
-                          : 'bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#059669] text-[#4B5563] hover:text-[#059669]'
+                          ? 'bg-[#DCE5D9] text-[#385B46] border-[#668F70] hover:bg-[#A0B5A0]/40'
+                          : 'bg-[#FAFCF8] border-[#DFE5DC] hover:border-[#385B46] text-[#5A655C] hover:text-[#385B46]'
                       }`}
                     >
                       <CheckCircle2 className="w-4 h-4" />
@@ -237,7 +237,7 @@ export default function BillsPage() {
                     </button>
                     <button
                       onClick={() => handleDelete(bill.id)}
-                      className="p-1.5 rounded-lg text-[#6B7280] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition-colors"
+                      className="p-1.5 rounded-lg text-[#68736A] hover:text-[#9B5642] hover:bg-[#E5EDE3] transition-colors"
                       title="Delete Bill"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -252,57 +252,57 @@ export default function BillsPage() {
 
       {/* Add Bill Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/40 backdrop-blur-md">
-          <div className="w-full max-w-sm bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-6 shadow-[0_8px_28px_rgba(17,24,39,0.14)]">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
-              <h3 className="font-bold text-[#111827] text-base">Add Subscription / Bill</h3>
-              <button onClick={() => setModalOpen(false)} className="text-[#6B7280] hover:text-[#111827]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#29352D]/40 backdrop-blur-sm">
+          <div className="w-full max-w-sm bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl p-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#DFE5DC]">
+              <h3 className="font-medium font-display text-[#29352D] text-base">Add Subscription / Bill</h3>
+              <button onClick={() => setModalOpen(false)} className="text-[#5A655C] hover:text-[#29352D]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreateBill} className="mt-4 space-y-4 text-xs">
               <div>
-                <label className="block text-[#4B5563] mb-1 font-medium">Service / Title</label>
+                <label className="block text-[#5A655C] mb-1 font-medium">Service / Title</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Netflix Premium, Rent, ACT Fibernet"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-3 py-2 bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl text-[#29352D] placeholder-[#68736A] focus:outline-none focus:border-[#385B46]"
                 />
               </div>
 
               <div>
-                <label className="block text-[#4B5563] mb-1 font-medium">Amount (₹ INR)</label>
+                <label className="block text-[#5A655C] mb-1 font-medium">Amount (₹ INR)</label>
                 <input
                   type="number"
                   required
                   placeholder="999"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB] font-bold"
+                  className="w-full px-3 py-2 bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl text-[#29352D] placeholder-[#68736A] focus:outline-none focus:border-[#385B46] font-mono tabular-nums font-semibold"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[#4B5563] mb-1 font-medium">Due Date</label>
+                  <label className="block text-[#5A655C] mb-1 font-medium">Due Date</label>
                   <input
                     type="date"
                     required
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl text-[#29352D] focus:outline-none focus:border-[#385B46]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[#4B5563] mb-1 font-medium">Frequency</label>
+                  <label className="block text-[#5A655C] mb-1 font-medium">Frequency</label>
                   <select
                     value={frequency}
                     onChange={(e) => setFrequency(e.target.value as any)}
-                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl text-[#29352D] focus:outline-none focus:border-[#385B46]"
                   >
                     <option value="Monthly">Monthly</option>
                     <option value="Quarterly">Quarterly</option>
@@ -313,7 +313,7 @@ export default function BillsPage() {
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-semibold shadow-lg shadow-[#D97706]/25 mt-2"
+                className="w-full py-2.5 rounded-full bg-[#385B46] hover:bg-[#2C4938] text-white font-semibold mt-2 transition-colors"
               >
                 Track Bill
               </button>

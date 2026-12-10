@@ -92,8 +92,8 @@ export default function PredictionsPage() {
 
   if (!predictionData) {
     return (
-      <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex items-center justify-center">
-        <div className="flex items-center gap-2 text-[#2563EB] font-mono text-xs">
+      <div className="min-h-screen bg-[#F3F6F1] text-[#29352D] flex items-center justify-center">
+        <div className="flex items-center gap-2 text-[#385B46] font-mono text-xs">
           <Brain className="w-4 h-4 animate-spin" />
           <span>COMPUTING REGRESSION ENSEMBLE...</span>
         </div>
@@ -116,8 +116,8 @@ export default function PredictionsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex relative">
-      {/* React Bits ML Forecasting Introduction Preloader */}
+    <div className="min-h-screen bg-[#F3F6F1] text-[#29352D] flex relative">
+      {/* ML Forecasting Preloader */}
       {showPreloader && (
         <Preloader
           badgeText="FINORA ML NEURAL FORECASTER"
@@ -138,18 +138,18 @@ export default function PredictionsPage() {
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#DFE5DC] bg-[#F3F6F1] flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#FFFBEB] text-[#D97706] border border-[#FDE68A]">
+              <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#DCE5D9] text-[#788C72] border border-[#C7B99A]">
                 SCIKIT-LEARN ML
               </span>
-              <span className="text-xs text-[#4B5563]">• Time-Series Expense Forecasting</span>
+              <span className="text-xs text-[#5A655C]">• Time-Series Expense Forecasting</span>
             </div>
-            <h1 className="text-2xl font-black tracking-tight text-[#111827] mt-1">
+            <h1 className="text-2xl font-medium font-display tracking-[-0.02em] text-[#29352D] mt-1">
               Machine Learning Predictions
             </h1>
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs text-[#5A655C]">
               Multi-model regression benchmarking with MAE / RMSE loss metrics
             </p>
           </div>
@@ -157,19 +157,19 @@ export default function PredictionsPage() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setShowPreloader(true)}
-              className="px-3.5 py-2 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] hover:bg-[#DBEAFE] text-[#2563EB] text-xs font-semibold flex items-center gap-1.5 transition-all"
+              className="px-4 py-2 rounded-full bg-[#DCE5D9] border border-[#DFE5DC] hover:bg-[#A0B5A0]/40 text-[#385B46] text-xs font-semibold flex items-center gap-1.5 transition-colors"
               title="Replay ML Introduction Experience"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#385B46]" />
               <span>Replay ML Intro</span>
             </button>
 
             <button
               onClick={loadData}
               disabled={loading}
-              className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F9FAFB] text-[#111827] text-xs font-semibold flex items-center gap-1.5 transition-all"
+              className="px-4 py-2 rounded-full bg-[#FAFCF8] border border-[#DFE5DC] hover:bg-[#DCE5D9] text-[#29352D] text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-[#385B46] ${loading ? 'animate-spin' : ''}`} />
               <span>Re-train Models</span>
             </button>
           </div>
@@ -178,44 +178,44 @@ export default function PredictionsPage() {
         {/* Content */}
         <div className="p-6 lg:p-10 space-y-8">
           {/* Main Prediction Banner Card */}
-          <div className="p-6 lg:p-8 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#FFFBEB]/75 backdrop-blur-xl border border-[#FDE68A]/80 shadow-[0_8px_28px_rgba(217,119,6,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] relative overflow-hidden">
+          <div className="p-6 lg:p-8 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC] relative overflow-hidden">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#D97706] text-xs font-bold font-mono">
-                  <Brain className="w-3.5 h-3.5 text-[#D97706]" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DCE5D9] border border-[#DFE5DC] text-[#385B46] text-xs font-semibold font-mono">
+                  <Brain className="w-3.5 h-3.5 text-[#788C72]" />
                   <span>WINNING MODEL: {predictionData.best_model.toUpperCase()}</span>
                 </div>
-                <div className="text-xs text-[#4B5563]">Next Month Estimated Expenditure:</div>
-                <div className="text-4xl font-black text-[#D97706] font-mono tracking-tight">
+                <div className="text-xs text-[#5A655C]">Next Month Estimated Expenditure:</div>
+                <div className="text-4xl font-medium text-[#385B46] font-mono tabular-nums tracking-tight">
                   {formatINR(predictionData.predicted_next_month)}
                 </div>
-                <p className="text-xs text-[#4B5563] max-w-xl leading-relaxed">
+                <p className="text-xs text-[#5A655C] max-w-xl leading-relaxed">
                   Based on your historical spending velocity over the last 6 months. Model evaluated
                   with lowest Mean Absolute Error across testing folds.
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] space-y-2 text-xs">
+              <div className="p-4 rounded-xl bg-[#E5EDE3]/60 border border-[#DFE5DC] space-y-2 text-xs">
                 <div className="flex items-center justify-between gap-6">
-                  <span className="text-[#4B5563]">Target Month:</span>
-                  <span className="font-mono text-[#111827] font-bold">October 2026</span>
+                  <span className="text-[#5A655C]">Target Month:</span>
+                  <span className="font-mono text-[#29352D] font-semibold">Next Cycle</span>
                 </div>
                 <div className="flex items-center justify-between gap-6">
-                  <span className="text-[#4B5563]">Confidence Band:</span>
-                  <span className="font-mono text-[#059669] font-bold">
+                  <span className="text-[#5A655C]">Confidence Band:</span>
+                  <span className="font-mono text-[#668F70] font-semibold">
                     {predictionData.confidence_level}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-6">
-                  <span className="text-[#4B5563]">Evaluation Metric:</span>
-                  <span className="font-mono text-[#2563EB] font-bold">MAE / RMSE</span>
+                  <span className="text-[#5A655C]">Evaluation Metric:</span>
+                  <span className="font-mono text-[#385B46] font-semibold">MAE / RMSE</span>
                 </div>
               </div>
             </div>
 
             {/* Disclaimer Banner */}
-            <div className="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center gap-2 text-[11px] text-[#4B5563]">
-              <Info className="w-4 h-4 text-[#D97706] shrink-0" />
+            <div className="mt-6 pt-4 border-t border-[#DFE5DC] flex items-center gap-2 text-[11px] text-[#5A655C]">
+              <Info className="w-4 h-4 text-[#C7B99A] shrink-0" />
               <span>
                 <strong>Important:</strong> Predictions are statistical estimates generated by
                 machine learning algorithms and should not be treated as guaranteed future outcomes.
@@ -224,19 +224,19 @@ export default function PredictionsPage() {
           </div>
 
           {/* Forecast Trend Chart */}
-          <div className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
+          <div className="p-6 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC]">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="text-base font-bold text-[#111827]">Historical Velocity vs Forecast</h3>
-                <p className="text-xs text-[#4B5563]">6-Month historical series + ML predicted horizon</p>
+                <h3 className="text-base font-medium font-display text-[#29352D]">Historical Velocity vs Forecast</h3>
+                <p className="text-xs text-[#5A655C]">6-Month historical series + ML predicted horizon</p>
               </div>
               <div className="flex items-center gap-4 text-xs font-mono">
-                <span className="flex items-center gap-1.5 text-[#2563EB]">
-                  <span className="w-3 h-0.5 bg-[#2563EB]" />
+                <span className="flex items-center gap-1.5 text-[#385B46]">
+                  <span className="w-3 h-0.5 bg-[#385B46]" />
                   Historical (₹)
                 </span>
-                <span className="flex items-center gap-1.5 text-[#D97706]">
-                  <span className="w-3 h-0.5 bg-[#D97706] border-dashed" />
+                <span className="flex items-center gap-1.5 text-[#9B5642]">
+                  <span className="w-3 h-0.5 bg-[#C47D68] border-dashed" />
                   Predicted (₹)
                 </span>
               </div>
@@ -245,57 +245,56 @@ export default function PredictionsPage() {
             <div className="h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartPoints} margin={{ top: 10, right: 30, left: 10, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-                  <XAxis dataKey="name" stroke="#D1D5DB" tick={{ fill: '#6B7280', fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#DFE5DC" />
+                  <XAxis dataKey="name" stroke="#DFE5DC" tick={{ fill: '#5A655C', fontSize: 11 }} />
                   <YAxis
-                    stroke="#D1D5DB"
-                    tick={{ fill: '#6B7280', fontSize: 11 }}
+                    stroke="#DFE5DC"
+                    tick={{ fill: '#5A655C', fontSize: 11 }}
                     tickFormatter={(val) => `₹${(val / 1000).toFixed(0)}k`}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#E5E7EB',
-                      borderRadius: '12px',
-                      color: '#111827',
+                      backgroundColor: '#FAFCF8',
+                      borderColor: '#DFE5DC',
+                      borderRadius: '10px',
+                      color: '#29352D',
                       fontSize: '12px',
-                      boxShadow: '0 4px 16px rgba(17, 24, 39, 0.08)',
                     }}
                     formatter={(val: any) => [formatINR(Number(val)), '']}
                   />
                   <Line
                     type="monotone"
                     dataKey="Historical"
-                    stroke="#2563EB"
+                    stroke="#385B46"
                     strokeWidth={3}
-                    dot={{ fill: '#2563EB', r: 4 }}
+                    dot={{ fill: '#385B46', r: 4 }}
                     activeDot={{ r: 6 }}
                   />
                   <Line
                     type="monotone"
                     dataKey="Predicted"
-                    stroke="#D97706"
+                    stroke="#C47D68"
                     strokeWidth={3}
                     strokeDasharray="5 5"
-                    dot={{ fill: '#D97706', r: 6 }}
+                    dot={{ fill: '#C47D68', r: 6 }}
                   />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          {/* Model Comparison Table (Section 13) */}
-          <div className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
-            <h3 className="text-base font-bold text-[#111827] mb-1">
+          {/* Model Comparison Table */}
+          <div className="p-6 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC]">
+            <h3 className="text-base font-medium font-display text-[#29352D] mb-1">
               Machine Learning Model Evaluation Benchmarks
             </h3>
-            <p className="text-xs text-[#4B5563] mb-4">
+            <p className="text-xs text-[#5A655C] mb-4">
               Comparing Linear Regression, Random Forest, and Gradient Boosting on personal expense data
             </p>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F9FAFB] text-[#4B5563] uppercase font-mono border-b border-[#E5E7EB]">
+                <thead className="bg-[#E5EDE3] text-[#5A655C] uppercase font-mono border-b border-[#DFE5DC]">
                   <tr>
                     <th className="px-5 py-3">Algorithm</th>
                     <th className="px-5 py-3">Next Month Prediction</th>
@@ -304,66 +303,66 @@ export default function PredictionsPage() {
                     <th className="px-5 py-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E7EB]">
+                <tbody className="divide-y divide-[#DFE5DC]">
                   {/* Linear Regression */}
-                  <tr className="hover:bg-[#F5F6F8]">
-                    <td className="px-5 py-3.5 font-semibold text-[#111827]">
+                  <tr className="hover:bg-[#DCE5D9]/45">
+                    <td className="px-5 py-3.5 font-semibold text-[#29352D]">
                       Linear Regression
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-[#111827]">
+                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#29352D]">
                       {formatINR(predictionData.models.linear_regression.prediction)}
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-[#4B5563]">
+                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#5A655C]">
                       ₹{predictionData.models.linear_regression.mae.toLocaleString('en-IN')}
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-[#4B5563]">
+                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#5A655C]">
                       ₹{predictionData.models.linear_regression.rmse.toLocaleString('en-IN')}
                     </td>
                     <td className="px-5 py-3.5">
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#F3F4F6] text-[#4B5563] border border-[#E5E7EB]">
+                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#E5EDE3] text-[#5A655C] border border-[#DFE5DC]">
                         Baseline
                       </span>
                     </td>
                   </tr>
 
                   {/* Random Forest */}
-                  <tr className="hover:bg-[#F5F6F8]">
-                    <td className="px-5 py-3.5 font-semibold text-[#111827]">
+                  <tr className="hover:bg-[#DCE5D9]/45">
+                    <td className="px-5 py-3.5 font-semibold text-[#29352D]">
                       Random Forest Regressor
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-[#111827]">
+                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#29352D]">
                       {formatINR(predictionData.models.random_forest.prediction)}
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-[#4B5563]">
+                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#5A655C]">
                       ₹{predictionData.models.random_forest.mae.toLocaleString('en-IN')}
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-[#4B5563]">
+                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#5A655C]">
                       ₹{predictionData.models.random_forest.rmse.toLocaleString('en-IN')}
                     </td>
                     <td className="px-5 py-3.5">
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#F3F4F6] text-[#4B5563] border border-[#E5E7EB]">
+                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#E5EDE3] text-[#5A655C] border border-[#DFE5DC]">
                         Ensemble
                       </span>
                     </td>
                   </tr>
 
                   {/* Gradient Boosting (Winner) */}
-                  <tr className="bg-[#FFFBEB] hover:bg-[#FEF3C7]/60">
-                    <td className="px-5 py-3.5 font-semibold text-[#B45309] flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
+                  <tr className="bg-[#DCE5D9]/60 hover:bg-[#DCE5D9]">
+                    <td className="px-5 py-3.5 font-semibold text-[#385B46] flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-[#385B46]" />
                       Gradient Boosting Regressor
                     </td>
-                    <td className="px-5 py-3.5 font-mono font-bold text-[#B45309]">
+                    <td className="px-5 py-3.5 font-mono tabular-nums font-semibold text-[#385B46]">
                       {formatINR(predictionData.models.gradient_boosting.prediction)}
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-[#059669] font-bold">
+                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#668F70] font-semibold">
                       ₹{predictionData.models.gradient_boosting.mae.toLocaleString('en-IN')}
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-[#059669] font-bold">
+                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#668F70] font-semibold">
                       ₹{predictionData.models.gradient_boosting.rmse.toLocaleString('en-IN')}
                     </td>
                     <td className="px-5 py-3.5">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
+                      <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAFCF8] text-[#385B46] border border-[#668F70]">
                         Selected Best Model
                       </span>
                     </td>
@@ -374,23 +373,23 @@ export default function PredictionsPage() {
           </div>
 
           {/* Section 14: Unusual Transaction Detection (Isolation Forest) */}
-          <div className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#FEF2F2]/55 backdrop-blur-xl border border-[#DCE6F7] shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]">
+          <div className="p-6 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC]">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-[#FEF2F2] border border-[#FECACA] flex items-center justify-center text-[#DC2626]">
+              <div className="w-9 h-9 rounded-lg bg-[#E5EDE3] border border-[#C47D68] flex items-center justify-center text-[#9B5642]">
                 <ShieldAlert className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#111827]">
+                <h3 className="text-base font-medium font-display text-[#29352D]">
                   Unusual Spending Outlier Detection (Isolation Forest)
                 </h3>
-                <p className="text-xs text-[#4B5563]">
+                <p className="text-xs text-[#5A655C]">
                   Unsupervised anomaly detection flagging high-variance transactions
                 </p>
               </div>
             </div>
 
             {unusualTxs.length === 0 ? (
-              <div className="p-4 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-[#4B5563] text-xs">
+              <div className="p-4 rounded-xl bg-[#E5EDE3]/50 border border-[#DFE5DC] text-[#5A655C] text-xs">
                 No unusual transactions detected. All spending aligns with your historical clusters.
               </div>
             ) : (
@@ -398,24 +397,24 @@ export default function PredictionsPage() {
                 {unusualTxs.map((t) => (
                   <div
                     key={t.id}
-                    className="p-4 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="p-4 rounded-xl bg-[#E5EDE3]/60 border border-[#C7B99A] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-[#111827]">{t.description}</span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A]">
+                        <span className="text-sm font-semibold text-[#29352D]">{t.description}</span>
+                        <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#FAFCF8] text-[#9B5642] border border-[#C47D68]">
                           {t.category}
                         </span>
                       </div>
-                      <p className="text-xs text-[#92400E] mt-1">
+                      <p className="text-xs text-[#9B5642] mt-1">
                         &quot;{t.anomaly_reason || 'This transaction is unusual compared with your historical spending pattern.'}&quot;
                       </p>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="text-base font-black font-mono text-[#DC2626]">
+                      <div className="text-base font-semibold font-mono tabular-nums text-[#9B5642]">
                         {formatINR(t.amount)}
                       </div>
-                      <span className="text-[10px] text-[#6B7280]">Flagged as Outlier</span>
+                      <span className="text-[10px] text-[#5A655C]">Flagged as Outlier</span>
                     </div>
                   </div>
                 ))}

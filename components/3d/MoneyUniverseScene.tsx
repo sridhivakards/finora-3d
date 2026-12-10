@@ -40,19 +40,19 @@ export default function MoneyUniverseScene({
   const wealthData: ExpenseCategory[] = useMemo(() => {
     if (!summaryData) {
       return [
-        { id: 'balance', name: 'Liquid Savings', amount: 71600, color: '#2563EB', glowColor: '#1D4ED8', transactionsCount: 12 },
-        { id: 'investments', name: 'Investments', amount: 332300, color: '#4F46E5', glowColor: '#4338CA', transactionsCount: 8 },
-        { id: 'expenses', name: 'Monthly Spend', amount: 18400, color: '#DC2626', glowColor: '#B91C1C', transactionsCount: 42, anomalyNote: 'Zara spike ₹5,600 flagged' },
-        { id: 'goals', name: 'Target Goals', amount: 87000, color: '#0284C7', glowColor: '#0369A1', transactionsCount: 3 },
-        { id: 'bills', name: 'Fixed Bills', amount: 4849, color: '#D97706', glowColor: '#B45309', transactionsCount: 4 },
+        { id: 'balance', name: 'Liquid Savings', amount: 71600, color: '#385B46', glowColor: '#2C4938', transactionsCount: 12 },
+        { id: 'investments', name: 'Investments', amount: 332300, color: '#668F70', glowColor: '#385B46', transactionsCount: 8 },
+        { id: 'expenses', name: 'Monthly Spend', amount: 18400, color: '#C47D68', glowColor: '#9B5642', transactionsCount: 42, anomalyNote: 'Zara spike ₹5,600 flagged' },
+        { id: 'goals', name: 'Target Goals', amount: 87000, color: '#A0B5A0', glowColor: '#5A655C', transactionsCount: 3 },
+        { id: 'bills', name: 'Fixed Bills', amount: 4849, color: '#C7B99A', glowColor: '#788C72', transactionsCount: 4 },
       ];
     }
     return [
-      { id: 'balance', name: 'Liquid Savings', amount: summaryData.balance, color: '#2563EB', glowColor: '#1D4ED8', transactionsCount: 12 },
-      { id: 'investments', name: 'Investments', amount: summaryData.investments, color: '#4F46E5', glowColor: '#4338CA', transactionsCount: 8 },
-      { id: 'expenses', name: 'Monthly Spend', amount: summaryData.expenses, color: '#DC2626', glowColor: '#B91C1C', transactionsCount: 42, anomalyNote: 'Food ₹6,200 (highest spend)' },
-      { id: 'goals', name: 'Target Goals', amount: summaryData.goals, color: '#0284C7', glowColor: '#0369A1', transactionsCount: 3 },
-      { id: 'bills', name: 'Fixed Bills', amount: summaryData.bills, color: '#D97706', glowColor: '#B45309', transactionsCount: 4 },
+      { id: 'balance', name: 'Liquid Savings', amount: summaryData.balance, color: '#385B46', glowColor: '#2C4938', transactionsCount: 12 },
+      { id: 'investments', name: 'Investments', amount: summaryData.investments, color: '#668F70', glowColor: '#385B46', transactionsCount: 8 },
+      { id: 'expenses', name: 'Monthly Spend', amount: summaryData.expenses, color: '#C47D68', glowColor: '#9B5642', transactionsCount: 42, anomalyNote: 'Food ₹6,200 (highest spend)' },
+      { id: 'goals', name: 'Target Goals', amount: summaryData.goals, color: '#A0B5A0', glowColor: '#5A655C', transactionsCount: 3 },
+      { id: 'bills', name: 'Fixed Bills', amount: summaryData.bills, color: '#C7B99A', glowColor: '#788C72', transactionsCount: 4 },
     ];
   }, [summaryData]);
 
@@ -61,13 +61,13 @@ export default function MoneyUniverseScene({
   return (
     <div className="w-full h-full relative">
       {/* Mode Switcher Tabs */}
-      <div className="absolute top-16 right-4 sm:right-6 z-20 flex items-center gap-1.5 p-1 rounded-xl bg-[#FFFFFF]/95 border border-[#E5E7EB] shadow-sm backdrop-blur-md">
+      <div className="absolute top-16 right-4 sm:right-6 z-20 flex items-center gap-1.5 p-1 rounded-full bg-[#FAFCF8] border border-[#DFE5DC]">
         <button
           onClick={() => setViewMode('expenses')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 ${
+          className={`px-3 py-1.5 rounded-full text-xs font-mono font-medium transition-colors flex items-center gap-1.5 ${
             viewMode === 'expenses'
-              ? 'bg-[#2563EB] text-white shadow-sm'
-              : 'text-[#4B5563] hover:text-[#111827]'
+              ? 'bg-[#385B46] text-white'
+              : 'text-[#5A655C] hover:text-[#29352D]'
           }`}
         >
           <PieChart className="w-3.5 h-3.5" />
@@ -75,10 +75,10 @@ export default function MoneyUniverseScene({
         </button>
         <button
           onClick={() => setViewMode('wealth')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 ${
+          className={`px-3 py-1.5 rounded-full text-xs font-mono font-medium transition-colors flex items-center gap-1.5 ${
             viewMode === 'wealth'
-              ? 'bg-[#2563EB] text-white shadow-sm'
-              : 'text-[#4B5563] hover:text-[#111827]'
+              ? 'bg-[#385B46] text-white'
+              : 'text-[#5A655C] hover:text-[#29352D]'
           }`}
         >
           <Layers className="w-3.5 h-3.5" />

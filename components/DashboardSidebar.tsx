@@ -100,24 +100,24 @@ export default function DashboardSidebar() {
   return (
     <>
       {/* Mobile Top Header Bar */}
-      <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-white/80 backdrop-blur-xl border-b border-[#DCE6F7] text-[#111827] z-40 fixed top-0 left-0 right-0 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
+      <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-[#E5EDE3] border-b border-[#DFE5DC] text-[#29352D] z-40 fixed top-0 left-0 right-0">
         <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] flex items-center justify-center font-bold text-sm text-white">
+          <div className="w-8 h-8 rounded-lg bg-[#385B46] flex items-center justify-center font-bold text-sm text-white font-display">
             F
           </div>
-          <span className="font-extrabold tracking-tight text-[#111827]">FINORA</span>
+          <span className="font-semibold tracking-tight text-[#29352D] font-display">FINORA</span>
         </Link>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setModalOpen(true)}
-            className="px-2.5 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs flex items-center gap-1"
+            className="px-3 py-1.5 rounded-full bg-[#385B46] hover:bg-[#2C4938] text-white font-semibold text-xs flex items-center gap-1 transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add</span>
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-1.5 rounded-lg text-[#4B5563] hover:text-[#111827]"
+            className="p-1.5 rounded-lg text-[#5A655C] hover:text-[#29352D]"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -126,22 +126,22 @@ export default function DashboardSidebar() {
 
       {/* Main Sidebar Desktop + Mobile Drawer */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-40 w-64 bg-white/80 backdrop-blur-2xl border-r border-[#DCE6F7] shadow-[4px_0_24px_rgba(37,99,235,0.04)] flex flex-col transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-40 w-64 bg-[#E5EDE3] border-r border-[#DFE5DC] flex flex-col transition-transform duration-300 lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand */}
-        <div className="p-6 pb-4 border-b border-[#E5E7EB] flex items-center justify-between">
+        <div className="p-6 pb-4 border-b border-[#DFE5DC] flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] flex items-center justify-center shadow-lg shadow-[#2563EB]/20 group-hover:scale-105 transition-transform">
-              <span className="font-black text-lg text-white">F</span>
+            <div className="w-9 h-9 rounded-lg bg-[#385B46] group-hover:bg-[#2C4938] flex items-center justify-center transition-colors">
+              <span className="font-bold text-lg text-white font-display">F</span>
             </div>
             <div>
-              <span className="font-extrabold text-lg tracking-tight text-[#111827] flex items-center gap-1.5">
+              <span className="font-semibold text-lg tracking-tight text-[#29352D] font-display flex items-center gap-1.5">
                 FINORA
-                <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C7B99A]" />
               </span>
-              <p className="text-[10px] text-[#6B7280] font-mono tracking-wider uppercase -mt-0.5">
+              <p className="text-[10px] text-[#5A655C] font-mono tracking-wider uppercase -mt-0.5">
                 Financial OS
               </p>
             </div>
@@ -152,7 +152,7 @@ export default function DashboardSidebar() {
         <div className="p-4">
           <button
             onClick={() => setModalOpen(true)}
-            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs shadow-lg shadow-[#2563EB]/25 hover:shadow-[#2563EB]/35 hover:scale-[1.01] active:scale-[0.99] transition-all"
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#385B46] hover:bg-[#2C4938] text-white font-semibold text-xs transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>+ Add Transaction</span>
@@ -169,24 +169,22 @@ export default function DashboardSidebar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors ${
                   isActive
-                    ? 'bg-[#2563EB] text-white font-semibold shadow-[0_2px_8px_rgba(37,99,235,0.25)]'
-                    : 'text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6]'
+                    ? 'bg-[#385B46] text-white font-semibold'
+                    : 'text-[#5A655C] hover:text-[#29352D] hover:bg-[#DCE5D9]'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#4B5563]'}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#5A655C]'}`} />
                   <span>{item.label}</span>
                 </div>
                 {item.badge && (
                   <span
-                    className={`text-[9px] font-mono px-1.5 py-0.2 rounded-md ${
+                    className={`text-[9px] font-mono px-1.5 py-0.2 rounded-full ${
                       isActive
                         ? 'bg-white/20 text-white border border-white/30'
-                        : item.badge === '3D'
-                        ? 'bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]'
-                        : 'bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]'
+                        : 'bg-[#DCE5D9] text-[#385B46] border border-[#DFE5DC]'
                     }`}
                   >
                     {item.badge}
@@ -198,21 +196,21 @@ export default function DashboardSidebar() {
         </nav>
 
         {/* Bottom User Profile & Logout */}
-        <div className="p-4 border-t border-[#DCE6F7] bg-[#F8FAFF]/70">
+        <div className="p-4 border-t border-[#DFE5DC] bg-[#DCE5D9]/60">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center font-bold text-xs text-[#2563EB] uppercase">
+              <div className="w-8 h-8 rounded-full bg-[#FAFCF8] border border-[#DFE5DC] flex items-center justify-center font-bold text-xs text-[#385B46] uppercase">
                 {displayName.charAt(0)}
               </div>
               <div className="overflow-hidden">
-                <p className="text-xs font-semibold text-[#111827] truncate">{displayName}</p>
-                <p className="text-[10px] text-[#4B5563] truncate font-mono">₹ Indian Mode</p>
+                <p className="text-xs font-semibold text-[#29352D] truncate">{displayName}</p>
+                <p className="text-[10px] text-[#5A655C] truncate font-mono">₹ Indian Mode</p>
               </div>
             </div>
             <button
               onClick={handleSignOut}
               title="Sign Out"
-              className="p-1.5 rounded-lg text-[#6B7280] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition-colors"
+              className="p-1.5 rounded-lg text-[#5A655C] hover:text-[#9B5642] hover:bg-[#C47D68]/15 transition-colors"
             >
               <LogOut className="w-4 h-4" />
             </button>

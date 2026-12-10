@@ -22,16 +22,16 @@ export const DEFAULT_EXPENSE_DATA: ExpenseCategory[] = [
     id: 'food',
     name: 'Food & Dining',
     amount: 6200,
-    color: '#2563EB', // Primary Brand Blue
-    glowColor: '#1D4ED8',
+    color: '#385B46', // Primary Forest Green
+    glowColor: '#2C4938',
     transactionsCount: 14,
   },
   {
     id: 'shopping',
     name: 'Shopping & Zara',
     amount: 5600,
-    color: '#4F46E5', // Deep Indigo
-    glowColor: '#4338CA',
+    color: '#C47D68', // Expense Terracotta
+    glowColor: '#9B5642',
     transactionsCount: 5,
     anomalyNote: 'Zara spike ₹5,600 flagged by ML',
   },
@@ -39,24 +39,24 @@ export const DEFAULT_EXPENSE_DATA: ExpenseCategory[] = [
     id: 'transport',
     name: 'Commute & Fuel',
     amount: 3100,
-    color: '#0284C7', // Secondary Sky Blue
-    glowColor: '#0369A1',
+    color: '#788C72', // Muted Olive
+    glowColor: '#5A655C',
     transactionsCount: 18,
   },
   {
     id: 'bills',
     name: 'Bills & Utilities',
     amount: 2000,
-    color: '#D97706', // Warm Amber
-    glowColor: '#B45309',
+    color: '#C7B99A', // Warm Beige
+    glowColor: '#788C72',
     transactionsCount: 3,
   },
   {
     id: 'health',
     name: 'Health & Gym',
     amount: 1500,
-    color: '#059669', // Emerald Green
-    glowColor: '#047857',
+    color: '#668F70', // Positive Sage Green
+    glowColor: '#385B46',
     transactionsCount: 2,
   },
 ];
@@ -187,12 +187,12 @@ function DonutSegmentMesh({
         <meshPhysicalMaterial
           color={category.color}
           emissive={category.color}
-          emissiveIntensity={active ? 0.55 : 0.15}
-          roughness={0.22}
-          metalness={0.35}
-          clearcoat={0.85}
-          clearcoatRoughness={0.15}
-          reflectivity={0.85}
+          emissiveIntensity={active ? 0.35 : 0.08}
+          roughness={0.32}
+          metalness={0.18}
+          clearcoat={0.45}
+          clearcoatRoughness={0.25}
+          reflectivity={0.6}
         />
       </mesh>
 
@@ -215,7 +215,7 @@ function DonutSegmentMesh({
           <Text
             position={[0, 0.08, 0]}
             fontSize={0.13}
-            color="#111827"
+            color="#29352D"
             anchorX="center"
             anchorY="middle"
             font="https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff"
@@ -268,19 +268,19 @@ function DonutCenterCore({
       {/* Outer ring border */}
       <mesh ref={ringRef1}>
         <ringGeometry args={[innerRadius - 0.1, innerRadius - 0.07, 64]} />
-        <meshBasicMaterial color="#2563EB" transparent opacity={0.35} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#385B46" transparent opacity={0.35} side={THREE.DoubleSide} />
       </mesh>
 
       {/* Inner counter-rotating ring border */}
       <mesh ref={ringRef2}>
         <ringGeometry args={[innerRadius - 0.22, innerRadius - 0.19, 48]} />
-        <meshBasicMaterial color="#93C5FD" transparent opacity={0.5} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#A0B5A0" transparent opacity={0.55} side={THREE.DoubleSide} />
       </mesh>
 
-      {/* Crisp light circular frosted backing plate */}
+      {/* Crisp off-white circular backing plate */}
       <mesh position={[0, 0, -0.05]}>
         <circleGeometry args={[innerRadius - 0.24, 48]} />
-        <meshBasicMaterial color="#F8FAFF" transparent opacity={0.86} />
+        <meshBasicMaterial color="#FAFCF8" transparent opacity={0.95} />
       </mesh>
 
       {/* Center 3D HUD Billboard - Positioned at z=0.4 to float cleanly in front of tilted 3D ring */}
@@ -289,7 +289,7 @@ function DonutCenterCore({
           <Text
             position={[0, 0.30, 0]}
             fontSize={0.12}
-            color="#4B5563"
+            color="#5A655C"
             anchorX="center"
             anchorY="middle"
             font="https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff"
@@ -300,7 +300,7 @@ function DonutCenterCore({
           <Text
             position={[0, 0.02, 0]}
             fontSize={totalAmount >= 100000 ? 0.28 : 0.32}
-            color="#111827"
+            color="#29352D"
             anchorX="center"
             anchorY="middle"
             font="https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff"
@@ -312,7 +312,7 @@ function DonutCenterCore({
             <Text
               position={[0, -0.24, 0]}
               fontSize={0.11}
-              color="#2563EB"
+              color="#385B46"
               anchorX="center"
               anchorY="middle"
               font="https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff"
@@ -586,12 +586,12 @@ export default function DonutChart3D({
           camera={{ position: [0, 0, cameraDistance], fov: 42 }}
           gl={{ antialias: true, alpha: true }}
         >
-          {/* Studio Lighting for clean specular shine */}
-          <ambientLight intensity={1.3} />
-          <directionalLight position={[6, 8, 8]} intensity={2.0} color="#ffffff" />
-          <directionalLight position={[-6, -4, 4]} intensity={0.9} color="#93C5FD" />
-          <pointLight position={[0, 4, 3]} intensity={1.0} color="#2563EB" />
-          <pointLight position={[0, -5, 3]} intensity={0.6} color="#F59E0B" />
+          {/* Studio Lighting for clean matte-satin surface */}
+          <ambientLight intensity={1.35} />
+          <directionalLight position={[6, 8, 8]} intensity={1.9} color="#FAFCF8" />
+          <directionalLight position={[-6, -4, 4]} intensity={0.85} color="#A0B5A0" />
+          <pointLight position={[0, 4, 3]} intensity={0.9} color="#668F70" />
+          <pointLight position={[0, -5, 3]} intensity={0.5} color="#C7B99A" />
 
           {/* 3D Donut Chart in Perfect Ring Formation */}
           <DonutChartRig
@@ -627,10 +627,10 @@ export default function DonutChart3D({
                   }}
                   onMouseEnter={() => setHoveredId(cat.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium transition-all flex items-center gap-1.5 backdrop-blur-md border ${
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-mono tabular-nums font-medium transition-colors flex items-center gap-1.5 border ${
                     isSelected || isHovered
-                      ? 'bg-[#EFF6FF]/95 text-[#111827] border-[#2563EB] shadow-md scale-105'
-                      : 'bg-white/80 text-[#4B5563] border-[#DCE6F7] hover:border-[#BFDBFE]'
+                      ? 'bg-[#DCE5D9] text-[#29352D] border-[#385B46]'
+                      : 'bg-[#FAFCF8] text-[#5A655C] border-[#DFE5DC] hover:border-[#A0B5A0]'
                   }`}
                 >
                   <span
@@ -638,7 +638,7 @@ export default function DonutChart3D({
                     style={{ backgroundColor: cat.color }}
                   />
                   <span>{cat.name}</span>
-                  <span className="text-[#111827] font-semibold">
+                  <span className="text-[#29352D] font-semibold">
                     {formatINR(cat.amount)}
                   </span>
                 </button>
@@ -653,7 +653,7 @@ export default function DonutChart3D({
                 e.stopPropagation();
                 resetView();
               }}
-              className="p-2 rounded-xl bg-[#FFFFFF]/95 border border-[#E5E7EB] hover:border-[#D1D5DB] text-[#4B5563] hover:text-[#111827] transition-all text-xs font-mono flex items-center gap-1.5 backdrop-blur-md shadow-sm"
+              className="px-2.5 py-1.5 rounded-full bg-[#FAFCF8] border border-[#DFE5DC] hover:border-[#A0B5A0] hover:bg-[#DCE5D9] text-[#5A655C] hover:text-[#29352D] transition-colors text-xs font-mono flex items-center gap-1.5"
               title="Reset 3D View"
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -671,10 +671,9 @@ export default function DonutChart3D({
           } z-30 pointer-events-auto max-w-[210px] sm:max-w-xs animate-in fade-in duration-300`}
         >
           <div
-            className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-white/95 via-[#F8FAFF]/90 to-[#EFF6FF]/85 border shadow-[0_8px_28px_rgba(37,99,235,0.12)] backdrop-blur-xl space-y-2.5 relative overflow-hidden"
+            className="p-3.5 sm:p-4 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC] space-y-2.5 relative overflow-hidden"
             style={{
-              borderColor: `${activeCategory.color}60`,
-              boxShadow: `0 8px 24px -4px rgba(17, 24, 39, 0.12), 0 0 12px ${activeCategory.color}18`,
+              borderColor: `${activeCategory.color}70`,
             }}
           >
             {/* Top accent line */}
@@ -690,7 +689,7 @@ export default function DonutChart3D({
                   className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: activeCategory.color, color: activeCategory.color }}
                 />
-                <h4 className="text-xs sm:text-sm font-bold text-[#111827] tracking-wide truncate">
+                <h4 className="text-xs sm:text-sm font-medium font-display text-[#29352D] tracking-wide truncate">
                   {activeCategory.name}
                 </h4>
               </div>
@@ -701,7 +700,7 @@ export default function DonutChart3D({
                   setSelectedId(null);
                   setHoveredId(null);
                 }}
-                className="w-5 h-5 rounded-full bg-[#F3F4F6] hover:bg-[#E5E7EB] text-[#6B7280] hover:text-[#111827] flex items-center justify-center text-xs transition-colors shrink-0"
+                className="w-5 h-5 rounded-full bg-[#E5EDE3] hover:bg-[#DCE5D9] text-[#5A655C] hover:text-[#29352D] flex items-center justify-center text-xs transition-colors shrink-0"
                 title="Dismiss Pop-up"
               >
                 ✕
@@ -711,20 +710,20 @@ export default function DonutChart3D({
             {/* Financial Metric */}
             <div>
               <div
-                className="text-xl sm:text-2xl font-black font-mono tracking-tight"
+                className="text-xl sm:text-2xl font-semibold font-mono tabular-nums tracking-tight"
                 style={{ color: activeCategory.color }}
               >
                 {formatINR(activeCategory.amount)}
               </div>
-              <div className="text-[10px] sm:text-[11px] text-[#4B5563] font-mono mt-0.5 flex items-center gap-1.5">
-                <span className="text-[#2563EB] font-bold">
+              <div className="text-[10px] sm:text-[11px] text-[#5A655C] font-mono tabular-nums mt-0.5 flex items-center gap-1.5">
+                <span className="text-[#385B46] font-semibold">
                   {totalAmount > 0
                     ? ((activeCategory.amount / totalAmount) * 100).toFixed(1)
                     : '0'}% of total
                 </span>
                 {activeCategory.transactionsCount !== undefined && (
                   <>
-                    <span className="text-[#9CA3AF]">•</span>
+                    <span className="text-[#A0B5A0]">•</span>
                     <span>{activeCategory.transactionsCount} {countUnit}</span>
                   </>
                 )}
@@ -733,8 +732,8 @@ export default function DonutChart3D({
 
             {/* Anomaly Note if present */}
             {activeCategory.anomalyNote && (
-              <div className="p-2 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[10px] text-[#92400E] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+              <div className="p-2 rounded-lg bg-[#E5EDE3] border border-[#DFE5DC] text-[10px] text-[#9B5642] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#C47D68] shrink-0" />
                 <span>{activeCategory.anomalyNote}</span>
               </div>
             )}
@@ -745,8 +744,8 @@ export default function DonutChart3D({
       {/* Bottom Telemetry HUD */}
       {bottomTag && (
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 pointer-events-none text-center z-10 w-full px-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-[#DCE6F7] backdrop-blur-md text-[10px] sm:text-[11px] font-mono text-[#2563EB] shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-ping" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAFCF8] border border-[#DFE5DC] text-[10px] sm:text-[11px] font-mono text-[#385B46]">
+            <span className="w-2 h-2 rounded-full bg-[#C7B99A]" />
             <span>{bottomTag}</span>
           </div>
         </div>

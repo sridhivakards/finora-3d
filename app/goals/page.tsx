@@ -59,40 +59,40 @@ function getGoalTier(pct: number) {
   if (pct >= 100) {
     return {
       title: 'Conquered 🏆',
-      color: '#059669',
-      badgeBg: 'bg-[#ECFDF5] text-[#059669] border-[#A7F3D0]',
-      gradient: 'from-[#059669] to-[#10B981]',
+      color: '#668F70',
+      badgeBg: 'bg-[#DCE5D9] text-[#385B46] border-[#668F70]',
+      gradient: 'from-[#668F70] to-[#385B46]',
     };
   }
   if (pct >= 75) {
     return {
       title: 'Diamond Ascendant',
-      color: '#2563EB',
-      badgeBg: 'bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]',
-      gradient: 'from-[#2563EB] to-[#0284C7]',
+      color: '#385B46',
+      badgeBg: 'bg-[#DCE5D9] text-[#385B46] border-[#DFE5DC]',
+      gradient: 'from-[#385B46] to-[#668F70]',
     };
   }
   if (pct >= 50) {
     return {
       title: 'Gold Strategist',
-      color: '#D97706',
-      badgeBg: 'bg-[#FFFBEB] text-[#D97706] border-[#FDE68A]',
-      gradient: 'from-[#D97706] to-[#F59E0B]',
+      color: '#C7B99A',
+      badgeBg: 'bg-[#E5EDE3] text-[#5A655C] border-[#C7B99A]',
+      gradient: 'from-[#C7B99A] to-[#788C72]',
     };
   }
   if (pct >= 25) {
     return {
       title: 'Silver Vanguard',
-      color: '#4F46E5',
-      badgeBg: 'bg-[#EEF2FF] text-[#4F46E5] border-[#C7D2FE]',
-      gradient: 'from-[#4F46E5] to-[#2563EB]',
+      color: '#788C72',
+      badgeBg: 'bg-[#E5EDE3] text-[#5A655C] border-[#DFE5DC]',
+      gradient: 'from-[#788C72] to-[#A0B5A0]',
     };
   }
   return {
     title: 'Bronze Initiate',
-    color: '#4B5563',
-    badgeBg: 'bg-[#F3F4F6] text-[#4B5563] border-[#E5E7EB]',
-    gradient: 'from-[#6B7280] to-[#4B5563]',
+    color: '#5A655C',
+    badgeBg: 'bg-[#E5EDE3] text-[#5A655C] border-[#DFE5DC]',
+    gradient: 'from-[#A0B5A0] to-[#788C72]',
   };
 }
 
@@ -101,7 +101,7 @@ function RadialGoalRing({
   percentage,
   size = 110,
   strokeWidth = 9,
-  color = '#2563EB',
+  color = '#385B46',
 }: {
   percentage: number;
   size?: number;
@@ -120,7 +120,7 @@ function RadialGoalRing({
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          stroke="#E5E7EB"
+          stroke="#DFE5DC"
           strokeWidth={strokeWidth}
           fill="none"
         />
@@ -139,10 +139,10 @@ function RadialGoalRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-        <span className="text-xl font-black font-mono tracking-tight text-[#111827]">
+        <span className="text-xl font-medium font-mono tabular-nums tracking-tight text-[#29352D]">
           {percentage}%
         </span>
-        <span className="text-[9px] uppercase tracking-wider font-semibold text-[#6B7280]">
+        <span className="text-[9px] uppercase tracking-wider font-semibold text-[#5A655C]">
           Funded
         </span>
       </div>
@@ -196,7 +196,7 @@ export default function GoalsPage() {
         target_date: targetDate,
         category,
       });
-      confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 }, colors: ['#06b6d4', '#8b5cf6', '#10b981'] });
+      confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 }, colors: ['#385B46', '#668F70', '#A0B5A0', '#C7B99A'] });
       setName('');
       setTargetAmount('');
       setCurrentAmount('');
@@ -215,7 +215,7 @@ export default function GoalsPage() {
 
     try {
       await db.goals.contribute(contribGoal.id, amt);
-      confetti({ particleCount: 80, spread: 80, origin: { y: 0.6 }, colors: ['#06b6d4', '#6366f1', '#10b981', '#fbbf24'] });
+      confetti({ particleCount: 80, spread: 80, origin: { y: 0.6 }, colors: ['#385B46', '#668F70', '#A0B5A0', '#C7B99A'] });
       setContribAmount('');
       setContribGoal(null);
       await loadData();
@@ -245,31 +245,31 @@ export default function GoalsPage() {
   const monthlySavingsPaceNeeded = Math.round(remainingTotal / avgMonthsRemaining);
 
   return (
-    <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex">
+    <div className="min-h-screen bg-[#F3F6F1] text-[#29352D] flex">
       <DashboardSidebar />
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="px-6 lg:px-10 py-6 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
+        <header className="px-6 lg:px-10 py-6 border-b border-[#DFE5DC] bg-[#F3F6F1] flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-20">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
-                TRENDING FINTECH VAULTS
+              <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#DCE5D9] text-[#385B46] border border-[#DFE5DC]">
+                MILESTONE VAULTS
               </span>
-              <span className="text-xs text-[#4B5563]">• Capital Milestones & Wealth Pots</span>
+              <span className="text-xs text-[#5A655C]">• Capital Milestones & Wealth Pots</span>
             </div>
-            <h1 className="text-2xl font-black tracking-tight text-[#111827] mt-1 flex items-center gap-2">
+            <h1 className="text-2xl font-medium font-display tracking-[-0.02em] text-[#29352D] mt-1 flex items-center gap-2">
               <span>Financial Goals</span>
-              <Sparkles className="w-5 h-5 text-[#2563EB]" />
+              <Sparkles className="w-5 h-5 text-[#385B46]" />
             </h1>
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs text-[#5A655C]">
               Track progress toward wealth accumulation, tech milestones, and lifestyle goals.
             </p>
           </div>
 
           <button
             onClick={() => setModalOpen(true)}
-            className="px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-[#2563EB]/25 hover:shadow-[#2563EB]/35 hover:scale-[1.02] transition-all"
+            className="px-5 py-2.5 rounded-full bg-[#385B46] hover:bg-[#2C4938] text-white font-semibold text-xs flex items-center gap-2 transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Create New Milestone</span>
@@ -278,59 +278,55 @@ export default function GoalsPage() {
 
         {/* Content */}
         <div className="p-6 lg:p-10 space-y-8 flex-1">
-          {/* Trending Luxury Fintech Master Vault Banner */}
-          <div className="relative rounded-3xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/70 backdrop-blur-xl border border-[#BFDBFE]/80 p-6 lg:p-8 shadow-[0_8px_30px_rgba(37,99,235,0.07),inset_0_1px_0_rgba(255,255,255,0.9)] overflow-hidden">
-            {/* Ambient Backlight */}
-            <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#2563EB]/5 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#0284C7]/5 rounded-full blur-3xl pointer-events-none" />
-
+          {/* Master Vault Banner */}
+          <div className="relative rounded-xl bg-[#FAFCF8] border border-[#DFE5DC] p-6 lg:p-8 overflow-hidden">
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="space-y-4 max-w-xl">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] flex items-center gap-1.5">
-                    <Award className="w-3.5 h-3.5 text-[#D97706]" />
+                  <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-[#DCE5D9] text-[#385B46] border border-[#DFE5DC] flex items-center gap-1.5">
+                    <Award className="w-3.5 h-3.5 text-[#C7B99A]" />
                     PORTFOLIO WEALTH ENGINE
                   </span>
-                  <span className="text-xs text-[#4B5563]">• {goals.length} Active Targets</span>
+                  <span className="text-xs text-[#5A655C]">• {goals.length} Active Targets</span>
                 </div>
 
                 <div>
-                  <h2 className="text-3xl lg:text-4xl font-black text-[#111827] tracking-tight">
+                  <h2 className="text-3xl lg:text-4xl font-medium font-mono tabular-nums text-[#29352D] tracking-tight">
                     {formatINR(totalSaved)}{' '}
-                    <span className="text-base lg:text-lg font-normal text-[#6B7280]">
+                    <span className="text-base lg:text-lg font-normal text-[#5A655C]">
                       / {formatINR(totalTarget)} Target
                     </span>
                   </h2>
-                  <p className="text-xs text-[#4B5563] mt-1">
+                  <p className="text-xs text-[#5A655C] mt-1">
                     You have achieved <strong>{overallPct}%</strong> of your active financial targets.
-                    Remaining capital to deposit: <strong className="text-[#2563EB] font-mono">{formatINR(remainingTotal)}</strong>.
+                    Remaining capital to deposit: <strong className="text-[#385B46] font-mono tabular-nums">{formatINR(remainingTotal)}</strong>.
                   </p>
                 </div>
 
                 {/* Micro Metrics Pill Bar */}
                 <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <div className="px-3 py-1.5 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-xs flex items-center gap-2 text-[#4B5563]">
-                    <Flame className="w-3.5 h-3.5 text-[#D97706]" />
-                    <span>Runway Pace: <strong className="text-[#111827] font-mono">{formatINR(monthlySavingsPaceNeeded)}/mo</strong></span>
+                  <div className="px-3 py-1.5 rounded-full bg-[#E5EDE3] border border-[#DFE5DC] text-xs flex items-center gap-2 text-[#5A655C]">
+                    <Flame className="w-3.5 h-3.5 text-[#C47D68]" />
+                    <span>Runway Pace: <strong className="text-[#29352D] font-mono tabular-nums">{formatINR(monthlySavingsPaceNeeded)}/mo</strong></span>
                   </div>
-                  <div className="px-3 py-1.5 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-xs flex items-center gap-2 text-[#4B5563]">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#059669]" />
-                    <span>Disciplined Reserve: <strong className="text-[#059669]">Healthy</strong></span>
+                  <div className="px-3 py-1.5 rounded-full bg-[#E5EDE3] border border-[#DFE5DC] text-xs flex items-center gap-2 text-[#5A655C]">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#668F70]" />
+                    <span>Disciplined Reserve: <strong className="text-[#668F70]">Healthy</strong></span>
                   </div>
                 </div>
               </div>
 
               {/* Master Circular Progress Visual */}
-              <div className="flex items-center gap-6 p-4 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB] shadow-sm shrink-0">
-                <RadialGoalRing percentage={overallPct} size={110} strokeWidth={9} color="#2563EB" />
+              <div className="flex items-center gap-6 p-4 rounded-xl bg-[#E5EDE3]/60 border border-[#DFE5DC] shrink-0">
+                <RadialGoalRing percentage={overallPct} size={110} strokeWidth={9} color="#385B46" />
                 <div className="space-y-1">
-                  <div className="text-xs font-semibold text-[#2563EB] uppercase tracking-wider">
+                  <div className="text-xs font-semibold text-[#385B46] uppercase tracking-wider">
                     Total Milestones
                   </div>
-                  <div className="text-2xl font-black font-mono text-[#111827]">
+                  <div className="text-2xl font-medium font-mono tabular-nums text-[#29352D]">
                     {overallPct}%
                   </div>
-                  <div className="text-[11px] text-[#4B5563]">
+                  <div className="text-[11px] text-[#5A655C]">
                     {remainingTotal === 0 ? 'All Goals Conquered!' : `${formatINR(remainingTotal)} to go`}
                   </div>
                 </div>
@@ -338,16 +334,16 @@ export default function GoalsPage() {
             </div>
 
             {/* Stepped Progress Segment Bar */}
-            <div className="mt-6 pt-4 border-t border-[#E5E7EB]">
-              <div className="w-full h-3 rounded-full bg-[#F3F4F6] overflow-hidden p-0.5 border border-[#E5E7EB]">
+            <div className="mt-6 pt-4 border-t border-[#DFE5DC]">
+              <div className="w-full h-3 rounded-full bg-[#E5EDE3] overflow-hidden p-0.5 border border-[#DFE5DC]">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${overallPct}%` }}
                   transition={{ duration: 1.2, ease: 'easeOut' }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#2563EB] via-[#0284C7] to-[#4F46E5]"
+                  className="h-full rounded-full bg-[#385B46]"
                 />
               </div>
-              <div className="flex items-center justify-between text-[10px] text-[#6B7280] mt-2 font-mono">
+              <div className="flex items-center justify-between text-[10px] text-[#5A655C] mt-2 font-mono">
                 <span>0% START</span>
                 <span>25% VANGUARD</span>
                 <span>50% STRATEGIST</span>
@@ -360,10 +356,10 @@ export default function GoalsPage() {
           {/* Goals Grid */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-[#4B5563]">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-[#5A655C]">
                 Active Vault Milestones ({goals.length})
               </h2>
-              <span className="text-[11px] text-[#6B7280]">
+              <span className="text-[11px] text-[#5A655C]">
                 Click &quot;Boost Deposit&quot; to inject capital
               </span>
             </div>
@@ -385,14 +381,14 @@ export default function GoalsPage() {
                 return (
                   <motion.div
                     key={g.id}
-                    whileHover={{ scale: 1.02, translateY: -4 }}
-                    className="p-6 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/60 backdrop-blur-xl border border-[#DCE6F7] hover:border-[#BFDBFE] transition-all shadow-[0_8px_24px_rgba(37,99,235,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_12px_32px_rgba(37,99,235,0.1)] flex flex-col justify-between relative overflow-hidden group"
+                    whileHover={{ translateY: -2 }}
+                    className="p-6 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC] hover:border-[#A0B5A0] transition-colors flex flex-col justify-between relative overflow-hidden group"
                   >
                     {/* Top colored accent line */}
                     <div
-                      className="absolute top-0 left-0 right-0 h-1 transition-opacity opacity-70 group-hover:opacity-100"
+                      className="absolute top-0 left-0 right-0 h-1"
                       style={{
-                        background: `linear-gradient(90deg, ${tier.color}, transparent)`,
+                        backgroundColor: tier.color,
                       }}
                     />
 
@@ -400,17 +396,17 @@ export default function GoalsPage() {
                       {/* Top Bar: Category, Tier & Delete */}
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-2">
-                          <span className="w-8 h-8 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#2563EB]">
-                            <CategoryIcon className="w-4 h-4 text-[#2563EB]" />
+                          <span className="w-8 h-8 rounded-lg bg-[#E5EDE3] border border-[#DFE5DC] flex items-center justify-center text-[#385B46]">
+                            <CategoryIcon className="w-4 h-4 text-[#385B46]" />
                           </span>
-                          <span className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border ${tier.badgeBg}`}>
+                          <span className={`text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full border ${tier.badgeBg}`}>
                             {tier.title}
                           </span>
                         </div>
 
                         <button
                           onClick={(e) => handleDeleteGoal(g.id, e)}
-                          className="p-1 rounded text-[#9CA3AF] hover:text-[#DC2626] transition-colors"
+                          className="p-1 rounded text-[#68736A] hover:text-[#9B5642] transition-colors"
                           title="Delete Milestone"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -418,31 +414,31 @@ export default function GoalsPage() {
                       </div>
 
                       {/* Goal Title */}
-                      <h3 className="text-lg font-bold text-[#111827] mb-1 group-hover:text-[#2563EB] transition-colors">
+                      <h3 className="text-lg font-medium font-display text-[#29352D] mb-1 group-hover:text-[#385B46] transition-colors">
                         {g.name}
                       </h3>
 
                       {/* Date & Countdown */}
-                      <div className="flex items-center gap-2 text-xs text-[#4B5563] mb-4">
-                        <Calendar className="w-3.5 h-3.5 text-[#6B7280]" />
+                      <div className="flex items-center gap-2 text-xs text-[#5A655C] mb-4">
+                        <Calendar className="w-3.5 h-3.5 text-[#68736A]" />
                         <span>Due {formatDate(g.target_date)}</span>
-                        <span className="text-[#D1D5DB]">•</span>
-                        <span className="text-[#2563EB] font-medium">{diffDays} days left</span>
+                        <span className="text-[#A0B5A0]">•</span>
+                        <span className="text-[#385B46] font-medium font-mono tabular-nums">{diffDays} days left</span>
                       </div>
 
                       {/* Circular Gauge + Financial Metrics */}
-                      <div className="flex items-center justify-between gap-4 py-3 border-y border-[#E5E7EB] my-2">
+                      <div className="flex items-center justify-between gap-4 py-3 border-y border-[#DFE5DC] my-2">
                         <div className="space-y-1">
-                          <div className="text-[11px] text-[#4B5563]">Current Capital:</div>
-                          <div className="text-xl font-bold font-mono text-[#059669]">
+                          <div className="text-[11px] text-[#5A655C]">Current Capital:</div>
+                          <div className="text-xl font-medium font-mono tabular-nums text-[#668F70]">
                             {formatINR(g.current_amount)}
                           </div>
-                          <div className="text-xs text-[#4B5563]">
-                            Target: <span className="font-semibold text-[#111827] font-mono">{formatINR(g.target_amount)}</span>
+                          <div className="text-xs text-[#5A655C]">
+                            Target: <span className="font-semibold text-[#29352D] font-mono tabular-nums">{formatINR(g.target_amount)}</span>
                           </div>
-                          <div className="text-[11px] text-[#2563EB] font-medium pt-1">
+                          <div className="text-[11px] text-[#385B46] font-medium pt-1 font-mono tabular-nums">
                             {remaining === 0 ? (
-                              <span className="text-[#059669] font-bold">Completed 🎉</span>
+                              <span className="text-[#668F70] font-semibold">Completed 🎉</span>
                             ) : (
                               <span>{formatINR(remaining)} remaining</span>
                             )}
@@ -459,9 +455,9 @@ export default function GoalsPage() {
 
                       {/* Required Velocity Metric */}
                       {remaining > 0 && (
-                        <div className="mt-3 p-2.5 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] flex items-center justify-between text-[11px]">
-                          <span className="text-[#4B5563]">Savings Pace Needed:</span>
-                          <span className="font-mono font-bold text-[#2563EB]">
+                        <div className="mt-3 p-2.5 rounded-xl bg-[#E5EDE3]/60 border border-[#DFE5DC] flex items-center justify-between text-[11px]">
+                          <span className="text-[#5A655C]">Savings Pace Needed:</span>
+                          <span className="font-mono tabular-nums font-semibold text-[#385B46]">
                             {formatINR(neededPerMonth)} / month
                           </span>
                         </div>
@@ -475,7 +471,7 @@ export default function GoalsPage() {
                           setContribGoal(g);
                           setContribAmount('');
                         }}
-                        className="w-full py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#2563EB] border border-[#BFDBFE] hover:border-[#2563EB] text-xs font-semibold text-[#2563EB] hover:text-white flex items-center justify-center gap-2 shadow-sm transition-all"
+                        className="w-full py-2.5 rounded-full bg-[#DCE5D9] hover:bg-[#385B46] border border-[#DFE5DC] hover:border-[#385B46] text-xs font-semibold text-[#385B46] hover:text-white flex items-center justify-center gap-2 transition-colors"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Boost Deposit to Vault</span>
@@ -489,42 +485,40 @@ export default function GoalsPage() {
         </div>
       </main>
 
-      {/* ========================================================================= */}
-      {/* QUICK BOOST DEPOSIT MODAL                                                 */}
-      {/* ========================================================================= */}
+      {/* QUICK BOOST DEPOSIT MODAL */}
       <AnimatePresence>
         {contribGoal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/40 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#29352D]/40 backdrop-blur-sm">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-sm bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-6 shadow-[0_8px_28px_rgba(17,24,39,0.14)] relative"
+              className="w-full max-w-sm bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl p-6 relative"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#DFE5DC]">
                 <div className="flex items-center gap-2">
-                  <Coins className="w-4 h-4 text-[#2563EB]" />
-                  <h3 className="font-bold text-[#111827] text-base">Boost Goal Capital</h3>
+                  <Coins className="w-4 h-4 text-[#385B46]" />
+                  <h3 className="font-medium font-display text-[#29352D] text-base">Boost Goal Capital</h3>
                 </div>
                 <button
                   onClick={() => setContribGoal(null)}
-                  className="text-[#6B7280] hover:text-[#111827]"
+                  className="text-[#5A655C] hover:text-[#29352D]"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               <div className="mt-4 space-y-1">
-                <div className="text-xs text-[#4B5563]">Contributing to:</div>
-                <div className="text-base font-bold text-[#111827]">{contribGoal.name}</div>
-                <div className="text-xs text-[#2563EB] font-mono">
+                <div className="text-xs text-[#5A655C]">Contributing to:</div>
+                <div className="text-base font-medium font-display text-[#29352D]">{contribGoal.name}</div>
+                <div className="text-xs text-[#385B46] font-mono tabular-nums">
                   Current: {formatINR(contribGoal.current_amount)} / {formatINR(contribGoal.target_amount)}
                 </div>
               </div>
 
               <form onSubmit={handleContribute} className="mt-5 space-y-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
+                  <label className="block text-xs font-medium text-[#5A655C] mb-1">
                     Deposit Amount (₹ INR)
                   </label>
                   <input
@@ -535,7 +529,7 @@ export default function GoalsPage() {
                     placeholder="e.g. 5000"
                     value={contribAmount}
                     onChange={(e) => setContribAmount(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-sm font-semibold text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2.5 bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl text-sm font-mono tabular-nums font-semibold text-[#29352D] placeholder-[#68736A] focus:outline-none focus:border-[#385B46]"
                   />
                 </div>
 
@@ -546,7 +540,7 @@ export default function GoalsPage() {
                       key={val}
                       type="button"
                       onClick={() => setContribAmount(String(val))}
-                      className="flex-1 py-1.5 rounded-lg bg-[#F9FAFB] hover:bg-[#EFF6FF] text-[11px] font-semibold text-[#4B5563] hover:text-[#2563EB] border border-[#E5E7EB]"
+                      className="flex-1 py-1.5 rounded-full bg-[#E5EDE3] hover:bg-[#DCE5D9] text-[11px] font-semibold font-mono text-[#5A655C] hover:text-[#385B46] border border-[#DFE5DC]"
                     >
                       +₹{val >= 1000 ? `${val / 1000}k` : val}
                     </button>
@@ -557,13 +551,13 @@ export default function GoalsPage() {
                   <button
                     type="button"
                     onClick={() => setContribGoal(null)}
-                    className="flex-1 py-2.5 rounded-xl bg-[#F3F4F6] hover:bg-[#E5E7EB] text-xs font-semibold text-[#4B5563]"
+                    className="flex-1 py-2.5 rounded-full bg-[#E5EDE3] hover:bg-[#DCE5D9] text-xs font-semibold text-[#5A655C]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs shadow-lg shadow-[#2563EB]/25 hover:shadow-[#2563EB]/35"
+                    className="flex-1 py-2.5 rounded-full bg-[#385B46] hover:bg-[#2C4938] text-white font-semibold text-xs transition-colors"
                   >
                     Confirm Deposit 🚀
                   </button>
@@ -574,26 +568,24 @@ export default function GoalsPage() {
         )}
       </AnimatePresence>
 
-      {/* ========================================================================= */}
-      {/* CREATE NEW FINANCIAL GOAL MODAL                                           */}
-      {/* ========================================================================= */}
+      {/* CREATE NEW FINANCIAL GOAL MODAL */}
       <AnimatePresence>
         {modalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/40 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#29352D]/40 backdrop-blur-sm">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-sm bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-6 shadow-[0_8px_28px_rgba(17,24,39,0.14)]"
+              className="w-full max-w-sm bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl p-6"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#DFE5DC]">
                 <div className="flex items-center gap-2">
-                  <Target className="w-4 h-4 text-[#2563EB]" />
-                  <h3 className="font-bold text-[#111827] text-base">Create Financial Milestone</h3>
+                  <Target className="w-4 h-4 text-[#385B46]" />
+                  <h3 className="font-medium font-display text-[#29352D] text-base">Create Financial Milestone</h3>
                 </div>
                 <button
                   onClick={() => setModalOpen(false)}
-                  className="text-[#6B7280] hover:text-[#111827]"
+                  className="text-[#5A655C] hover:text-[#29352D]"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -601,23 +593,23 @@ export default function GoalsPage() {
 
               <form onSubmit={handleCreateGoal} className="mt-4 space-y-3.5 text-xs">
                 <div>
-                  <label className="block text-[#4B5563] mb-1 font-medium">Milestone Title</label>
+                  <label className="block text-[#5A655C] mb-1 font-medium">Milestone Title</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. MacBook Pro M4, Bali Vacation, Emergency Fund"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl text-[#29352D] placeholder-[#68736A] focus:outline-none focus:border-[#385B46]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#4B5563] mb-1 font-medium">Category</label>
+                  <label className="block text-[#5A655C] mb-1 font-medium">Category</label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl text-[#29352D] focus:outline-none focus:border-[#385B46]"
                   >
                     {GOAL_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -628,7 +620,7 @@ export default function GoalsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[#4B5563] mb-1 font-medium">Target Amount (₹ INR)</label>
+                  <label className="block text-[#5A655C] mb-1 font-medium">Target Amount (₹ INR)</label>
                   <input
                     type="number"
                     required
@@ -637,12 +629,12 @@ export default function GoalsPage() {
                     placeholder="e.g. 100000"
                     value={targetAmount}
                     onChange={(e) => setTargetAmount(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl font-mono text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl font-mono tabular-nums text-[#29352D] placeholder-[#68736A] focus:outline-none focus:border-[#385B46]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#4B5563] mb-1 font-medium">
+                  <label className="block text-[#5A655C] mb-1 font-medium">
                     Initial Saved Amount (₹ INR - Optional)
                   </label>
                   <input
@@ -652,18 +644,18 @@ export default function GoalsPage() {
                     placeholder="e.g. 15000"
                     value={currentAmount}
                     onChange={(e) => setCurrentAmount(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl font-mono text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl font-mono tabular-nums text-[#29352D] placeholder-[#68736A] focus:outline-none focus:border-[#385B46]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#4B5563] mb-1 font-medium">Target Completion Date</label>
+                  <label className="block text-[#5A655C] mb-1 font-medium">Target Completion Date</label>
                   <input
                     type="date"
                     required
                     value={targetDate}
                     onChange={(e) => setTargetDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 bg-[#FAFCF8] border border-[#DFE5DC] rounded-xl text-[#29352D] focus:outline-none focus:border-[#385B46]"
                   />
                 </div>
 
@@ -671,13 +663,13 @@ export default function GoalsPage() {
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
-                    className="flex-1 py-2.5 rounded-xl bg-[#F3F4F6] hover:bg-[#E5E7EB] font-semibold text-[#4B5563]"
+                    className="flex-1 py-2.5 rounded-full bg-[#E5EDE3] hover:bg-[#DCE5D9] font-semibold text-[#5A655C]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold shadow-lg shadow-[#2563EB]/25 hover:shadow-[#2563EB]/35"
+                    className="flex-1 py-2.5 rounded-full bg-[#385B46] hover:bg-[#2C4938] text-white font-semibold transition-colors"
                   >
                     Launch Milestone
                   </button>

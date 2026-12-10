@@ -54,7 +54,7 @@ export default function BendingMarquee() {
 
   return (
     <section
-      className="relative py-10 overflow-hidden border-y border-[#DCE6F7] bg-white/55 backdrop-blur-md"
+      className="relative py-10 overflow-hidden border-y border-[#DFE5DC] bg-[#E5EDE3]/60"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -79,30 +79,13 @@ export default function BendingMarquee() {
         }
       `}</style>
 
-      {/* Curved Perspective Bending Ambient Lighting */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-32 bg-[#2563EB]/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-80 h-32 bg-[#D97706]/5 rounded-full blur-[100px] pointer-events-none" />
+      {/* Marquee Stage */}
+      <div className="w-full relative overflow-hidden py-4 select-none">
+        {/* Left & Right Edge Fade */}
+        <div className="absolute inset-y-0 left-0 w-24 sm:w-44 bg-gradient-to-r from-[#F3F6F1] to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-24 sm:w-44 bg-gradient-to-l from-[#F3F6F1] to-transparent z-10 pointer-events-none" />
 
-
-      {/* 3D Bending Perspective Marquee Stage */}
-      <div
-        className="w-full relative overflow-hidden py-4 select-none"
-        style={{
-          perspective: '1200px',
-        }}
-      >
-        {/* Left & Right Edge Vignette Gradient Fades */}
-        <div className="absolute inset-y-0 left-0 w-24 sm:w-44 bg-gradient-to-r from-[#F5F6F8] to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-24 sm:w-44 bg-gradient-to-l from-[#F5F6F8] to-transparent z-10 pointer-events-none" />
-
-        {/* Marquee Row with Perspective Bending Tilt */}
-        <div
-          className="w-full"
-          style={{
-            transform: 'rotateX(8deg) rotateY(-2deg)',
-            transformStyle: 'preserve-3d',
-          }}
-        >
+        <div className="w-full">
           <div className={`marquee-track ${isHovered ? 'is-paused' : ''}`}>
             {/* Duplicated array for seamless infinite looping */}
             {[...MOTIVATIONAL_QUOTES, ...MOTIVATIONAL_QUOTES].map((item, idx) => (
@@ -110,32 +93,32 @@ export default function BendingMarquee() {
                 key={idx}
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
-                className="group relative flex flex-col justify-between w-[380px] sm:w-[420px] p-5 rounded-2xl bg-gradient-to-br from-white/85 via-[#F8FAFF]/75 to-[#EFF6FF]/65 border border-[#DCE6F7] hover:border-[#BFDBFE] shadow-[0_8px_24px_rgba(37,99,235,0.06)] hover:shadow-[0_12px_30px_rgba(37,99,235,0.1)] backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+                className="group relative flex flex-col justify-between w-[380px] sm:w-[420px] p-5 rounded-xl bg-[#FAFCF8] border border-[#DFE5DC] hover:border-[#A0B5A0] transition-colors duration-200 cursor-pointer"
               >
                 {/* Quote Header */}
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#2563EB]">
+                    <div className="w-6 h-6 rounded-lg bg-[#DCE5D9] border border-[#DFE5DC] flex items-center justify-center text-[#385B46]">
                       <Quote className="w-3 h-3" />
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#6B7280]">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#5A655C]">
                       {item.tag}
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#DCE5D9] text-[#385B46] border border-[#DFE5DC]">
                     {item.highlight}
                   </span>
                 </div>
 
                 {/* Quote Body */}
-                <p className="text-xs sm:text-sm text-[#111827] font-medium leading-relaxed italic">
+                <p className="text-xs sm:text-sm text-[#29352D] font-medium leading-relaxed italic">
                   &ldquo;{item.quote}&rdquo;
                 </p>
 
                 {/* Author Footer */}
-                <div className="mt-3 pt-3 border-t border-[#E5E7EB] flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#111827] font-mono">— {item.author}</span>
-                  <span className="text-[10px] font-mono text-[#2563EB]">Finora Principle</span>
+                <div className="mt-3 pt-3 border-t border-[#DFE5DC] flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#29352D] font-mono">— {item.author}</span>
+                  <span className="text-[10px] font-mono text-[#385B46]">Finora Principle</span>
                 </div>
               </div>
             ))}

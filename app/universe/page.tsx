@@ -93,37 +93,37 @@ export default function UniversePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F5F6F8] text-[#111827] flex overflow-hidden">
+    <div className="min-h-screen bg-[#F3F6F1] text-[#29352D] flex overflow-hidden">
       <DashboardSidebar />
 
       <main className="flex-1 lg:pl-64 pt-16 lg:pt-0 min-h-screen flex flex-col relative">
         {/* Header HUD */}
-        <header className="px-6 lg:px-10 py-5 border-b border-[#DCE6F7] bg-white/75 backdrop-blur-xl flex items-center justify-between z-20 shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
+        <header className="px-6 lg:px-10 py-5 border-b border-[#DFE5DC] bg-[#F3F6F1] flex items-center justify-between z-20">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
+              <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#DCE5D9] text-[#385B46] border border-[#DFE5DC]">
                 3D WEBGL ENGINE
               </span>
-              <span className="text-xs text-[#4B5563]">• Real-Time Money Cosmos</span>
+              <span className="text-xs text-[#5A655C]">• Real-Time Money Cosmos</span>
             </div>
-            <h1 className="text-2xl font-black tracking-tight text-[#111827] mt-0.5 flex items-center gap-2">
+            <h1 className="text-2xl font-medium font-display tracking-[-0.02em] text-[#29352D] mt-1 flex items-center gap-2">
               <span>Your Money Universe</span>
-              <Orbit className="w-5 h-5 text-[#2563EB] animate-spin-slow" />
+              <Orbit className="w-5 h-5 text-[#385B46] animate-spin-slow" />
             </h1>
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs text-[#5A655C]">
               Interactive spatial model of your income, expenses, savings, bills, and investments
             </p>
           </div>
 
           <div className="hidden sm:flex items-center gap-3">
-            <div className="px-3.5 py-1.5 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#2563EB] animate-pulse" />
-              <span className="text-xs text-[#4B5563]">Cosmos Engine:</span>
-              <span className="text-xs font-bold font-mono text-[#2563EB]">Live 3D</span>
+            <div className="px-3.5 py-1.5 rounded-full bg-[#FAFCF8] border border-[#DFE5DC] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#385B46]" />
+              <span className="text-xs text-[#5A655C]">Cosmos Engine:</span>
+              <span className="text-xs font-semibold font-mono text-[#385B46]">Live 3D</span>
             </div>
             <Link
               href="/dashboard"
-              className="px-3.5 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:bg-[#F9FAFB] text-xs font-semibold text-[#111827] transition-colors"
+              className="px-3.5 py-1.5 rounded-full bg-[#FAFCF8] border border-[#DFE5DC] hover:bg-[#DCE5D9] text-xs font-semibold text-[#29352D] transition-colors"
             >
               Back to Dashboard
             </Link>
@@ -131,13 +131,8 @@ export default function UniversePage() {
         </header>
 
         {/* 3D Canvas Viewport */}
-        <div className="flex-1 relative w-full h-[calc(100vh-80px)] bg-gradient-radial from-[#FFFFFF] via-[#F5F6F8] to-[#EFF6FF] overflow-hidden">
-          <GlitterWarp
-            colors={['#2563EB', '#0284C7', '#059669', '#D97706', '#4F46E5', '#1D4ED8']}
-            speed={0.8}
-            particleCount={200}
-            warpFactor={1.1}
-          >
+        <div className="flex-1 relative w-full h-[calc(100vh-80px)] bg-[#F3F6F1] overflow-hidden">
+          <GlitterWarp>
             {isClient ? (
               <MoneyUniverseScene
                 score={score}
@@ -145,7 +140,7 @@ export default function UniversePage() {
                 onNodeClick={(node) => setSelectedNode(node)}
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-[#2563EB] font-mono text-xs">
+              <div className="w-full h-full flex items-center justify-center text-[#385B46] font-mono text-xs">
                 INITIALIZING 3D DONUT SPATIAL ENGINE...
               </div>
             )}
@@ -155,19 +150,19 @@ export default function UniversePage() {
           <div className="absolute bottom-6 left-6 right-6 pointer-events-none hidden md:block">
             <div className="max-w-4xl mx-auto grid grid-cols-6 gap-2 pointer-events-auto">
               {[
-                { label: 'Income', val: summary.income, color: 'text-[#059669]', border: 'border-[#A7F3D0]' },
-                { label: 'Expenses', val: summary.expenses, color: 'text-[#DC2626]', border: 'border-[#FECACA]' },
-                { label: 'Savings', val: summary.balance, color: 'text-[#2563EB]', border: 'border-[#BFDBFE]' },
-                { label: 'Investments', val: summary.investments, color: 'text-[#4F46E5]', border: 'border-[#C7D2FE]' },
-                { label: 'Bills', val: summary.bills, color: 'text-[#D97706]', border: 'border-[#FDE68A]' },
-                { label: 'Goals', val: summary.goals, color: 'text-[#0284C7]', border: 'border-[#BAE6FD]' },
+                { label: 'Income', val: summary.income, color: 'text-[#668F70]', border: 'border-[#DFE5DC]' },
+                { label: 'Expenses', val: summary.expenses, color: 'text-[#9B5642]', border: 'border-[#DFE5DC]' },
+                { label: 'Savings', val: summary.balance, color: 'text-[#385B46]', border: 'border-[#DFE5DC]' },
+                { label: 'Investments', val: summary.investments, color: 'text-[#788C72]', border: 'border-[#DFE5DC]' },
+                { label: 'Bills', val: summary.bills, color: 'text-[#5A655C]', border: 'border-[#DFE5DC]' },
+                { label: 'Goals', val: summary.goals, color: 'text-[#668F70]', border: 'border-[#DFE5DC]' },
               ].map((item, i) => (
                 <div
                   key={i}
-                  className={`p-2.5 rounded-xl bg-white/80 backdrop-blur-md border ${item.border} text-center shadow-[0_4px_16px_rgba(37,99,235,0.06)]`}
+                  className={`p-2.5 rounded-xl bg-[#FAFCF8] border ${item.border} text-center`}
                 >
-                  <div className="text-[10px] text-[#4B5563] font-medium">{item.label}</div>
-                  <div className={`text-xs font-bold font-mono mt-0.5 ${item.color}`}>
+                  <div className="text-[10px] text-[#5A655C] font-medium">{item.label}</div>
+                  <div className={`text-xs font-semibold font-mono tabular-nums mt-0.5 ${item.color}`}>
                     {formatINR(item.val)}
                   </div>
                 </div>
